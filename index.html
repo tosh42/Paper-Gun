@@ -168,8 +168,21 @@ footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;t
 
 #lightbox{position:fixed;inset:0;background:rgba(10,9,8,.96);display:none;align-items:center;justify-content:center;z-index:99999;padding:1.5rem;cursor:zoom-out;}
 #lightbox.open{display:flex;}
-#lightbox img{max-width:94vw;max-height:92vh;width:auto;height:auto;box-shadow:0 30px 120px rgba(0,0,0,.9);border:1px solid rgba(156,138,106,.35);}
+#lightbox img{width:94vw;height:92vh;object-fit:contain;box-shadow:0 30px 120px rgba(0,0,0,.9);}
 #lightbox .lb-close{position:fixed;top:1rem;right:1.4rem;font-family:'DM Mono',monospace;font-size:1.4rem;color:#eae3d3;opacity:.8;cursor:pointer;background:none;border:none;line-height:1;}
+
+.poster-col{align-self:start;}
+.fmt-kick{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);text-align:center;margin-bottom:.85rem;line-height:1.5;}
+.fmt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;}
+.fmt{display:block;min-width:0;line-height:0;border:1px solid rgba(156,138,106,.35);box-shadow:0 10px 36px rgba(0,0,0,.7);cursor:zoom-in;transition:border-color .2s,opacity .2s;}
+.fmt:hover{border-color:var(--gold-l);opacity:.92;}
+.fmt img{width:100%;height:auto;display:block;}
+.fmt-hint{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.85;text-align:center;margin-top:.85rem;line-height:2;}
+.fmt-hint a{color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(181,163,126,.45);padding-bottom:1px;}
+.fmt-hint a:hover{color:var(--cream);}
+.reg-poster{display:block;max-width:290px;margin:0 auto 1.7rem;line-height:0;border:1px solid rgba(156,138,106,.35);box-shadow:0 18px 60px rgba(0,0,0,.8);cursor:zoom-in;}
+.reg-poster img{width:100%;height:auto;display:block;}
+.reg-poster-hint{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.8;text-align:center;margin:-1.1rem auto 1.6rem;}
 
 @media(max-width:860px){
   .invite{grid-template-columns:1fr;gap:2.2rem;padding:2.2rem 1.4rem 2.8rem;}
@@ -505,9 +518,13 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <!-- ── POSTER + INVITATION ── -->
 <section class="invite">
   <div class="poster-col">
-    <!-- POSTER IMAGE: change the filename in both places on the next line if you rename it on GitHub -->
-    <a class="poster" href="firtposter7.PNG" data-lightbox><img src="firtposter7.PNG" alt="Poster: Paul Tosh, Paper Gun, a new original operetta, one man, one piano. First performance. You are invited as my guest."/></a>
-    <p class="poster-hint">Tap the poster to enlarge</p>
+    <p class="fmt-kick">Three format options</p>
+    <div class="fmt-row">
+      <a class="fmt" href="OneNightGeneral.PNG" data-lightbox><img src="OneNightGeneral.PNG" alt="Poster: the whole operetta in one night &mdash; all three thirty-five minute acts, two breaks and a talkback." loading="lazy"/></a>
+      <a class="fmt" href="TwoNightsGeneral.PNG" data-lightbox><img src="TwoNightsGeneral.PNG" alt="Poster: the operetta over two nights &mdash; two acts of fifty minutes, one each night, with a talkback at the end of the second." loading="lazy"/></a>
+      <a class="fmt" href="ComboGeneral.PNG" data-lightbox><img src="ComboGeneral.PNG" alt="Poster: a one hour set of material from the operetta alongside The Song Is The Play, with live looping piano and a talkback." loading="lazy"/></a>
+    </div>
+    <p class="fmt-hint">Tap to enlarge<br/><a href="./rate-card.html">More on the rate card &rsaquo;</a></p>
   </div>
 
   <div class="invite-text">
@@ -643,6 +660,8 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   <div class="in">
     <p class="reg-q">Are you in the greater Lancaster area?</p>
     <p class="reg-p">Register your interest now and I’ll personally contact you when the date and venue are confirmed.</p>
+    <a class="reg-poster" href="firtposter7.PNG" data-lightbox><img src="firtposter7.PNG" alt="Poster: Paul Tosh, Paper Gun, a new original operetta, one man, one piano. You are invited as my guest."/></a>
+    <p class="reg-poster-hint">Tap the poster to enlarge</p>
     <a class="reg-btn" href="https://www.tickettailor.com/events/tosh42/2418209" target="_blank" rel="noopener">&#9670; Join waiting list</a>
   </div>
 </section>
