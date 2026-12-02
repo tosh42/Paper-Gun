@@ -49,6 +49,8 @@ footer{text-align:center;padding:1.6rem;border-top:1px solid rgba(156,138,106,.1
 footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);opacity:.8;}
 
 .poster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.8rem;margin-top:2rem;}
+.fmt-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(max-width:760px){.fmt-grid{grid-template-columns:1fr;}}
 .poster-card{display:block;text-decoration:none;border:1px solid var(--border);background:rgba(255,255,255,.02);padding:.8rem;transition:transform .15s,border-color .2s;}
 .poster-card:hover{transform:translateY(-3px);border-color:rgba(156,138,106,.5);}
 .poster-card img{width:100%;height:auto;display:block;}
@@ -185,7 +187,32 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   <p class="sub">Tap any poster to enlarge it.</p>
 </div>
 
+
+<div class="wrap" style="padding-bottom:0;">
+  <p class="sec-label" style="text-align:center;">Preview tour &mdash; the three formats</p>
+  <p class="body" style="max-width:640px;margin:0 auto 2rem;text-align:center;">One poster for
+  each way the evening can be booked. Sponsor, venue, date and ticket price are left blank to be
+  filled in. What each one includes is set out on the <a href="./rate-card.html"
+  style="color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(181,163,126,.45);">rate
+  card</a>.</p>
+  <div class="poster-grid fmt-grid">
+    <a class="poster-card" href="OneNightGeneral.PNG" data-lightbox>
+      <img src="OneNightGeneral.PNG" alt="Poster: Paul Tosh, Paper Gun &mdash; all three thirty-five minute acts in one night, with two intervals and a ten-minute talkback." loading="lazy"/>
+      <span>A Night at the Theatre &mdash; all three acts</span>
+    </a>
+    <a class="poster-card" href="TwoNightsGeneral.PNG" data-lightbox>
+      <img src="TwoNightsGeneral.PNG" alt="Poster: Paul Tosh, Paper Gun over two nights &mdash; two acts of fifty minutes, one each night, with a talkback at the end of the second." loading="lazy"/>
+      <span>A Two-Part Show &mdash; over two nights</span>
+    </a>
+    <a class="poster-card" href="ComboGeneral.PNG" data-lightbox>
+      <img src="ComboGeneral.PNG" alt="Poster: Paul Tosh, a one hour set alongside excerpts from The Song Is The Play &mdash; Dylan, Diamond, the Beatles and Billy Joel, with live looping piano and a talkback." loading="lazy"/>
+      <span>An Evening With a Short Show &mdash; one hour</span>
+    </a>
+  </div>
+</div>
+
 <div class="wrap">
+  <p class="sec-label" style="text-align:center;">Earlier posters</p>
   <div class="poster-grid">
     <a class="poster-card" href="firtposter8.PNG" data-lightbox>
       <img src="firtposter8.PNG" alt="Paper Gun &mdash; first performance poster" loading="lazy"/>
