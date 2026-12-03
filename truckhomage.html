@@ -35,6 +35,12 @@ a{color:var(--gold-l);}
 .wrap-soon{max-width:760px;margin:1.9rem auto 0;padding:1rem 1.6rem;border:1px solid rgba(156,138,106,.4);text-align:center;}
 .wrap-soon .ws-k{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:.9;margin-bottom:.45rem;}
 .wrap-soon .ws-t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.05rem,2.1vw,1.3rem);color:var(--gold-l);line-height:1.5;margin:0;}
+.ws-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;max-width:520px;margin:1.15rem auto .85rem;align-items:center;}
+.ws-grid a{display:block;min-width:0;}
+.ws-grid img{width:100%;height:auto;display:block;border:1px solid rgba(156,138,106,.3);opacity:.9;transition:opacity .2s,transform .15s;}
+.ws-grid a:hover img{opacity:1;transform:translateY(-2px);}
+.ws-cav{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream);opacity:.55;line-height:1.8;margin:0;}
+@media(max-width:540px){.ws-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px;}}
 .wrap{max-width:900px;margin:0 auto;padding:3.4rem 2rem;}
 .sec-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:1rem;}
 .body{font-size:clamp(1.02rem,1.8vw,1.18rem);line-height:1.9;color:var(--cream);opacity:.8;letter-spacing:.02em;margin-bottom:1.1rem;}
@@ -211,6 +217,14 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
     <p class="ws-k">Coming soon</p>
     <p class="ws-t">A new wrap design for the preview tour &mdash; the whole truck and camper,
     rebuilt around the show and its sponsor.</p>
+    <div class="ws-grid">
+      <a href="Wrap1.png" target="_blank" rel="noopener"><img src="Wrap1.png" alt="Wrap concept &mdash; one"/></a>
+      <a href="Wrap2.png" target="_blank" rel="noopener"><img src="Wrap2.png" alt="Wrap concept &mdash; two"/></a>
+      <a href="Wrap3.png" target="_blank" rel="noopener"><img src="Wrap3.png" alt="Wrap concept &mdash; three"/></a>
+      <a href="Wrap4.png" target="_blank" rel="noopener"><img src="Wrap4.png" alt="Wrap concept &mdash; four"/></a>
+    </div>
+    <p class="ws-cav">Concepts only &mdash; AI generated in preparation.
+    Every photograph further down this page is the truck as it is.</p>
   </div>
 </div>
 
