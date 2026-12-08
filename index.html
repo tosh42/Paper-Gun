@@ -75,6 +75,17 @@ a{color:var(--gold-l);}
 .memo .in{max-width:760px;margin:0 auto;padding:2.1rem 2rem;text-align:center;}
 .memo-h{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red-l);margin-bottom:.6rem;}
 .memo p{font-size:1.1rem;line-height:1.65;color:var(--cream);opacity:.85;}
+.tcard{border-bottom:1px solid var(--border);}
+.tcard .in{max-width:640px;margin:0 auto;padding:2.6rem 2rem;}
+.tcard-h{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-bottom:1.3rem;text-align:center;}
+.tcard-list{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.3rem;row-gap:.62rem;margin:0;}
+.tcard-list dt{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding-top:.33em;}
+.tcard-list dd{margin:0;font-family:'Cormorant Garamond',serif;font-size:1.16rem;line-height:1.35;color:var(--cream);}
+@media(max-width:520px){
+  .tcard-list{grid-template-columns:minmax(0,1fr);row-gap:.15rem;}
+  .tcard-list dt{padding-top:.7em;}
+  .tcard-list dd{margin-bottom:.35rem;}
+}
 .memo-img{display:block;margin:1.5rem auto 0;max-width:min(420px,100%);}
 .memo-img img{width:100%;height:auto;display:block;}
 .peeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.8rem;}
@@ -732,6 +743,23 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 </section>
 
 <!-- ── THE SHADOW BAND ── -->
+<!-- ── THE SHORT VERSION: the card ── -->
+<section class="tcard" aria-label="About Paul Tosh">
+  <div class="in">
+    <p class="tcard-h">The short version</p>
+    <dl class="tcard-list">
+      <dt>Name</dt><dd>Paul Tosh</dd>
+      <dt>Born</dt><dd>Scotland</dd>
+      <dt>Performing</dt><dd>His original operetta</dd>
+      <dt>Traveling</dt><dd>USA 2027 / 2028</dd>
+      <dt>Living</dt><dd>In a camper near you</dd>
+      <dt>Favorite songwriters</dt><dd>The Beatles, Billy Joel &mdash; and, immodestly, me</dd>
+      <dt>Favorite poet</dt><dd>Bob Dylan</dd>
+      <dt>Unique skill</dt><dd>Live piano looping</dd>
+    </dl>
+  </div>
+</section>
+
 <section class="shadowband" aria-label="The hat, and the shadow of the man wearing it">
   <p>One man plays both sides of himself.</p>
 </section>
