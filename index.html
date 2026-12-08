@@ -32,7 +32,9 @@ a{color:var(--gold-l);}
 .invite-text .who{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
 .invite-text h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:.08em;line-height:1.05;color:var(--cream);}
 .invite-text .kind{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);opacity:.75;margin-top:.9rem;}
-.invite-text .guest{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--gold-l);margin-top:2rem;line-height:1.25;}
+.invite-text .guest,.register .guest{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--gold-l);margin-top:2rem;line-height:1.25;}
+.register .guest{margin-top:0;margin-bottom:1rem;}
+.register .stub .in{max-width:none;margin:0;padding:1.2rem 1.4rem 1.3rem;}
 .invite-text .pitch{font-size:clamp(1.12rem,1.9vw,1.3rem);line-height:1.75;color:var(--cream);opacity:.88;margin-top:.9rem;max-width:34em;}
 
 /* the stub: echoes the cream ticket panel on the poster, and puts the date in real text */
@@ -539,21 +541,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
     <p style="max-width:30em;margin:1.3rem 0 .2rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.25;color:var(--gold-l);letter-spacing:.01em;">Some things don&rsquo;t let go of you.</p>
     <p style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.12rem,2.2vw,1.38rem);line-height:1.45;color:var(--gold-l);opacity:.95;margin-top:.8rem;max-width:30em;">A one-man murder mystery about a crime where nobody died.</p>
     <p style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.6;color:var(--cream);opacity:.92;margin-top:1.1rem;max-width:30em;">An intimate, original musical-theatre work about learning to live with what cannot be changed.</p>
-    <p class="guest">First performance.<br class="mobr"> You are invited as my guest.</p>
-    <p class="pitch">A show in three acts. Just under two hours of performance &mdash; about thirty-five minutes an act &mdash; with two intervals of ten to fifteen minutes and a ten-minute talkback. Complimentary tickets.</p>
-
-    <!-- EVENT DETAILS 2 of 3: the stub -->
-    <div class="stub"><div class="in">
-      <p class="label">Preview Performance</p>
-      <p class="when">Date announced to the list first</p>
-      <p class="where">Lancaster County, Pennsylvania</p>
-      <span class="seatcount">50 SEATS</span>
-      <span class="seatcount-sub">Free &middot; strictly limited</span>
-    </div></div>
-
-    <div class="actions">
-      <a href="#reserve" class="cta-red">&#9670; Join waiting list</a>
-    </div>
+    <p class="pitch">A show in three acts. Just under two hours of performance &mdash; about thirty-five minutes an act &mdash; with two intervals of ten to fifteen minutes and a ten-minute talkback.</p>
   </div>
 </section>
 
@@ -662,7 +650,18 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <section class="register" aria-label="Join the waiting list">
   <div class="in">
     <p class="reg-q">Are you in the greater Lancaster area?</p>
+    <p class="guest">First performance.<br class="mobr"> You are invited as my guest.</p>
     <p class="reg-p">Register your interest now and I’ll personally contact you when the date and venue are confirmed.</p>
+
+    <!-- EVENT DETAILS 2 of 3: the stub -->
+    <div class="stub" style="margin:0 auto 1.9rem;"><div class="in">
+      <p class="label">Preview Performance</p>
+      <p class="when">Date announced to the list first</p>
+      <p class="where">Lancaster County, Pennsylvania</p>
+      <span class="seatcount">50 SEATS</span>
+      <span class="seatcount-sub">Free &middot; strictly limited</span>
+      <p class="terms">Complimentary tickets</p>
+    </div></div>
     <a class="reg-poster" href="firtposter7.PNG" data-lightbox><img src="firtposter7.PNG" alt="Poster: Paul Tosh, Paper Gun, a new original operetta, one man, one piano. You are invited as my guest."/></a>
     <p class="reg-poster-hint">Tap the poster to enlarge</p>
     <a class="reg-btn" href="https://www.tickettailor.com/events/tosh42/2418209" target="_blank" rel="noopener">&#9670; Join waiting list</a>
