@@ -227,6 +227,32 @@ footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;t
 @media(max-width:420px){#gate .g-row{flex-direction:column;}#gate button{padding:.95em 1.5em;}}
 @media print{#gate{display:none!important;}}
 </style>
+<!-- ── HERO ─────────────────────────────────────────────────────────
+     Sits above the gate, so it is the first thing seen on arrival and
+     stays as the page header once the content is unlocked. -->
+<style>
+.phero{position:relative;min-height:clamp(230px,34vh,400px);display:flex;align-items:center;
+  justify-content:center;background:#121010 url('shadowworld2.jpg') center/cover no-repeat;
+  border-bottom:1px solid rgba(156,138,106,.3);text-align:center;overflow:hidden;}
+.phero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,8,7,.80) 0%,rgba(10,8,7,.66) 45%,rgba(10,8,7,.90) 100%);}
+.phero-in{position:relative;z-index:2;padding:2.6rem 1.5rem;max-width:30em;}
+.phero-k{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;
+  color:#c9a84c;margin:0 0 .85rem;opacity:.95;}
+.phero-t{font-family:'Cinzel',Georgia,serif;font-weight:600;
+  font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.2;letter-spacing:.055em;
+  text-transform:uppercase;color:#f3ecdd;margin:0;
+  text-shadow:0 2px 26px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9);}
+.phero ~ #gate{min-height:auto;padding-top:3rem;}
+@media print{.phero{display:none!important;}}
+</style>
+<header class="phero">
+  <div class="phero-in">
+    <p class="phero-k">Paper Gun</p>
+    <h1 class="phero-t">An Exciting Intermediary Opportunity</h1>
+  </div>
+</header>
+
 <div id="gate">
   <div class="g-card">
     <p class="g-kick">&#128274; For Intermediary</p>
