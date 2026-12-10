@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>iTunes Releases · Paul Tosh · tosh42.com</title>
+<meta name="description" content="Original pieces by Paul Tosh, released to iTunes, Spotify and the other stores — with the live videos while the release is on its way."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121010;--cream:#eae3d3;--gold:#9c8a6a;--gold-l:#b5a37e;--red:#a3271d;--red-l:#c0392b;--border:rgba(156,138,106,.22);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;min-height:100vh;}
+a{color:var(--gold-l);}
+#site-nav{background:rgba(18,16,16,.98);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;padding:0 1rem;position:sticky;top:0;z-index:500;}
+#site-nav .nav-sep{width:1px;height:14px;background:rgba(156,138,106,.15);flex-shrink:0;align-self:center;}
+.nav-drop{position:relative;display:inline-block;}
+.nav-drop > button{background:none;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.8;padding:.75rem 1rem;transition:opacity .2s,color .2s;}
+.nav-drop > button:hover,.nav-drop.open > button{opacity:1;color:var(--gold-l);}
+.nav-drop > button .caret{font-size:.6em;opacity:.6;margin-left:.35em;}
+.nav-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;background:#171412;border:1px solid var(--border);box-shadow:0 14px 40px rgba(0,0,0,.65);padding:.5rem 0;text-align:left;}
+.nav-drop.open .nav-menu{display:block;}
+.nav-menu a{display:block;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);opacity:.85;padding:.7em 1.3em;text-decoration:none;transition:background .15s;}
+.nav-menu a:hover{background:rgba(156,138,106,.12);color:var(--gold-l);}
+.nav-book{background:var(--red);color:var(--cream);font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1.2rem;text-decoration:none;margin-left:.6rem;transition:background .2s;}
+.nav-book:hover{background:var(--red-l);}
+@media(max-width:680px){.nav-menu{position:static;transform:none;min-width:0;}}
+.page-hero{text-align:center;padding:4.2rem 2rem 3rem;border-bottom:1px solid var(--border);}
+.page-hero .kicker{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:1.1rem;}
+.page-hero h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:.08em;color:var(--cream);line-height:1.2;margin-bottom:.8rem;}
+.page-hero h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-l);}
+.page-hero .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2vw,1.25rem);color:var(--cream);opacity:.8;max-width:640px;margin:0 auto;line-height:1.7;}
+.wrap{max-width:900px;margin:0 auto;padding:3.4rem 2rem;}
+.sec-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:1rem;}
+.body{font-size:clamp(1.02rem,1.8vw,1.18rem);line-height:1.9;color:var(--cream);opacity:.8;letter-spacing:.02em;margin-bottom:1.1rem;}
+.body em{color:var(--gold-l);}
+.rule{max-width:600px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.25;}
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;border:1px solid var(--border);}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.cta-red{display:inline-block;background:var(--red);color:var(--cream);font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:.95em 2.3em;transition:background .2s,transform .15s;}
+.cta-red:hover{background:var(--red-l);transform:translateY(-2px);}
+#bottom-cta{border-top:1px solid var(--border);padding:3.4rem 2rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem;}
+#bottom-cta .presenter{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--red-l);}
+#bottom-cta h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.3rem,3vw,1.9rem);color:var(--cream);}
+#bottom-cta .rider{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8;text-decoration:none;border-bottom:1px solid rgba(156,138,106,.25);padding-bottom:.1rem;}
+footer{text-align:center;padding:1.6rem;border-top:1px solid rgba(156,138,106,.1);}
+footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);opacity:.8;}
+
+.pl-wrap{max-width:640px;margin:2rem auto 0;}
+.pl-frame{aspect-ratio:16/9;background:#000;border:1px solid var(--border);}
+.pl-frame > div{width:100%;height:100%;}
+.pl-list{max-height:560px;overflow-y:auto;border:1px solid var(--border);border-top:none;background:rgba(255,255,255,.02);}
+.pl-head{position:sticky;top:0;background:#171412;border-bottom:1px solid rgba(156,138,106,.25);padding:.55rem .8rem;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.pl-track{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;cursor:pointer;border-bottom:1px solid rgba(156,138,106,.08);transition:background .15s;}
+.pl-track:hover{background:rgba(156,138,106,.1);}
+.pl-track.playing{background:rgba(156,138,106,.16);}
+.pl-track img{width:72px;height:40px;object-fit:cover;flex-shrink:0;}
+.pl-num{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--gold);opacity:.8;width:1.4em;}
+.pl-tt{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--cream);opacity:.85;line-height:1.3;}
+.pl-note{padding:1rem;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);opacity:.8;}
+
+
+/* ── Mobile line-breaking ──────────────────────────────────────────────
+   Short text is balanced across its lines instead of being left with a
+   stranded word or half-clause on the last line. Chromium and Safari only
+   balance blocks of four lines or fewer, so body prose is untouched;
+   browsers without support ignore it and wrap as before. */
+h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
+.kind,.guest,.sl,.sec-head,.sec-sub,.cap,.vid-title,.dv-label,
+.act-h,.act-sub,.peek-cap,.tb-h,.poster-hint,.who,.label,.terms
+ { text-wrap: balance; }
+
+/* The round tosh42 home button is fixed to the bottom-right corner and sat on top of
+   centred copy on a narrow screen. On a phone the sticky top nav already does its job. */
+@media(max-width:600px){ a[title^="Home"]{ display:none !important; } }
+
+/* ── Phone legibility ──────────────────────────────────────────────────
+   Cormorant Garamond is a display face: fine strokes, small x-height. Body
+   text also sat at the bottom of its clamp on a phone and was dimmed. Below
+   600px the root size is scaled, so every proportion the page already sets
+   grows together, and reading text gets the 500 weight and its full
+   contrast. Nothing changes on a tablet or a desktop. */
+@media(max-width:600px){
+  html { font-size: 117%; }
+  p, li, blockquote, dd, figcaption, .body {
+    font-weight: 500;
+    opacity: 1 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<style>
+#site-nav{background:rgba(18,16,16,.98);border-bottom:1px solid rgba(156,138,106,.22);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;padding:0 1rem;position:sticky;top:0;z-index:2000;}
+#site-nav .nav-sep{width:1px;height:14px;background:rgba(156,138,106,.15);flex-shrink:0;align-self:center;}
+#site-nav .nav-drop{position:relative;display:inline-block;float:none;}
+#site-nav .nav-drop > button{background:none;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#eae3d3;opacity:.8;padding:.75rem 1rem;transition:opacity .2s,color .2s;}
+#site-nav .nav-drop > button:hover,#site-nav .nav-drop.open > button{opacity:1;color:#b5a37e;}
+#site-nav .nav-drop > button .caret{font-size:.6em;opacity:.6;margin-left:.35em;}
+#site-nav .nav-menu{display:none !important;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;width:max-content;background:#171412;border:1px solid rgba(156,138,106,.22);box-shadow:0 14px 40px rgba(0,0,0,.65);padding:.5rem 0;text-align:left;z-index:2001;flex-direction:column;}
+#site-nav .nav-drop.open .nav-menu{display:block !important;}
+#site-nav .nav-menu a{display:block !important;float:none;width:auto;margin:0;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#eae3d3;opacity:.85;padding:.7em 1.3em;text-decoration:none;border:none;border-bottom:none;background:none;transition:background .15s;white-space:nowrap;}
+#site-nav .nav-menu a:hover{background:rgba(156,138,106,.12);color:#b5a37e;}
+#site-nav .nav-solo{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#eae3d3;opacity:.8;padding:.75rem 1rem;text-decoration:none;border:none;border-bottom:none;background:none;transition:opacity .2s,color .2s;}
+#site-nav .nav-solo:hover{opacity:1;color:#b5a37e;}
+#site-nav .nav-book{background:#a3271d;color:#eae3d3;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1.2rem;text-decoration:none;border:none;border-bottom:none;margin-left:.6rem;transition:background .2s;}
+#site-nav .nav-book:hover{background:#c0392b;color:#eae3d3;}
+@media(max-width:680px){#site-nav .nav-menu{position:static;transform:none;min-width:0;width:auto;}}
+
+/* the slot the DistroKid player drops into */
+.dk-slot{max-width:640px;margin:2.4rem auto .4rem;border:1px dashed rgba(156,138,106,.42);
+  background:rgba(156,138,106,.035);padding:2.2rem 1.8rem;text-align:center;}
+.dk-k{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold);opacity:.85;margin-bottom:.9rem;}
+.dk-t{font-family:'Cinzel',Georgia,serif;font-size:clamp(1.05rem,2.2vw,1.3rem);letter-spacing:.04em;
+  color:var(--gold-l);margin-bottom:.7rem;}
+.dk-s{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.02rem;line-height:1.7;
+  color:var(--cream);opacity:.72;max-width:34em;margin:0 auto;}
+</style>
+<nav id="site-nav">
+  <div class="nav-drop">
+    <button type="button">The Shows <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./index.html">Current Show</a>
+      <a href="./main-site.html">Main Site</a>
+      <a href="./tickets.html">Tickets</a>
+      <a href="./papergun.html">Paper Gun</a>
+      <a href="./faith.html">The Faith Set</a>
+      <a href="./sitp.html">The Song Is The Play</a>
+      <a href="./fundraisers.html">Fundraisers</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-drop">
+    <button type="button">For Presenters <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./testimonials.html">Testimonials</a>
+      <a href="./rate-card.html">Rate Card</a>
+      <a href="./rider.html">Tech Rider</a>
+      <a href="./agreement.html">Performance Agreement &#128274;</a>
+      <a href="./venue-partnership.html">Venue Partnership &#128274;</a>
+      <a href="./intermediary.html">Intermediary &#128274;</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-drop">
+    <button type="button">Go Deeper <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./therapeutic.html">Therapeutic</a>
+      <a href="./talkback.html">The Talkback — What Comes After</a>
+      <a href="./full-libretto.html">Full Libretto &#128274;</a>
+      <a href="./favoritelinks.html">Favorite Links</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-drop">
+    <button type="button">On the Road <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./truckhomage.html">Truck Homage</a>
+      <a href="./shows.html">Recent Shows</a>
+      <a href="./posters.html">Posters</a>
+      <a href="./tasters.html">1-Minute Tasters</a>
+      <a href="./itunes.html">iTunes Releases</a>
+      <a href="./press.html">For Press</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <a href="./inquiry.html" class="nav-book">&#9670; Book</a>
+</nav>
+<script>
+(function(){
+  document.querySelectorAll('.nav-drop > button').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var d = btn.parentElement, was = d.classList.contains('open');
+      document.querySelectorAll('.nav-drop.open').forEach(function(o){o.classList.remove('open');});
+      if(!was) d.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function(){ document.querySelectorAll('.nav-drop.open').forEach(function(o){o.classList.remove('open');}); });
+})();
+</script>
+
+<div class="page-hero">
+  <p class="kicker">On the Road</p>
+  <h1>iTunes <em>Releases</em></h1>
+  <p class="sub">The pieces are going out to iTunes, Spotify and the rest. Until they land, here they
+  are played live &mdash; scroll the list and tap any track.</p>
+</div>
+
+<div class="wrap">
+  <div class="dk-slot">
+    <p class="dk-k">The recordings</p>
+    <p class="dk-t">Awaiting the DistroKid player</p>
+    <p class="dk-s">The audio player goes here as soon as the release is live. Until then, the
+    performances below are the recordings as they stand.</p>
+  </div>
+</div>
+
+<!-- ===== DISTROKID PLAYER GOES HERE =====================================
+     When the release is live, DistroKid gives an embed snippet. Replace the
+     whole <div class="dk-slot"> block above with it, keeping the wrap div.
+     ====================================================================== -->
+
+<div class="wrap">
+  <div class="pl-wrap">
+    <div class="pl-frame"><div id="itunesPlayer"></div></div>
+    <div class="pl-list" id="itunesList"><p class="pl-note">Loading playlist&hellip;</p></div>
+    <div style="text-align:center;margin-top:1.6rem;">
+      <a href="https://youtube.com/playlist?list=PLZM-MmOGb8lY" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8;text-decoration:none;border-bottom:1px solid rgba(156,138,106,.3);padding-bottom:.15rem;">Open on YouTube &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PL='PLZM-MmOGb8lY', P=null, built=false, tries=0;
+  var tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    P=new YT.Player('itunesPlayer',{width:'100%',height:'100%',
+      playerVars:{listType:'playlist',list:PL,rel:0},
+      events:{onReady:build,onStateChange:mark}});
+  };
+  function build(){
+    var ids=P&&P.getPlaylist?P.getPlaylist():null;
+    if(!ids||!ids.length){ if(++tries<20){setTimeout(build,600);} else{document.getElementById('itunesList').innerHTML='<p class="pl-note">Playlist could not be loaded &mdash; open it on YouTube below.</p>';} return; }
+    if(built)return; built=true;
+    var w=document.getElementById('itunesList'); w.innerHTML='';
+    var head=document.createElement('p'); head.className='pl-head'; head.textContent=ids.length+' Tracks &middot; Scroll &amp; Tap to Play'; head.innerHTML=ids.length+' Tracks &middot; Scroll &amp; Tap to Play'; w.appendChild(head);
+    ids.forEach(function(id,i){
+      var r=document.createElement('div'); r.className='pl-track'; r.setAttribute('data-i',i);
+      r.innerHTML='<span class="pl-num">'+(i+1)+'</span><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt=""/><span class="pl-tt" id="itt'+i+'">Track '+(i+1)+'</span>';
+      r.addEventListener('click',function(){P.playVideoAt(i);document.getElementById('itunesPlayer').scrollIntoView({behavior:'smooth',block:'center'});});
+      w.appendChild(r);
+      fetch('https://noembed.com/embed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D'+id).then(function(x){return x.json();}).then(function(d){if(d&&d.title){document.getElementById('itt'+i).textContent=d.title;}}).catch(function(){});
+    });
+    mark();
+  }
+  function mark(){
+    if(!P||!P.getPlaylistIndex)return;
+    var idx=P.getPlaylistIndex();
+    document.querySelectorAll('#itunesList .pl-track').forEach(function(r){r.classList.toggle('playing',parseInt(r.getAttribute('data-i'),10)===idx);});
+  }
+})();
+</script>
+
+<div id="bottom-cta">
+  <p class="presenter">Now Booking Presenters</p>
+  <h3>Bring Paul Tosh to your venue</h3>
+  <a href="./inquiry.html" class="cta-red">&#9670; Book Now</a>
+  <a href="./rider.html" class="rider">&#11041; Technical Rider &rarr;</a>
+</div>
+
+<footer><p>&copy; 2026 Paul Tosh &nbsp;&middot;&nbsp; tosh42.com &nbsp;&middot;&nbsp; bookings@tosh42.com &nbsp;&middot;&nbsp; <a href="./press.html" style="color:var(--gold-l);text-decoration:none;white-space:nowrap;">&#128240; For Press</a> &nbsp;&middot;&nbsp; <a href="./thanks.html" style="color:var(--gold-l);text-decoration:none;white-space:nowrap;">&#10084; With Thanks</a></p></footer>
+
+<a href="./index.html" title="Current show — tosh42.com" style="position:fixed;bottom:1.2rem;right:1.2rem;z-index:2147483647;background:#121010;border:1px solid rgba(156,138,106,.5);border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:.88;transition:opacity .2s;font-family:monospace;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:#9c8a6a;text-align:center;line-height:1.3;box-shadow:0 2px 12px rgba(0,0,0,.7);" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity='.88'">tosh<br>42</a>
+
+<p class="provenance" style="font-family:'DM Mono',ui-monospace,monospace;font-size:.57rem;letter-spacing:.26em;text-transform:uppercase;text-align:center;color:#9c8a6a;opacity:.6;line-height:2;margin:0;padding:.2rem 1.2rem 2rem;">Words &amp; music by Paul Tosh &middot; Written at a piano &middot; Not AI-generated</p>
+</body>
+</html>

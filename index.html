@@ -428,6 +428,31 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
     border-bottom:1px solid rgba(156,138,106,.45);padding-bottom:.18rem;}
   .combo-cta a:hover{color:var(--cream);}
   @media(max-width:600px){ .combo{padding:2.2rem 1.2rem 2.4rem;} .combo-fig{max-width:330px;} }
+
+/* ── NEW LIVE EP ── */
+.ep{background:var(--ink);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);padding:3.4rem 2rem 3.6rem;}
+.ep-wrap{max-width:1000px;margin:0 auto;display:flex;gap:2.6rem;align-items:center;
+  justify-content:center;flex-wrap:wrap;}
+.ep-art{flex:0 1 360px;min-width:0;}
+.ep-art img{display:block;width:100%;height:auto;border:1px solid var(--border);
+  box-shadow:0 18px 50px rgba(0,0,0,.55);}
+.ep-body{flex:1 1 420px;min-width:0;}
+.ep-kick{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--gold-l);opacity:.9;margin:0 0 .7rem;}
+.ep-title{font-family:'Cinzel',Georgia,serif;font-weight:400;
+  font-size:clamp(1.3rem,3vw,2rem);letter-spacing:.06em;color:var(--cream);
+  margin:0 0 .5rem;line-height:1.25;}
+.ep-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+  font-size:clamp(1rem,2vw,1.15rem);line-height:1.7;color:var(--cream);opacity:.82;
+  margin:0 0 1.4rem;max-width:30em;}
+.ep-body .video-wrap{margin-bottom:1.4rem;}
+.ep-more{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold);text-decoration:none;
+  border-bottom:1px solid rgba(156,138,106,.45);padding-bottom:.18rem;}
+.ep-more:hover{color:var(--cream);}
+@media(max-width:760px){.ep{padding:2.6rem 1.2rem 2.8rem;}
+  .ep-wrap{gap:1.8rem;}.ep-art{flex:0 1 320px;margin:0 auto;}}
 </style>
 </head>
 <body>
@@ -492,6 +517,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
       <a href="./shows.html">Recent Shows</a>
       <a href="./posters.html">Posters</a>
       <a href="./tasters.html">1-Minute Tasters</a>
+      <a href="./itunes.html">iTunes Releases</a>
       <a href="./press.html">For Press</a>
     </div>
   </div>
@@ -571,18 +597,19 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <section class="wrap wide" style="padding-top:1rem;">
   <p class="vid-title">Live in the Making 1</p>
   <div class="clips">
-    <div class="video-wrap"><iframe id="clipsFrame" src="https://www.youtube.com/embed/5Sjyz2rq4fs?rel=0" title="Live in the Making 1 &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe id="clipsFrame" src="https://www.youtube.com/embed/SFDPiekwwYo?rel=0" title="Live in the Making 1 &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <nav class="chapters" aria-label="Chapters in this video">
       <p class="ch-head">In this video</p>
       <ol>
-        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>Paper Gun Introduction</button></li>
-        <li><button type="button" data-t="36"><span class="ch-t">0:36</span>Opera/Neapolitan lyric adaptations</button></li>
-        <li><button type="button" data-t="260"><span class="ch-t">4:20</span>Mr Hay</button></li>
-        <li><button type="button" data-t="281"><span class="ch-t">4:41</span>Live looping</button></li>
-        <li><button type="button" data-t="383"><span class="ch-t">6:23</span>A few laughs</button></li>
-        <li><button type="button" data-t="540"><span class="ch-t">9:00</span>Paper Gun: Talk Back</button></li>
-        <li><button type="button" data-t="618"><span class="ch-t">10:18</span>Classic song as theatre</button></li>
-        <li><button type="button" data-t="709"><span class="ch-t">11:49</span>Paper Gun: About</button></li>
+        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>Twice blessed</button></li>
+        <li><button type="button" data-t="37"><span class="ch-t">0:37</span>Introduction / INDEX</button></li>
+        <li><button type="button" data-t="219"><span class="ch-t">3:39</span>Opera adaptations</button></li>
+        <li><button type="button" data-t="429"><span class="ch-t">7:09</span>Mr Hay</button></li>
+        <li><button type="button" data-t="458"><span class="ch-t">7:38</span>Live looping</button></li>
+        <li><button type="button" data-t="561"><span class="ch-t">9:21</span>A few laughs</button></li>
+        <li><button type="button" data-t="717"><span class="ch-t">11:57</span>Paper Gun: Talk Back</button></li>
+        <li><button type="button" data-t="823"><span class="ch-t">13:43</span>Classic song as theatre</button></li>
+        <li><button type="button" data-t="927"><span class="ch-t">15:27</span>Paper Gun: About</button></li>
       </ol>
     </nav>
   </div>
@@ -596,7 +623,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   <!-- ── Testimonials: companion video ── -->
   <div class="halfvid wide">
     <p class="vid-title">What people say</p>
-    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/D3LKIP0qtUw?rel=0" title="What people say &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/zik1QyqoBLA?rel=0" title="What people say &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
   </div>
 
   <div style="max-width:760px;margin:1.4rem auto 0;text-align:center;">
@@ -648,6 +675,23 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
     <figcaption>The Turntable, Manheim &middot; 29 September 2027</figcaption>
   </figure>
   <p class="combo-cta"><a href="./inquiry.html">Ask about a combination concert &nbsp;&rsaquo;</a></p>
+</section>
+
+<!-- ── NEW LIVE EP ── -->
+<section class="ep" aria-label="New live EP">
+  <div class="ep-wrap">
+    <div class="ep-art">
+      <img src="EP_Its_the_process2.PNG" alt="Paul Tosh - Live EP, December 2026: It&rsquo;s the process" loading="lazy"/>
+    </div>
+    <div class="ep-body">
+      <p class="ep-kick">New live EP &middot; December 2026</p>
+      <h2 class="ep-title">&ldquo;It&rsquo;s the process&rdquo;</h2>
+      <p class="ep-sub">The title track, live. From the new EP &mdash; on iTunes, Spotify and the
+      rest, with songs from the operetta <em>Paper Gun</em>.</p>
+      <div class="video-wrap"><iframe src="https://www.youtube.com/embed/hBJ_mL5xWeo?rel=0" title="It&rsquo;s the process &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <a class="ep-more" href="./itunes.html">More videos from the release &nbsp;&rsaquo;</a>
+    </div>
+  </div>
 </section>
 
 <!-- ── THE FAITH SET ── -->
@@ -931,7 +975,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
     <p>I spent all my time on my own up at the farm doing the night shift, preparing the concert &mdash; these original works. And I realized that had I not been put at this distance, I would never have been able to do it.</p>
   </div>
   <div class="mn-vid">
-    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/D3LKIP0qtUw?rel=0" title="What people say &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/zik1QyqoBLA?rel=0" title="What people say &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <p class="vid-cap">What people say</p>
   </div>
 </section>
@@ -1020,7 +1064,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   var f=document.getElementById('clipsFrame'); if(!f) return;
   document.querySelectorAll('.chapters button').forEach(function(b){
     b.addEventListener('click',function(){
-      f.src='https://www.youtube.com/embed/5Sjyz2rq4fs?rel=0&autoplay=1&start='+b.getAttribute('data-t');
+      f.src='https://www.youtube.com/embed/SFDPiekwwYo?rel=0&autoplay=1&start='+b.getAttribute('data-t');
       document.querySelectorAll('.chapters button.on').forEach(function(o){o.classList.remove('on');});
       b.classList.add('on');
       if(window.innerWidth<=820){f.scrollIntoView({behavior:'smooth',block:'center'});}
