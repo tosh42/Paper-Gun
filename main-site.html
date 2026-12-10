@@ -1259,5 +1259,26 @@ function toggleMrHay(btn){
 })();
 </script>
 <a href="./index.html" title="Current show — tosh42.com" style="position:fixed;bottom:1.2rem;right:1.2rem;z-index:2147483647;background:#121010;border:1px solid rgba(156,138,106,.5);border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:.88;transition:opacity .2s;font-family:monospace;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:#9c8a6a;text-align:center;line-height:1.3;box-shadow:0 2px 12px rgba(0,0,0,.7);" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity='.88'">tosh<br>42</a>
+<script>
+/* deep-link settle: a link such as main-site.html#singalong lands before the
+   images above the target have sized, so the browser's first jump drifts short.
+   Re-apply it as the page settles - but never after the reader has taken over. */
+(function(){
+  var taken=false;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(t){
+    window.addEventListener(t,function(){taken=true;},{passive:true});
+  });
+  function go(){
+    if(taken||!location.hash) return;
+    var el; try{ el=document.querySelector(location.hash); }catch(e){ return; }
+    if(el) el.scrollIntoView();
+  }
+  if(location.hash){
+    document.addEventListener('DOMContentLoaded',go);
+    window.addEventListener('load',function(){ go(); setTimeout(go,300); setTimeout(go,1000); });
+  }
+  window.addEventListener('hashchange',function(){ taken=false; go(); });
+})();
+</script>
 </body>
 </html>
