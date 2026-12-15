@@ -473,6 +473,12 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 #site-nav .nav-book{background:#a3271d;color:#eae3d3;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1.2rem;text-decoration:none;border:none;border-bottom:none;margin-left:.6rem;transition:background .2s;}
 #site-nav .nav-book:hover{background:#c0392b;color:#eae3d3;}
 @media(max-width:680px){#site-nav .nav-menu{position:static;transform:none;min-width:0;width:auto;}}
+
+/* On a phone the three format posters leave the hero and sit just above the EP.
+   The node itself is moved, so there is only ever one copy of the images in the
+   page and the lightbox listeners travel with it. 860px is the same breakpoint
+   at which .invite drops to a single column. */
+.poster-col.moved{max-width:420px;margin:0 auto;width:100%;padding:2.6rem 1.4rem .4rem;}
 </style>
 <nav id="site-nav">
   <div class="nav-drop">
@@ -1083,6 +1089,31 @@ function toggleMrHay(btn){
   } else { a.pause(); glyphs.forEach(function(g){ g.innerHTML='&#9654;'; }); }
   a.onended=function(){ glyphs.forEach(function(g){ g.innerHTML='&#9654;'; }); };
 }
+</script>
+
+<script>
+/* phone only: the format posters ride down to just above the EP */
+(function(){
+  var mq = window.matchMedia('(max-width:860px)');
+  var col = document.querySelector('.poster-col');
+  var invite = document.querySelector('.invite');
+  var ep = document.querySelector('.ep');
+  if(!col || !invite || !ep) return;
+  function place(){
+    if(mq.matches){
+      if(col.parentElement !== ep.parentElement){
+        ep.parentNode.insertBefore(col, ep);
+        col.classList.add('moved');
+      }
+    } else if(col.parentElement !== invite){
+      invite.insertBefore(col, invite.firstChild);
+      col.classList.remove('moved');
+    }
+  }
+  place();
+  if(mq.addEventListener) mq.addEventListener('change', place);
+  else if(mq.addListener) mq.addListener(place);
+})();
 </script>
 </body>
 </html>
