@@ -190,6 +190,13 @@ footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;t
 .fmt{display:block;min-width:0;line-height:0;border:1px solid rgba(156,138,106,.35);box-shadow:0 10px 36px rgba(0,0,0,.7);cursor:zoom-in;transition:border-color .2s,opacity .2s;}
 .fmt:hover{border-color:var(--gold-l);opacity:.92;}
 .fmt img{width:100%;height:auto;display:block;}
+.fmt-item{min-width:0;}
+.fmt-cap{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);opacity:.8;text-align:center;margin:.45rem 0 0;line-height:1.6;}
+/* Desktop only: the three formats as a triangle — one at the apex, two below it. */
+@media(min-width:861px){
+  .fmt-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1.6rem;max-width:420px;align-items:start;}
+  .fmt-item:first-child{grid-column:1 / -1;justify-self:center;width:calc((100% - 1.6rem) / 2);}
+}
 .fmt-hint{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.85;text-align:center;margin-top:.85rem;line-height:2;}
 .fmt-hint a{color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(181,163,126,.45);padding-bottom:1px;}
 .fmt-hint a:hover{color:var(--cream);}
@@ -558,11 +565,11 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <!-- ── POSTER + INVITATION ── -->
 <section class="invite">
   <div class="poster-col">
-    <p class="fmt-kick">Three format options</p>
+    <p class="fmt-kick">Three formats</p>
     <div class="fmt-row">
-      <a class="fmt" href="OneNightGeneral.PNG" data-lightbox><img src="OneNightGeneral.PNG" alt="Poster: the whole operetta in one night &mdash; all three thirty-five minute acts, two breaks and a talkback." loading="lazy"/></a>
-      <a class="fmt" href="TwoNightsGeneral.PNG" data-lightbox><img src="TwoNightsGeneral.PNG" alt="Poster: the operetta over two nights &mdash; two acts of fifty minutes, one each night, with a talkback at the end of the second." loading="lazy"/></a>
-      <a class="fmt" href="ComboGeneral.PNG" data-lightbox><img src="ComboGeneral.PNG" alt="Poster: a one hour set of material from the operetta alongside The Song Is The Play, with live looping piano and a talkback." loading="lazy"/></a>
+      <div class="fmt-item"><a class="fmt" href="OneNightGeneral.PNG" data-lightbox><img src="OneNightGeneral.PNG" alt="Poster: the whole operetta in one night &mdash; all three thirty-five minute acts, two breaks and a talkback." loading="lazy"/></a></div>
+      <div class="fmt-item"><a class="fmt" href="TwoNightsGeneral.PNG" data-lightbox><img src="TwoNightsGeneral.PNG" alt="Poster: the operetta over two nights &mdash; two acts of fifty minutes, one each night, with a talkback at the end of the second." loading="lazy"/></a><p class="fmt-cap">(or over two visits)</p></div>
+      <div class="fmt-item"><a class="fmt" href="ComboGeneral.PNG" data-lightbox><img src="ComboGeneral.PNG" alt="Poster: a one hour set of material from the operetta alongside The Song Is The Play, with live looping piano and a talkback." loading="lazy"/></a></div>
     </div>
     <p class="fmt-hint">Tap to enlarge<br/><a href="./rate-card.html">More on the rate card &rsaquo;</a></p>
   </div>
