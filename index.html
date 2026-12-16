@@ -603,19 +603,19 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <section class="wrap wide" style="padding-top:1rem;">
   <p class="vid-title">Live in the Making 1</p>
   <div class="clips">
-    <div class="video-wrap"><iframe id="clipsFrame" src="https://www.youtube.com/embed/SFDPiekwwYo?rel=0" title="Live in the Making 1 &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe id="clipsFrame" src="https://www.youtube.com/embed/AwdPGKyS27g?rel=0" title="Live in the Making 1 &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <nav class="chapters" aria-label="Chapters in this video">
       <p class="ch-head">In this video</p>
       <ol>
         <li><button type="button" data-t="0"><span class="ch-t">0:00</span>Twice blessed</button></li>
         <li><button type="button" data-t="37"><span class="ch-t">0:37</span>Introduction / INDEX</button></li>
-        <li><button type="button" data-t="219"><span class="ch-t">3:39</span>Opera adaptations</button></li>
-        <li><button type="button" data-t="429"><span class="ch-t">7:09</span>Mr Hay</button></li>
-        <li><button type="button" data-t="458"><span class="ch-t">7:38</span>Live looping</button></li>
-        <li><button type="button" data-t="561"><span class="ch-t">9:21</span>A few laughs</button></li>
-        <li><button type="button" data-t="717"><span class="ch-t">11:57</span>Paper Gun: Talk Back</button></li>
-        <li><button type="button" data-t="823"><span class="ch-t">13:43</span>Classic song as theatre</button></li>
-        <li><button type="button" data-t="927"><span class="ch-t">15:27</span>Paper Gun: About</button></li>
+        <li><button type="button" data-t="186"><span class="ch-t">3:06</span>Opera adaptations</button></li>
+        <li><button type="button" data-t="395"><span class="ch-t">6:35</span>Mr Hay</button></li>
+        <li><button type="button" data-t="426"><span class="ch-t">7:06</span>Live looping</button></li>
+        <li><button type="button" data-t="527"><span class="ch-t">8:47</span>A few laughs</button></li>
+        <li><button type="button" data-t="683"><span class="ch-t">11:23</span>Paper Gun: Talk Back</button></li>
+        <li><button type="button" data-t="790"><span class="ch-t">13:10</span>Classic song as theatre</button></li>
+        <li><button type="button" data-t="894"><span class="ch-t">14:54</span>Paper Gun: About</button></li>
       </ol>
     </nav>
   </div>
@@ -1080,7 +1080,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   var f=document.getElementById('clipsFrame'); if(!f) return;
   document.querySelectorAll('.chapters button').forEach(function(b){
     b.addEventListener('click',function(){
-      f.src='https://www.youtube.com/embed/SFDPiekwwYo?rel=0&autoplay=1&start='+b.getAttribute('data-t');
+      f.src='https://www.youtube.com/embed/AwdPGKyS27g?rel=0&autoplay=1&start='+b.getAttribute('data-t');
       document.querySelectorAll('.chapters button.on').forEach(function(o){o.classList.remove('on');});
       b.classList.add('on');
       if(window.innerWidth<=820){f.scrollIntoView({behavior:'smooth',block:'center'});}
