@@ -574,7 +574,7 @@ br.mobr{display:none;}
 
 /* Chapter index under the headline video — same list the landing page uses. */
 .chapters{border:1px solid var(--border);background:rgba(255,255,255,.02);margin-top:.9rem;
-          max-height:340px;overflow-y:auto;text-align:left;}
+          max-height:520px;overflow-y:auto;text-align:left;}
 .ch-head{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
          color:var(--gold);padding:.7rem 1rem;border-bottom:1px solid rgba(156,138,106,.22);margin:0;}
 .chapters ol{list-style:none;margin:0;padding:.3rem 0;}
@@ -584,6 +584,7 @@ br.mobr{display:none;}
 .chapters button:hover,.chapters button.on{background:rgba(156,138,106,.14);opacity:1;}
 .chapters button:focus-visible{outline:2px solid var(--gold-l);outline-offset:-2px;}
 .ch-t{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--gold);min-width:3.2em;}
+@media(max-width:680px){.chapters{max-height:none;}}
 
 /* ── Phone legibility ──────────────────────────────────────────────────
    Cormorant Garamond is a display face: fine strokes, small x-height. Body
@@ -797,20 +798,22 @@ br.mobr{display:none;}
       <p class="vj-title">Paper Gun — <em>an original one-man operetta</em></p>
       <p style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:.85;margin:0 0 .7rem;">Live in the Making 1</p>
       <div class="vj-frame" id="pgFrame">
-        <div class="lite-yt" data-id="AwdPGKyS27g" data-title="Live in the Making 1" role="button" tabindex="0" aria-label="Play video: Live in the Making 1"><button class="lite-yt-play" type="button" aria-hidden="true" tabindex="-1"></button></div>
+        <div class="lite-yt" data-id="KYnh7MJivKI" data-title="Live in the Making 1" role="button" tabindex="0" aria-label="Play video: Live in the Making 1"><button class="lite-yt-play" type="button" aria-hidden="true" tabindex="-1"></button></div>
       </div>
       <nav class="chapters" id="pgChapters" aria-label="Chapters in this video">
         <p class="ch-head">In this video</p>
         <ol>
-        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>Twice blessed</button></li>
-        <li><button type="button" data-t="37"><span class="ch-t">0:37</span>Introduction / INDEX</button></li>
-        <li><button type="button" data-t="186"><span class="ch-t">3:06</span>Opera adaptations</button></li>
-        <li><button type="button" data-t="395"><span class="ch-t">6:35</span>Mr Hay</button></li>
-        <li><button type="button" data-t="426"><span class="ch-t">7:06</span>Live looping</button></li>
-        <li><button type="button" data-t="527"><span class="ch-t">8:47</span>A few laughs</button></li>
-        <li><button type="button" data-t="683"><span class="ch-t">11:23</span>Paper Gun: Talk Back</button></li>
-        <li><button type="button" data-t="790"><span class="ch-t">13:10</span>Classic song as theatre</button></li>
-        <li><button type="button" data-t="894"><span class="ch-t">14:54</span>Paper Gun: About</button></li>
+        <li><button type="button" data-t="10"><span class="ch-t">0:10</span>INDEX</button></li>
+        <li><button type="button" data-t="17"><span class="ch-t">0:17</span>Twice blessed</button></li>
+        <li><button type="button" data-t="54"><span class="ch-t">0:54</span>About Paper Gun I</button></li>
+        <li><button type="button" data-t="136"><span class="ch-t">2:16</span>Opera adaptations</button></li>
+        <li><button type="button" data-t="227"><span class="ch-t">3:47</span>Live looping</button></li>
+        <li><button type="button" data-t="331"><span class="ch-t">5:31</span>A few laughs</button></li>
+        <li><button type="button" data-t="439"><span class="ch-t">7:19</span>Sing along</button></li>
+        <li><button type="button" data-t="599"><span class="ch-t">9:59</span>Mr Hay</button></li>
+        <li><button type="button" data-t="699"><span class="ch-t">11:39</span>Paper Gun: Talk Back</button></li>
+        <li><button type="button" data-t="780"><span class="ch-t">13:00</span>Classic song as theatre</button></li>
+        <li><button type="button" data-t="865"><span class="ch-t">14:25</span>About Paper Gun II</button></li>
         </ol>
       </nav>
       <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.02rem;line-height:1.6;color:var(--cream);opacity:.85;margin:1rem 0 .5rem;text-align:center;">For Live in the Making 2, which has more of all of it, go to the <a href="./papergun.html" style="color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(156,138,106,.45);">main Paper Gun page &rarr;</a></p>
@@ -1239,7 +1242,7 @@ function toggleMrHay(btn){
 /* Chapter jumps for the headline video. The frame may still hold the click-to-load
    placeholder, so the first chapter click builds the iframe itself. */
 (function(){
-  var VID='AwdPGKyS27g';
+  var VID='KYnh7MJivKI';
   var wrap=document.getElementById('pgFrame'), nav=document.getElementById('pgChapters');
   if(!wrap||!nav) return;
   nav.querySelectorAll('button').forEach(function(b){
