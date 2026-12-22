@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Product Sponsorship &middot; Paul Tosh &middot; tosh42.com</title>
+<meta name="description" content="Paper Gun — product sponsorship. Turning a room where your product belongs into the set for an evening."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=DM+Mono:wght@300;400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121010;--cream:#eae3d3;--gold:#9c8a6a;--gold-l:#b5a37e;--red:#a3271d;--red-l:#c0392b;--border:rgba(156,138,106,.22);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;min-height:100vh;}
+a{color:var(--gold-l);}
+#site-nav{background:rgba(18,16,16,.98);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;padding:0 1rem;position:sticky;top:0;z-index:500;}
+#site-nav .nav-sep{width:1px;height:14px;background:rgba(156,138,106,.15);flex-shrink:0;align-self:center;}
+.nav-drop{position:relative;display:inline-block;}
+.nav-drop > button{background:none;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.8;padding:.75rem 1rem;transition:opacity .2s,color .2s;}
+.nav-drop > button:hover,.nav-drop.open > button{opacity:1;color:var(--gold-l);}
+.nav-drop > button .caret{font-size:.6em;opacity:.6;margin-left:.35em;}
+.nav-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;background:#171412;border:1px solid var(--border);box-shadow:0 14px 40px rgba(0,0,0,.65);padding:.5rem 0;text-align:left;}
+.nav-drop.open .nav-menu{display:block;}
+.nav-menu a{display:block;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);opacity:.85;padding:.7em 1.3em;text-decoration:none;transition:background .15s;}
+.nav-menu a:hover{background:rgba(156,138,106,.12);color:var(--gold-l);}
+.nav-book{background:var(--red);color:var(--cream);font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1.2rem;text-decoration:none;margin-left:.6rem;transition:background .2s;}
+.nav-book:hover{background:var(--red-l);}
+@media(max-width:680px){.nav-menu{position:static;transform:none;min-width:0;}}
+.page-hero{text-align:center;padding:4.2rem 2rem 3rem;border-bottom:1px solid var(--border);}
+.page-hero .kicker{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:1.1rem;}
+.page-hero h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:.08em;color:var(--cream);line-height:1.2;margin-bottom:.8rem;}
+.page-hero h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-l);}
+.page-hero .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2vw,1.25rem);color:var(--cream);opacity:.8;max-width:640px;margin:0 auto;line-height:1.7;}
+.wrap{max-width:900px;margin:0 auto;padding:3.4rem 2rem;}
+.sec-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:1rem;}
+.body{font-size:clamp(1.02rem,1.8vw,1.18rem);line-height:1.9;color:var(--cream);opacity:.8;letter-spacing:.02em;margin-bottom:1.1rem;}
+.body em{color:var(--gold-l);}
+.rule{max-width:600px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.25;}
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;border:1px solid var(--border);}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.cta-red{display:inline-block;background:var(--red);color:var(--cream);font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:.95em 2.3em;transition:background .2s,transform .15s;}
+.cta-red:hover{background:var(--red-l);transform:translateY(-2px);}
+#bottom-cta{border-top:1px solid var(--border);padding:3.4rem 2rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem;}
+#bottom-cta .presenter{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--red-l);}
+#bottom-cta h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.3rem,3vw,1.9rem);color:var(--cream);}
+#bottom-cta .rider{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8;text-decoration:none;border-bottom:1px solid rgba(156,138,106,.25);padding-bottom:.1rem;}
+footer{text-align:center;padding:1.6rem;border-top:1px solid rgba(156,138,106,.1);}
+footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);opacity:.8;}
+
+.pl-wrap{max-width:640px;margin:2rem auto 0;}
+.pl-frame{aspect-ratio:16/9;background:#000;border:1px solid var(--border);}
+.pl-frame > div{width:100%;height:100%;}
+.pl-list{max-height:560px;overflow-y:auto;border:1px solid var(--border);border-top:none;background:rgba(255,255,255,.02);}
+.pl-head{position:sticky;top:0;background:#171412;border-bottom:1px solid rgba(156,138,106,.25);padding:.55rem .8rem;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.pl-track{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;cursor:pointer;border-bottom:1px solid rgba(156,138,106,.08);transition:background .15s;}
+.pl-track:hover{background:rgba(156,138,106,.1);}
+.pl-track.playing{background:rgba(156,138,106,.16);}
+.pl-track img{width:72px;height:40px;object-fit:cover;flex-shrink:0;}
+.pl-num{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--gold);opacity:.8;width:1.4em;}
+.pl-tt{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--cream);opacity:.85;line-height:1.3;}
+.pl-note{padding:1rem;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);opacity:.8;}
+
+
+.ev-card{border:1px solid rgba(156,138,106,.32);background:rgba(255,255,255,.025);padding:2.2rem 2rem;max-width:720px;margin:0 auto;}
+.ev-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--red-l);border:1px solid rgba(163,39,29,.5);padding:.35em .9em;margin-bottom:1.4rem;}
+.ev-show{font-family:'Cinzel',serif;font-size:clamp(1.35rem,3.4vw,2rem);letter-spacing:.1em;color:var(--cream);margin-bottom:.5rem;}
+.ev-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2vw,1.18rem);color:var(--gold-l);opacity:.85;margin-bottom:1.8rem;}
+.ev-rows{display:flex;flex-direction:column;gap:.1rem;margin-bottom:1.9rem;}
+.ev-row{display:flex;gap:1rem;align-items:baseline;padding:.65rem 0;border-bottom:1px solid rgba(156,138,106,.14);}
+.ev-key{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);opacity:.8;min-width:88px;}
+.ev-val{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,1.9vw,1.15rem);color:var(--cream);opacity:.9;line-height:1.6;}
+.ev-buy{display:inline-block;background:var(--red);color:var(--cream);font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:1.05em 2.6em;transition:background .2s,transform .15s;}
+.ev-buy:hover{background:var(--red-l);transform:translateY(-2px);color:var(--cream);}
+.ev-note{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-top:1rem;}
+.no-dates{max-width:720px;margin:0 auto;text-align:center;border:1px solid var(--border);background:rgba(255,255,255,.02);padding:2.4rem 2rem;}
+
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.6rem;max-width:960px;margin:2.4rem auto 0;align-items:stretch;}
+.opt{border:1px solid rgba(156,138,106,.3);background:rgba(255,255,255,.025);padding:2rem 1.8rem;display:flex;flex-direction:column;}
+.opt.featured{border-color:rgba(163,39,29,.65);background:rgba(163,39,29,.06);}
+.opt-tag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:.9rem;}
+.opt.featured .opt-tag{color:var(--red-l);opacity:1;}
+.opt h3{font-family:'Cinzel',serif;font-size:1.15rem;letter-spacing:.09em;color:var(--cream);margin-bottom:.5rem;line-height:1.35;}
+.opt .split{font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:.06em;color:var(--gold-l);margin:.6rem 0 .2rem;}
+.opt.featured .split{color:var(--red-l);}
+.opt .split small{display:block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-top:.4rem;color:var(--cream);}
+.opt ul{list-style:none;padding:0;margin:1.3rem 0 0;}
+.opt li{font-family:'Cormorant Garamond',serif;font-size:1rem;line-height:1.65;color:var(--cream);opacity:.82;padding:.45rem 0 .45rem 1.2rem;position:relative;border-bottom:1px solid rgba(156,138,106,.12);}
+.opt li::before{content:'·';position:absolute;left:.2rem;color:var(--gold);opacity:.8;}
+.opt .pick{margin-top:auto;padding-top:1.4rem;}
+.opt .pick span{display:inline-block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.8;border:1px solid rgba(156,138,106,.4);padding:.5em 1.1em;}
+.terms{max-width:760px;margin:0 auto;border:1px solid var(--border);background:rgba(255,255,255,.02);padding:2.6rem 2.4rem;}
+.terms h3{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-l);margin:1.9rem 0 .7rem;}
+.terms h3:first-of-type{margin-top:0;}
+.terms p,.terms li{font-size:clamp(.98rem,1.7vw,1.08rem);line-height:1.8;color:var(--cream);opacity:.84;}
+.terms ul{list-style:none;padding:0;}
+.terms li{border-left:2px solid rgba(156,138,106,.32);padding-left:1rem;margin-bottom:.55rem;}
+.fill{display:inline-block;min-width:180px;border-bottom:1px solid rgba(156,138,106,.5);}
+.chk{display:flex;gap:.7rem;align-items:flex-start;margin:.5rem 0;font-size:1.02rem;}
+.sig-row{display:flex;gap:3rem;flex-wrap:wrap;margin-top:2.6rem;}
+.sig-block{flex:1 1 260px;}
+.sig-line{border-bottom:1px solid rgba(156,138,106,.6);height:2.2rem;margin-bottom:.4rem;}
+.sig-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.8;}
+.print-btn{background:none;border:1px solid var(--gold);color:var(--gold-l);font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;padding:.8em 1.9em;cursor:pointer;transition:background .2s;}
+.print-btn:hover{background:rgba(156,138,106,.12);}
+@media print{
+  #site-nav,#bottom-cta,footer,.print-row,a[title="Current show — tosh42.com"]{display:none!important;}
+  body{background:#fff;color:#111;}
+  .opt,.terms{border:1px solid #999;background:#fff;}
+  .opt h3,.opt li,.terms p,.terms li,.chk,.page-hero h1,.page-hero .sub{color:#111;opacity:1;}
+  .opt .split{color:#111;}
+  .opt-tag,.terms h3,.sig-label,.page-hero .kicker{color:#555;}
+  .opt.featured{background:#fff;}
+}
+
+.ag-run{color:var(--gold-l);font-weight:600;font-style:normal;}
+
+.ag-cols{column-count:2;column-gap:2.6rem;}
+.ag-cols li{break-inside:avoid;}
+@media(max-width:700px){.ag-cols{column-count:1;}}
+</style>
+</head>
+
+<body>
+
+<style>
+#site-nav{background:rgba(18,16,16,.98);border-bottom:1px solid rgba(156,138,106,.22);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;padding:0 1rem;position:sticky;top:0;z-index:2000;}
+#site-nav .nav-sep{width:1px;height:14px;background:rgba(156,138,106,.15);flex-shrink:0;align-self:center;}
+#site-nav .nav-drop{position:relative;display:inline-block;float:none;}
+#site-nav .nav-drop > button{background:none;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#eae3d3;opacity:.8;padding:.75rem 1rem;transition:opacity .2s,color .2s;}
+#site-nav .nav-drop > button:hover,#site-nav .nav-drop.open > button{opacity:1;color:#b5a37e;}
+#site-nav .nav-drop > button .caret{font-size:.6em;opacity:.6;margin-left:.35em;}
+#site-nav .nav-menu{display:none !important;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;width:max-content;background:#171412;border:1px solid rgba(156,138,106,.22);box-shadow:0 14px 40px rgba(0,0,0,.65);padding:.5rem 0;text-align:left;z-index:2001;flex-direction:column;}
+#site-nav .nav-drop.open .nav-menu{display:block !important;}
+#site-nav .nav-menu a{display:block !important;float:none;width:auto;margin:0;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#eae3d3;opacity:.85;padding:.7em 1.3em;text-decoration:none;border:none;border-bottom:none;background:none;transition:background .15s;white-space:nowrap;}
+#site-nav .nav-menu a:hover{background:rgba(156,138,106,.12);color:#b5a37e;}
+#site-nav .nav-solo{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#eae3d3;opacity:.8;padding:.75rem 1rem;text-decoration:none;border:none;border-bottom:none;background:none;transition:opacity .2s,color .2s;}
+#site-nav .nav-solo:hover{opacity:1;color:#b5a37e;}
+#site-nav .nav-book{background:#a3271d;color:#eae3d3;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1.2rem;text-decoration:none;border:none;border-bottom:none;margin-left:.6rem;transition:background .2s;}
+#site-nav .nav-book:hover{background:#c0392b;color:#eae3d3;}
+@media(max-width:680px){#site-nav .nav-menu{position:static;transform:none;min-width:0;width:auto;}}
+</style>
+<nav id="site-nav">
+  <div class="nav-drop">
+    <button type="button">The Shows <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./index.html">Current Show</a>
+      <a href="./main-site.html">Main Site</a>
+      <a href="./tickets.html">Tickets</a>
+      <a href="./papergun.html">Paper Gun</a>
+      <a href="./faith.html">The Faith Set</a>
+      <a href="./sitp.html">The Song Is The Play</a>
+      <a href="./fundraisers.html">Fundraisers</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-drop">
+    <button type="button">For Presenters <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./testimonials.html">Testimonials</a>
+      <a href="./rate-card.html">Rate Card</a>
+      <a href="./rider.html">Tech Rider</a>
+      <a href="./agreement.html">Performance Agreement &#128274;</a>
+      <a href="./venue-partnership.html">Venue Partnership &#128274;</a>
+      <a href="./intermediary.html">Intermediary &#128274;</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-drop">
+    <button type="button">Go Deeper <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./therapeutic.html">Therapeutic</a>
+      <a href="./talkback.html">The Talkback — What Comes After</a>
+      <a href="./full-libretto.html">Full Libretto &#128274;</a>
+      <a href="./favoritelinks.html">Favorite Links</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-drop">
+    <button type="button">On the Road <span class="caret">&#9662;</span></button>
+    <div class="nav-menu">
+      <a href="./truckhomage.html">Truck Homage</a>
+      <a href="./shows.html">Recent Shows</a>
+      <a href="./posters.html">Posters</a>
+      <a href="./tasters.html">1-Minute Tasters</a>
+      <a href="./itunes.html">iTunes Releases</a>
+      <a href="./press.html">For Press</a>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <a href="./inquiry.html" class="nav-book">&#9670; Book</a>
+</nav>
+<script>
+(function(){
+  document.querySelectorAll('.nav-drop > button').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var d = btn.parentElement, was = d.classList.contains('open');
+      document.querySelectorAll('.nav-drop.open').forEach(function(o){o.classList.remove('open');});
+      if(!was) d.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function(){ document.querySelectorAll('.nav-drop.open').forEach(function(o){o.classList.remove('open');}); });
+})();
+</script>
+<style>.g-list{list-style:none;margin:1.3rem auto 1.6rem;padding:1.2rem 1.4rem;max-width:30rem;text-align:left;border-top:1px solid rgba(156,138,106,.22);border-bottom:1px solid rgba(156,138,106,.22);}.g-list li{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08rem;line-height:1.55;color:#eae3d3;opacity:.92;padding:.42rem 0;display:flex;gap:.7rem;}.g-list li::before{content:'\2014';color:#9c8a6a;opacity:.7;flex-shrink:0;}@media(max-width:600px){.g-list li{font-size:1.16rem;font-weight:500;opacity:1;}}#gate{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4.5rem 16px 5rem;background:#121010;}
+#gate .g-card{width:100%;max-width:520px;border:1px solid rgba(156,138,106,.32);background:rgba(156,138,106,.045);padding:2.6rem 2rem 2.4rem;text-align:center;}
+#gate .g-kick{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:#9c8a6a;margin:0 0 1.1rem;}
+#gate .g-title{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(1.35rem,4.4vw,1.9rem);letter-spacing:.08em;line-height:1.3;color:#eae3d3;margin:0 0 1.1rem;}
+#gate .g-text{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.08rem,2.4vw,1.25rem);line-height:1.7;color:#eae3d3;opacity:.88;margin:0 0 1.8rem;}
+#gate .g-label{display:block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#b5a37e;margin:0 0 .6rem;text-align:left;}
+#gate .g-row{display:flex;gap:.6rem;}
+#gate input{flex:1 1 auto;min-width:0;background:#0d0b0b;border:1px solid rgba(156,138,106,.5);color:#eae3d3;font-family:'DM Mono',monospace;font-size:1.05rem;letter-spacing:.3em;padding:.8em .9em;border-radius:0;}
+#gate input:focus{outline:2px solid #b5a37e;outline-offset:2px;}
+#gate button{flex:0 0 auto;background:#a3271d;border:1px solid #a3271d;color:#eae3d3;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;padding:0 1.5em;cursor:pointer;transition:background .2s;}
+#gate button:hover{background:#c0392b;}
+#gate button:focus-visible,#gate a:focus-visible{outline:2px solid #b5a37e;outline-offset:3px;}
+#gate .g-msg{display:none;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;line-height:1.5;color:#e08a80;margin:.9rem 0 0;text-align:left;}
+#gate .g-msg.on{display:block;}
+#gate .g-or{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#9c8a6a;margin:2.2rem 0 .9rem;padding-top:1.8rem;border-top:1px solid rgba(156,138,106,.22);}
+#gate .g-mail{display:inline-block;border:1px solid #9c8a6a;color:#b5a37e;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:.95em 1.6em;transition:background .2s,color .2s;}
+#gate .g-mail:hover{background:#9c8a6a;color:#121010;}
+#gate .g-addr{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:#eae3d3;opacity:.7;margin:.9rem 0 0;}
+#gate .g-pub{margin:1.6rem 0 0;}
+#gate .g-pub a{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;color:#b5a37e;text-decoration:none;border-bottom:1px solid rgba(156,138,106,.4);}
+#gate .g-foot{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#eae3d3;opacity:.6;margin:2.2rem 0 0;}
+@media(max-width:420px){#gate .g-row{flex-direction:column;}#gate button{padding:.95em 1.5em;}}
+@media print{#gate{display:none!important;}}
+</style>
+<!-- ── HERO ─────────────────────────────────────────────────────────
+     Sits above the gate, so it is the first thing seen on arrival and
+     stays as the page header once the content is unlocked. -->
+<style>
+.phero{position:relative;min-height:clamp(230px,34vh,400px);display:flex;align-items:center;
+  justify-content:center;background-clip:padding-box;background-color:#121010;background-image:url('shadowworld2.jpg');background-repeat:no-repeat;background-size:auto 311.0%;background-position:center 0.0%;
+  text-align:center;overflow:hidden;}
+.phero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,8,7,.80) 0%,rgba(10,8,7,.66) 45%,rgba(10,8,7,.90) 100%);}
+.phero-in{position:relative;z-index:2;padding:2.6rem 1.5rem;max-width:30em;}
+.phero-k{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;
+  color:#c9a84c;margin:0 0 .85rem;opacity:.95;}
+.phero-t{font-family:'Cinzel',Georgia,serif;font-weight:600;
+  font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.2;letter-spacing:.055em;
+  text-transform:uppercase;color:#f3ecdd;margin:0;
+  text-shadow:0 2px 26px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9);}
+.phero ~ #gate{min-height:auto;padding-top:3rem;}
+@media print{.phero{display:none!important;}}
+</style>
+
+<style>
+.ag-wrap{max-width:780px;margin:0 auto;padding:0 2rem 4rem;}
+.ag-wrap h2{font-family:'Cinzel',serif;font-size:clamp(1.15rem,2.2vw,1.45rem);letter-spacing:.06em;
+  color:var(--gold-l);margin:3.2rem 0 1.1rem;}
+.ag-wrap p{font-family:'Cormorant Garamond',serif;font-size:1.12rem;line-height:1.85;
+  color:var(--cream);opacity:.9;margin:0 0 1.1rem;}
+.ag-lead{font-size:1.3rem !important;font-style:italic;color:var(--cream) !important;opacity:1 !important;
+  border-left:2px solid rgba(156,138,106,.45);padding-left:1.4rem;margin:0 0 2rem !important;}
+.ag-list{list-style:none;margin:0 0 1.4rem;padding:0;}
+.ag-list li{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.6;color:var(--cream);
+  opacity:.88;padding:.55rem 0;border-bottom:1px solid rgba(234,227,211,.06);display:flex;gap:.8rem;}
+.ag-list li::before{content:'\2014';color:var(--gold);opacity:.55;flex-shrink:0;}
+.ag-box{border:1px solid rgba(156,138,106,.3);background:rgba(156,138,106,.04);
+  padding:1.8rem 2rem;margin:2.4rem 0;}
+.ag-box p:last-child{margin-bottom:0;}
+.ag-mail{display:inline-block;margin-top:.6rem;background:var(--gold);color:var(--ink);
+  font-family:'DM Mono',monospace;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;padding:.85em 1.8em;}
+.ag-wrap a.inl{color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(156,138,106,.45);}
+.ag-wrap a.inl:hover{color:var(--cream);}
+
+/* the offer */
+.lvl{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin:3.4rem 0 .5rem !important;opacity:1 !important;}
+.tier{border:1px solid rgba(156,138,106,.28);margin:0 0 1.2rem;padding:1.5rem 1.7rem;}
+.tier-n{font-family:'Cinzel',serif;font-size:1.12rem;letter-spacing:.04em;color:var(--cream);margin:0 0 .9rem;}
+.tier ul{list-style:none;margin:0;padding:0;}
+.tier li{font-family:'Cormorant Garamond',serif;font-size:1.04rem;line-height:1.55;color:var(--cream);
+  opacity:.86;padding:.33rem 0 .33rem 1.1rem;position:relative;}
+.tier li::before{content:'\00B7';position:absolute;left:.2rem;color:var(--gold);}
+.tier li a{color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(156,138,106,.45);}
+.prices{border:1px solid rgba(156,138,106,.4);background:rgba(156,138,106,.05);padding:1.4rem 1.7rem;margin:0 0 1.2rem;}
+.prices p{font-family:'DM Mono',monospace;font-size:.82rem;letter-spacing:.08em;color:var(--gold-l);
+  margin:0 0 .6rem !important;opacity:1 !important;}
+.prices p:last-child{margin-bottom:0 !important;}
+.fill{display:inline-block;min-width:6em;border-bottom:1px solid rgba(156,138,106,.55);}
+
+/* the handwritten note */
+.note{border-left:2px solid rgba(201,168,76,.5);padding:.3rem 0 .2rem 1.7rem;
+  margin:2.4rem 0 2.2rem;max-width:40em;}
+.note p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+  font-size:1.14rem !important;line-height:1.8;color:var(--cream) !important;
+  opacity:.95 !important;margin:0 0 1rem !important;}
+.note p:first-child{font-size:1.22rem !important;opacity:1 !important;}
+.note p.note-sig{font-family:'Caveat','Segoe Script','Bradley Hand',cursive;font-style:normal !important;
+  font-size:2.5rem !important;line-height:1 !important;color:var(--gold-l) !important;
+  opacity:1 !important;margin:.9rem 0 0 !important;}
+@media(max-width:540px){.note{padding-left:1.1rem;}.note p.note-sig{font-size:2.2rem !important;}}
+
+/* pointer across to the intermediary page */
+.seealso{border:1px solid rgba(201,168,76,.55);background:rgba(201,168,76,.07);
+  padding:1.6rem 1.8rem 1.7rem;margin:1.8rem 0 2.4rem;text-align:center;}
+.seealso p{margin:0 0 1.2rem !important;}
+.seealso-btn{display:inline-block;background:var(--gold);color:var(--ink);
+  font-family:'DM Mono',monospace;font-size:.82rem;font-weight:600;letter-spacing:.17em;
+  text-transform:uppercase;text-decoration:none;padding:.95em 2.1em;
+  transition:transform .15s,filter .2s;}
+.seealso-btn:hover{filter:brightness(1.12);transform:translateY(-2px);}
+
+/* truck concepts */
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.3rem 0 .8rem;align-items:center;}
+.cgrid a{display:block;min-width:0;}
+.cgrid img{width:100%;height:auto;display:block;border:1px solid rgba(156,138,106,.3);
+  transition:transform .15s,border-color .2s;}
+.cgrid a:hover img{transform:translateY(-3px);border-color:rgba(156,138,106,.75);}
+.ccap{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--cream);opacity:.55;line-height:1.8;margin:0 0 2rem !important;}
+@media(max-width:540px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* testimonial */
+.tq{font-style:italic;font-size:1.22rem !important;color:var(--cream) !important;opacity:1 !important;
+  margin:0 0 .35rem !important;}
+.tc{font-family:'DM Mono',monospace;font-size:.62rem !important;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);opacity:.85 !important;line-height:1.9;margin:0 0 2rem !important;}
+.tc a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(156,138,106,.4);}
+
+/* the sales-program budget */
+.sublab{font-family:'DM Mono',monospace;font-size:.62rem !important;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold) !important;opacity:.95 !important;
+  margin:2.3rem 0 .9rem !important;}
+.bud{margin:1.4rem 0 .9rem;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.bud table{border-collapse:collapse;width:100%;min-width:430px;
+  font-family:'DM Mono',monospace;font-size:.72rem;color:var(--cream);}
+.bud th,.bud td{padding:.5em .7em;text-align:right;white-space:nowrap;
+  border-bottom:1px solid rgba(234,227,211,.07);}
+.bud th:first-child,.bud td:first-child{text-align:left;white-space:normal;min-width:11.5em;
+  font-family:'Cormorant Garamond',serif;font-size:.98rem;letter-spacing:0;opacity:.9;}
+.bud thead th{color:var(--gold);text-transform:uppercase;font-size:.6rem;letter-spacing:.18em;
+  padding-bottom:.75em;border-bottom:1px solid rgba(156,138,106,.42);}
+.bud tr.sec td{color:var(--gold);text-transform:uppercase;font-family:'DM Mono',monospace;
+  font-size:.58rem;letter-spacing:.18em;padding-top:1.4em;border-bottom:none;opacity:.8;}
+.bud tr.tot td{border-top:1px solid rgba(156,138,106,.28);}
+.bud tr.key td{color:var(--gold-l);}
+.bud .neg{color:#C9887A;}
+.budcap{font-family:'DM Mono',monospace;font-size:.57rem !important;letter-spacing:.15em;
+  text-transform:uppercase;opacity:.5 !important;margin:0 0 1.6rem !important;}
+</style><style>
+.ps-price{width:100%;border-collapse:collapse;font-family:'Cormorant Garamond',serif;}
+.ps-price td{padding:.5rem 0;font-size:1.12rem;color:var(--cream);opacity:.92;
+  border-bottom:1px solid rgba(234,227,211,.08);}
+.ps-price tr:last-child td{border-bottom:none;}
+.ps-price .ps-n{text-align:right;color:var(--gold-l);opacity:.95;}
+.ps-note{font-style:italic;opacity:.62 !important;font-size:1rem !important;margin-top:-.4rem !important;}
+.ps-letter p{font-size:1.06rem;line-height:1.8;}
+.ps-head{font-family:'DM Mono',monospace !important;font-size:.68rem !important;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold) !important;opacity:1 !important;margin-bottom:1.2rem !important;}
+.ps-foot{font-size:.98rem !important;opacity:.68 !important;font-style:italic;}
+.ag-wrap a{color:var(--gold-l);}
+</style>
+<header class="phero">
+  <div class="phero-in">
+    <p class="phero-k">Paper Gun</p>
+    <h1 class="phero-t">A Sponsorship Opportunity</h1>
+  </div>
+</header>
+
+
+<div class="ag-wrap">
+
+  <p class="ag-lead">Performed it in a room that serves your product, and the audience is not watching the world of the story &mdash; they are sitting in it.</p>
+
+  <p>I am a touring performer, taking an original operetta around rooms that have a piano, or can get one in (or, where necessary, a keyboard &mdash; reluctantly). The proposition is simple: turn a room where your product belongs into a theatre for an evening, and let the evening carry the product rather than interrupt it.</p>
+
+  <h2>Who it fits</h2>
+
+  <p>Wine and food are the natural first thought, Italian houses most naturally of all &mdash; the piece carries three Neapolitan opera adaptations. But the logic is not limited to what is consumed in the room. Any product with a setting has a version of this: a piano, a furniture house, for one, whose chairs the audience is sitting in all evening.</p>
+
+  <p>The test is whether the product belongs in the room the story happens in. If it does, the audience spends two hours inside the product rather than beside an advertisement for it.</p>
+
+  <h2>Sponsorship One</h2>
+
+  <p class="sublab">What your product gets</p>
+
+  <p class="sublab">&mdash; In the room</p>
+  <ul class="ag-list">
+    <li>Written into the script &mdash; into the tavern scene, where the character calls to the barman for it, which is what sets up the callback, and the shot glass line</li>
+    <li>A bottle sitting on the piano</li>
+    <li>In the callback sing-along, the line the room sings back &nbsp;<a href="./main-site.html#singalong">watch &rarr;</a></li>
+    <li>Film of both, yours to use as you see fit</li>
+    <li>Named in the seventy-six page printed program &nbsp;<a href="./PaperGun-program.pdf">read the program &rarr;</a></li>
+    <li>On every flyer for every date</li>
+    <li>On the scene-change poster boards</li>
+    <li>Served or shown in the room as arranged with the venue</li>
+  </ul>
+
+  <p class="sublab">&mdash; On the road &mdash; the long view</p>
+  <ul class="ag-list">
+    <li>The truck and camper wrapped around your product and this show, travelling the country between dates and parked outside every venue on the night</li>
+  </ul>
+
+  <div class="ag-box">
+    <table class="ps-price">
+      <tr><td>Price</td><td class="ps-n">for three years</td></tr>
+      <tr><td>Price</td><td class="ps-n">for twelve months</td></tr>
+      <tr><td>Wrap fabrication</td><td class="ps-n">$4,000 one-off</td></tr>
+    </table>
+    <p style="margin:1rem 0 0;"><a href="./truckhomage.html">See the truck &rarr;</a></p>
+  </div>
+
+  <p>A tie-in that lives inside the story is considerably more than something printed on a flyer.</p>
+
+  <p>That puts a moving advertisement for a bottle on every road I drive and in every place I park &mdash; outside the venue on the night, and everywhere in between. It is already a vehicle people stop and photograph.</p>
+
+  <p>Everyone is trying something unusual these days as a performance venue &mdash; a concert in an office, played behind a shop counter desk, became its own genre, the tiny desk concert. This is another: but here the room is not the venue, it is the set. It fits the product and it fits the kind of customer the product wants.</p>
+
+  <h2>A sample letter from the sponsor to their customer</h2>
+  <p class="ps-note">A specimen, for the sponsor to adapt and send under their own name.</p>
+
+  <div class="ag-box ps-letter">
+    <p class="ps-head">PREVIEW TOUR</p>
+
+    <p>We are proud to sponsor and present a preview tour in conjunction with ABC bottle, in support of the artist Paul Tosh, who has written and produced an operetta on its preview tour, about letting go, by learning to live with; &ldquo;Paper Gun&rdquo; &mdash; a one-man murder mystery about a crime where nobody died. (See video on <a href="https://www.tosh42.com">www.tosh42.com</a>.)</p>
+
+    <p>Paper Gun is a high class product for down to earth people today &mdash; not least because three Neapolitan opera songs with his own new lyrics &mdash; none of which carry any copyright issue &mdash; are part of his show. See the opera adaptation video, the second one down on the landing page of the website.</p>
+
+    <ul class="ag-list">
+      <li><strong>The full operetta in one night</strong> &mdash; three acts of 35 minutes, with two 10-minute breaks and a 10-minute talkback. Roughly two and a half hours. &nbsp;$____ / or door-split arrangement</li>
+      <li><strong>The operetta over two nights</strong> &mdash; restructured as two acts of fifty minutes, one on each night, with a ten-minute talkback at the end of the second. &nbsp;$____ / or door-split arrangement</li>
+      <li><strong>The combo set</strong> &mdash; a broader introduction to material from the original operetta, &ldquo;Paper Gun&rdquo;, plus his &ldquo;The Song Is The Play&rdquo; (iconic songs as living theatre): Bob Dylan, Neil Diamond, The Beatles and Billy Joel, all with live looping piano. Neapolitan song with new words, stories from the road, and a talkback. &nbsp;$____ / or door-split arrangement</li>
+    </ul>
+
+    <p>Every detail is cataloged in his performance agreement, the venue partnership agreement and the rider page (all on the web site). There simply needs to be a liaison aware of a small list of focused requirements, for the best results on the night.</p>
+
+    <p>Paul says if you can get a real piano in, it is a great deal better. It is not only far more classy &mdash; the music is exponentially better. You do have a choice if you do not already have one. Paul can bring a keyboard for an extra charge, but just a little more is better spent on getting a piano in, as the difference in the performance is disproportionate.</p>
+
+    <p>There are a few technical requirements, as seen on the performance agreement page, <a href="./agreement.html">tosh42.com/agreement</a>. Covered directly between an appointed liaison and Paul, <a href="mailto:bookings@tosh42.com">bookings@tosh42.com</a>. The tech rider page, <a href="./rider.html">tosh42.com/rider</a>, has pro-sound information needed for any size of room.</p>
+
+    <p>Enclosed are also two choices as to how to run the event. First, the show format.* Second, whether to run as a 60/40 venue partnership ticket split, or as a flat fee if you are offering a free promotional evening. Please see the enclosed sample invitations &mdash; an A/B choice of show format &mdash; which you can send out, along with Paul&rsquo;s web site, to market to patrons either as an invitation or as an opportunity to buy tickets.</p>
+
+    <p class="ps-foot">* You can elect for the one-hour combo show as a way of testing interest in the full operetta for another.</p>
+
+    <p>Paul can set up a ticket-buying page exclusively for your venue, and give you a link to a unique key for the downloadable Ticket Tailor app, which allows you to turn any phone into a point-of-sale device.</p>
+
+    <p>Press release provided as you require.</p>
+
+    <p>Please be in touch with Paul regarding scheduling and the technical requirements, and with us regarding all business details.</p>
+  </div>
+
+</div>
+
+
+<!-- ── LIGHTBOX ──────────────────────────────────────────────────────
+     Lives in the shell, not in the gated body: that body is injected
+     with innerHTML, and injected <script> never runs. Clicks are caught
+     by delegation, so it works on content that arrives after unlock. -->
+<style>
+#lb{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;
+    background:rgba(8,6,4,.94);padding:3vmin;}
+#lb.open{display:flex;}
+#lb img{max-width:94vw;max-height:94vh;width:auto;height:auto;display:block;
+    border:1px solid rgba(156,138,106,.55);box-shadow:0 24px 90px rgba(0,0,0,.6);}
+#lb-x{position:absolute;top:1.1rem;right:1.4rem;background:none;border:none;cursor:pointer;
+    color:rgba(234,227,211,.75);font-size:2.1rem;line-height:1;padding:.2rem .5rem;font-family:inherit;}
+#lb-x:hover{color:#fff;}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Poster">
+  <button id="lb-x" type="button" aria-label="Close">&times;</button>
+  <img alt=""/>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img');
+  function open(src,alt){ im.setAttribute('src',src); im.setAttribute('alt',alt||'');
+    lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow='';
+    im.removeAttribute('src'); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('.pgrid a, a[data-lightbox]');
+    if(a){ var img=a.querySelector('img');
+      e.preventDefault(); open(a.getAttribute('href'), img?img.getAttribute('alt'):''); return; }
+    if(e.target===lb || e.target.id==='lb-x'){ close(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && lb.classList.contains('open')) close();
+  });
+})();
+</script>
+</body>
+</html>
