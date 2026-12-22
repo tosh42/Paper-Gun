@@ -73,6 +73,19 @@ footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;t
 .photo-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.8rem;}
 .photo-band img{width:100%;height:auto;display:block;border:1px solid var(--border);}
 
+.sec-h{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(1.2rem,2.6vw,1.65rem);letter-spacing:.06em;color:var(--cream);margin-bottom:.95rem;}
+.rig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem;margin-top:2rem;}
+.rig-card{border:1px solid var(--border);background:rgba(255,255,255,.02);padding:1.7rem 1.6rem;}
+.rig-card h3{font-family:'DM Mono',monospace;font-weight:400;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l);margin-bottom:1.1rem;}
+.rig-card ul{list-style:none;margin:0;padding:0;}
+.rig-card li{position:relative;padding-left:1.15rem;margin-bottom:.6rem;font-size:clamp(.97rem,1.7vw,1.07rem);line-height:1.75;color:var(--cream);opacity:.82;}
+.rig-card li::before{content:"\2014";position:absolute;left:0;color:var(--gold);opacity:.55;}
+.rig-card li .sup{display:block;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-top:.15rem;}
+.pitch{max-width:720px;margin:0 auto;text-align:center;}
+.pitch .body{text-align:left;}
+.pitch .close{font-style:italic;color:var(--gold-l);margin-top:1.4rem;font-size:clamp(1.02rem,1.9vw,1.22rem);line-height:1.7;}
+@media(max-width:600px){.rig-card li,.rig-card li .sup{opacity:1 !important;}}
+
 
 .wrap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:2rem;}
 .hatcredit{max-width:340px;margin:2.4rem auto 0;text-align:center;}
@@ -235,6 +248,18 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   </div>
 </div>
 
+<div class="rule"></div>
+
+<div class="wrap">
+  <div class="pitch">
+    <p class="sec-label">What It Is For</p>
+    <h2 class="sec-h">A self-driving hotel room</h2>
+    <p class="body">I travel for work and I cover a lot of ground. I never liked going in and out of hotels, and I always want my own things with me, set up the way I like them. Across the USA there are free and very cheap places to camp.</p>
+    <p class="body">No hotels and no hotel costs. Very little travel logistics. And the office drives itself &mdash; FSD on every journey.</p>
+    <p class="close">Ideal for a traveling salesman. Or a musician.</p>
+  </div>
+</div>
+
 <div class="wrap">
   <p class="sec-label">With Thanks To</p>
   <div class="thanks-grid">
@@ -337,6 +362,46 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <div class="rule"></div>
 
 <div class="wrap">
+  <p class="sec-label">The Rig</p>
+  <h2 class="sec-h">Truck and camper</h2>
+  <p class="body">The two halves travel as one unit. The camper comes off when the truck is needed on its own.</p>
+  <div class="rig-grid">
+    <div class="rig-card">
+      <h3>The truck</h3>
+      <ul>
+        <li>Tesla Cybertruck, Foundation Series</li>
+        <li>Satin white wrap with gold accents</li>
+        <li>All windows tinted, full UV protection</li>
+        <li>Custom puddle lights</li>
+        <li>Rear seats removed, custom shelf system carrying the live rig</li>
+        <li>Extended center console, built out<span class="sup">TesStudio</span></li>
+        <li>Passenger-seat work table with an extender arm that reaches over to the driver&rsquo;s side &mdash; made for working while charging, and usable under supervised FSD</li>
+        <li>Frunk cushions, for a shady seat outside</li>
+        <li>BOSE monitor setup for working on the road</li>
+      </ul>
+    </div>
+    <div class="rig-card">
+      <h3>The camper</h3>
+      <ul>
+        <li>CyberPhoenix slide-in pop-up by Phoenix Campers, Colorado</li>
+        <li>Aluminum build, 1,350 lb, sleeps up to four per the builder</li>
+        <li>Camera on the rear door, wired into the Tesla system so the truck does not register the camper</li>
+        <li>Glass pass-through and Breezer vent carry the truck&rsquo;s AC into the camper</li>
+        <li>Bouge RV air conditioning and heat system</li>
+        <li>Torklift turnbuckles and ratchet straps for mounting</li>
+        <li>ICECO APL35 fridge freezer</li>
+        <li>Propane gas water heater</li>
+        <li>Inside and outside shower</li>
+        <li>Porta-potti toilet</li>
+        <li>Stealth camping mode with the roof closed</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="wrap">
   <p class="sec-label">The Build</p>
   <p class="body">What follows is the list of adaptations, with thanks to the suppliers who made each one possible. This is probably the most adapted and customized Cybertruck out there.</p>
   <ul class="build-list">
@@ -344,6 +409,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
     <li><strong>Rear seats removed</strong> and a custom shelf fitted to carry the live rig &nbsp;<span class="sup"><a href="https://www.pro-fabassociates.com" target="_blank" rel="noopener" style="color:inherit;">ProFab</a></span></li>
     <li><strong>Lap-crossing velcro work table</strong>, also built by ProFab</li>
     <li><strong>BOSE monitor system</strong> for editing on the road</li>
+    <li><strong>Extended center console</strong>, built out, and the extender arm on the work table &nbsp;<span class="sup">TesStudio</span></li>
     <li><strong>All windows tinted</strong> with full UV protection &nbsp;<span class="sup"><a href="https://www.urbanwerksgarage.com" target="_blank" rel="noopener" style="color:inherit;">Urban Werks, Lancaster</a></span></li>
     <li><strong>Second Tesla camera</strong> — housing at the back of the camper; a hole drilled inside the tailgate reaches the camera plug, switched over and re-calibrated &nbsp;<span class="sup"><a href="https://3dprintmaster.co" target="_blank" rel="noopener" style="color:inherit;">Zak at 3D Print Master, Manheim</a></span></li>
     <li><strong>Special cables</strong> for the Tesla camera repositioning &nbsp;<span class="sup"><a href="https://www.pasternack.com" target="_blank" rel="noopener" style="color:inherit;">Pasternack</a></span></li>
