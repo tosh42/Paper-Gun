@@ -629,7 +629,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <section class="wrap wide" style="padding-top:1rem;">
   <p class="vid-title">Live in the Making 1</p>
   <div class="clips">
-    <div class="video-wrap"><iframe id="clipsFrame" src="https://www.youtube.com/embed/KYnh7MJivKI?rel=0" title="Live in the Making 1 &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe id="clipsFrame" src="https://www.youtube.com/embed/gKB_r7sZjUk?rel=0" title="Live in the Making 1 &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <nav class="chapters" aria-label="Chapters in this video">
       <p class="ch-head">In this video</p>
       <ol>
@@ -639,11 +639,11 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
         <li><button type="button" data-t="136"><span class="ch-t">2:16</span>Opera adaptations</button></li>
         <li><button type="button" data-t="227"><span class="ch-t">3:47</span>Live looping</button></li>
         <li><button type="button" data-t="331"><span class="ch-t">5:31</span>A few laughs</button></li>
-        <li><button type="button" data-t="439"><span class="ch-t">7:19</span>Sing along</button></li>
-        <li><button type="button" data-t="599"><span class="ch-t">9:59</span>Mr Hay</button></li>
-        <li><button type="button" data-t="699"><span class="ch-t">11:39</span>Paper Gun: Talk Back</button></li>
-        <li><button type="button" data-t="780"><span class="ch-t">13:00</span>Classic song as theatre</button></li>
-        <li><button type="button" data-t="865"><span class="ch-t">14:25</span>About Paper Gun II</button></li>
+        <li><button type="button" data-t="448"><span class="ch-t">7:28</span>Sing along</button></li>
+        <li><button type="button" data-t="608"><span class="ch-t">10:08</span>Mr Hay</button></li>
+        <li><button type="button" data-t="708"><span class="ch-t">11:48</span>Paper Gun: Talk Back</button></li>
+        <li><button type="button" data-t="789"><span class="ch-t">13:09</span>Classic song as theatre</button></li>
+        <li><button type="button" data-t="874"><span class="ch-t">14:34</span>About Paper Gun II</button></li>
       </ol>
     </nav>
   </div>
@@ -1108,7 +1108,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   var f=document.getElementById('clipsFrame'); if(!f) return;
   document.querySelectorAll('.chapters button').forEach(function(b){
     b.addEventListener('click',function(){
-      f.src='https://www.youtube.com/embed/KYnh7MJivKI?rel=0&autoplay=1&start='+b.getAttribute('data-t');
+      f.src='https://www.youtube.com/embed/gKB_r7sZjUk?rel=0&autoplay=1&start='+b.getAttribute('data-t');
       document.querySelectorAll('.chapters button.on').forEach(function(o){o.classList.remove('on');});
       b.classList.add('on');
       if(window.innerWidth<=820){f.scrollIntoView({behavior:'smooth',block:'center'});}
