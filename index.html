@@ -205,11 +205,15 @@ footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;t
 .fmt img{width:100%;height:auto;display:block;}
 .fmt-item{min-width:0;}
 .fmt-cap{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);opacity:.8;text-align:center;margin:.45rem 0 0;line-height:1.6;}
-/* Desktop only: the three formats as a triangle — one at the apex, two below it. */
+/* Two format posters side by side on desktop; they stack on a phone. */
 @media(min-width:861px){
   .fmt-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1.6rem;max-width:420px;align-items:start;}
-  .fmt-item:first-child{grid-column:1 / -1;justify-self:center;width:calc((100% - 1.6rem) / 2);}
 }
+/* The pair at the top of the page — side by side at every width. */
+.hp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:420px;margin:0 auto;align-items:start;}
+/* The formats block now sits above "Or a third way" — give the turn some air. */
+.combo .fmt-kick{margin-bottom:1.2rem;}
+.combo .fmt-hint{margin-bottom:2.4rem;}
 .fmt-hint{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.85;text-align:center;margin-top:.85rem;line-height:2;}
 .fmt-hint a{color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(181,163,126,.45);padding-bottom:1px;}
 .fmt-hint a:hover{color:var(--cream);}
@@ -578,17 +582,14 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <!-- ── POSTER + INVITATION ── -->
 <section class="invite">
   <div class="poster-col">
-    <p class="fmt-kick">Three formats</p>
-    <div class="fmt-row">
-      <div class="fmt-item"><a class="fmt" href="OneNightGeneral.PNG" data-lightbox><img src="OneNightGeneral.PNG" alt="Poster: the whole operetta in one night &mdash; all three thirty-five minute acts, two breaks and a talkback." loading="lazy"/></a></div>
-      <div class="fmt-item"><a class="fmt" href="TwoNightsGeneral.PNG" data-lightbox><img src="TwoNightsGeneral.PNG" alt="Poster: the operetta over two nights &mdash; two acts of fifty minutes, one each night, with a talkback at the end of the second." loading="lazy"/></a><p class="fmt-cap">(or over two visits)</p></div>
-      <div class="fmt-item"><a class="fmt" href="ComboGeneral.PNG" data-lightbox><img src="ComboGeneral.PNG" alt="Poster: a one hour set of material from the operetta alongside The Song Is The Play, with live looping piano and a talkback." loading="lazy"/></a></div>
+    <div class="hp-row">
+      <a class="fmt" href="Driveback.PNG" data-lightbox><img src="Driveback.PNG" alt="Poster: Paul Tosh at the piano, with Libby Fox&rsquo;s words &mdash; last night made me feel like the pre-WWII era of the arts in society." loading="lazy"/></a>
+      <a class="fmt" href="posterquestion.PNG" data-lightbox><img src="posterquestion.PNG" alt="Poster: the preview tour of Paper Gun &mdash; what is music but a conversation?" loading="lazy"/></a>
     </div>
-    <p class="fmt-hint">Tap to enlarge<br/><a href="./rate-card.html">More on the rate card &rsaquo;</a></p>
+    <p class="fmt-hint">Tap to enlarge</p>
   </div>
 
   <div class="invite-text">
-    <p style="max-width:30em;margin:0 0 1.15rem;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1rem,2.15vw,1.42rem);line-height:1.5;color:var(--gold-l);opacity:.95;letter-spacing:.01em;text-wrap:pretty;">&ldquo;What is music but a conversation?! What is a conversation but making love!? What is love, now that is the question, and the answer is always to be.&rdquo;</p>
     <p class="who" style="margin-bottom:.5rem;">Paul Tosh</p>
     <p class="kind" style="margin-top:0;margin-bottom:1.55rem;">Touring, performing his own composition</p>
     <h1>Paper Gun</h1>
@@ -700,6 +701,12 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 
 <!-- ══ OR A COMBINATION ══ -->
 <section class="combo">
+  <p class="fmt-kick">Three formats</p>
+  <div class="fmt-row">
+      <div class="fmt-item"><a class="fmt" href="OneNightGeneral.PNG" data-lightbox><img src="OneNightGeneral.PNG" alt="Poster: the whole operetta in one night &mdash; all three thirty-five minute acts, two breaks and a talkback." loading="lazy"/></a></div>
+      <div class="fmt-item"><a class="fmt" href="TwoNightsGeneral.PNG" data-lightbox><img src="TwoNightsGeneral.PNG" alt="Poster: the operetta over two nights &mdash; two acts of fifty minutes, one each night, with a talkback at the end of the second." loading="lazy"/></a><p class="fmt-cap">(or over two visits)</p></div>
+  </div>
+  <p class="fmt-hint">Tap to enlarge<br/><a href="./rate-card.html">More on the rate card &rsaquo;</a></p>
   <p class="combo-kick">Or a third way</p>
   <h2 class="combo-line">Or you can have a combination concert like this</h2>
   <p class="combo-sub">Excerpts from the operetta, classic songs as theatrical prose, Neapolitan song with new words, stories from the road &mdash; and a talkback to close.</p>
