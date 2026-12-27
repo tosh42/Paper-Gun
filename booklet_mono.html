@@ -1,0 +1,790 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Paper Gun — Booklet</title><style>
+@page { size: 5.5in 8.5in; margin: 0.48in 0.46in 0.42in 0.46in;
+        @bottom-center { content: counter(page); font-family: Georgia, serif;
+                         font-size: 7pt; color: #777; } }
+@page :first { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 8.72pt;
+       line-height: 1.264; color: #111; margin:0; hyphens:auto; }
+section.pg { break-before: page; }
+section.pg:first-of-type { break-before: auto; }
+/* A section that carries on down the page it finds itself on, instead of
+   starting a fresh one. Used for the closing monologue, which is short enough
+   to sit under the end of the glossary. */
+section.pg.flow { break-before: auto; }
+h1 { font-size: 11.6pt; letter-spacing: .08em; text-transform: uppercase;
+     margin: 0 0 .55em; font-weight: bold; }
+h2 { font-size: 9.3pt; letter-spacing: .05em; text-transform: uppercase;
+     margin: 1.05em 0 .28em; font-weight: bold; }
+h2.gl { margin-top: 1.3em; border-top: .5pt solid #bbb; padding-top: .5em; }
+h2.sep { margin-top: 3.1em; }
+h3.term { font-size: 9.4pt; font-style: italic; font-weight: bold;
+          margin: .85em 0 .15em; }
+p { margin: 0 0 .5em; text-align: justify; }
+p.tight { margin: 0 0 .12em; text-align: left; }
+.small { font-size: 8.69pt; color: #333; }
+.note { font-size: 8.69pt; font-style: italic; margin-top: 1.2em; }
+.foot { font-size: 7.8pt; color: #555; font-style: italic; margin-top: 1.1em; }
+.kicker { font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; color:#555; }
+.ksub { font-size: 8.69pt; font-style: italic; color:#444; margin-bottom: 1.4em; }
+.kicker2 { font-size: 8pt; letter-spacing: .13em; text-transform: uppercase;
+           color:#555; margin: -.3em 0 1em; }
+.krow { margin: 0 0 .62em; }
+.klab { display:inline-block; width: 4.4em; font-weight: bold; vertical-align: top; }
+.kE {}
+.kN { font-style: italic; }
+.kB { font-style: italic; font-weight: bold; }
+.kR { font-weight: normal; font-size: 8.69pt; }
+.kdef { display: inline-block; width: calc(100% - 4.7em); font-size: 8.69pt; }
+.quote { border-left: 1.4pt solid #999; padding-left: .7em; margin-top: 1em; font-style: italic; }
+/* cover */
+.cover, .mid, .back { display: flex; align-items: center; justify-content: center;
+                       min-height: 7.5in; }
+.cover .cv, .mid > div, .back .bkwrap { text-align: center; width: 100%; }
+.cvt { font-size: 23pt; letter-spacing: .05em; font-weight: bold; }
+.cvs { font-size: 9.6pt; font-style: italic; margin-top: 1.1em; }
+.cvr { font-size: 8.69pt; letter-spacing: .2em; text-transform: uppercase; color:#555; margin-top:.3em; }
+.cvb { font-size: 11pt; letter-spacing: .3em; margin-top: 3.4em; }
+.patronwrap { width:100%; text-align:center; }
+.patron { font-size: 10pt; letter-spacing: .22em; }
+.signfor { font-size: 8.69pt; font-style: italic; color:#555; margin-top: 2.4em; }
+.sigline { border-bottom: .6pt solid #999; width: 68%; margin: 1.6em auto 0; }
+/* programme */
+.prog { font-size: 7.5pt; line-height: 1.16; }
+/* no heading is ever left alone at the foot of a page: it travels with what it introduces */
+h1, h2, h3, .kicker2, .sub-h, .pact, .pmark, h3.term, h2.gl { break-after: avoid-page; }
+h3.term + p, h2.gl + p, .pmark + .pitem, .pact + .pitem { break-before: avoid-page; }
+/* every testimonial attribution reads the same, whatever case it was typed in */
+.tw { text-transform: uppercase; }
+
+.pact { font-weight: bold; letter-spacing: .05em; margin: 1.5em 0 .16em; font-size: 7.7pt; }
+.pact:first-child { margin-top: 0; }
+.pitem { margin: 0; padding-left: .8em; text-indent: -.8em; }
+.pmark { font-weight: bold; letter-spacing: .12em; margin: .5em 0 .16em; font-size: 7.7pt; }
+.wact { font-weight: bold; letter-spacing: .1em; font-size: 8.69pt; margin-top: 1.25em; }
+.wtxt { font-size: 8.69pt; text-align: left; }
+/* body */
+.actdiv { display:flex; align-items:center; justify-content:center; min-height: 7.5in; }
+.actdiv > div { width:100%; text-align:center; }
+.actname { font-size: 13pt; letter-spacing: .13em; text-align:center; font-weight: bold;
+           hyphens: none; }
+.actpaper { font-size: 12pt; letter-spacing: .22em; text-align:center; margin-top: .55em;
+            color:#444; hyphens: none; }
+.song { font-weight: bold; letter-spacing: .07em; text-transform: uppercase;
+        font-size: 10.2pt; margin: 1.0em 0 .1em; break-after: avoid; }
+.song:first-child { margin-top: 0; }
+.songsub { font-style: italic; font-size: 8.69pt; color:#555; margin-bottom: .4em; break-after: avoid; }
+.spk { font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase;
+       color:#444; margin: .42em 0 .09em; break-after: avoid; }
+.spk.sN, .spk.sB { margin-left: 1.15em; }
+.grp { break-inside: avoid; }
+p.lE { margin: 0 0 .015em; text-align: left; }
+p.lN { margin: 0 0 .015em 1.15em; font-style: italic; text-align: left; }
+p.lB { margin: 0 0 .015em 1.15em; font-style: italic; font-weight: bold; text-align: left; }
+p.lR { margin: .5em 0 .4em; font-size: 8pt; letter-spacing: .035em; color:#444; text-align: left; }
+p.lG { margin: 0 0 .06em; font-size: 8.69pt; color:#444; text-align: left; }
+p.an { margin: 0 0 .60em; font-size: 9.00pt; }
+.curtain, .encore { text-align:center; font-size: 10pt; letter-spacing: .3em;
+                    margin: 1.8em 0 1.2em; font-weight: bold; }
+/* testimonials */
+.tq { font-style: italic; margin: 1.05em 0 .2em; }
+.tw { font-size: 7.6pt; letter-spacing: .1em; color:#555; }
+.psub { font-style: italic; font-size: 8.69pt; margin: -.35em 0 .35em; }
+.pby { font-size: 7.4pt; letter-spacing: .07em; color:#555; margin-bottom: 1em; }
+.bkname { font-size: 12pt; font-weight: bold; font-style: italic; }
+.bksub { font-size: 8.69pt; font-style: italic; color:#444; margin-bottom: 1em; }
+.shadowq p { font-size: 11pt; text-align:center; font-style: italic; margin:.3em 0; }
+.bkn { font-size: 14pt; letter-spacing: .26em; font-weight: bold; }
+.bkc { font-size: 8pt; color:#444; margin-top:.3em; }
+.bku { font-size: 8.69pt; margin-top:.3em; }
+.bkft, .bkst { font-size: 7.6pt; letter-spacing: .2em; color:#555; margin-top: 1.9em; }
+.sp3 { letter-spacing: .26em; }
+.bkf { font-size: 8.69pt; }
+.bkf span { color:#666; }
+.coverimg { padding:0 !important; display:block; height:8.5in; overflow:hidden; position:relative; }
+.coverimg img { position:absolute; top:-1px; left:-1px; width:calc(100% + 2px); height:calc(100% + 2px); object-fit:cover; display:block; }
+.marks { text-align:center; margin: 0 0 1.1em; }
+.marks .hat { width: 1.55in; display:block; margin: 0 auto .35em; }
+.markfig { text-align:center; margin:0 0 .35em; }
+.markfig img { display:block; margin:0 auto; }
+.gap { width:100%; }
+p.ksub { font-size: 8.69pt; font-style: italic; color:#444; margin-bottom:1.3em; }
+.marks .mop { width: 1.05in; display:block; margin: 0 auto .5em; }
+.ctr { text-align:center; }
+.ctrline { text-align:center !important; margin-left:0 !important; }
+h1.sp2 { letter-spacing: .16em; }
+.sig { margin-top: 1.1em; }
+.sig img { width: 1.75in; }
+.bookjacket { max-height: 3.1in; }
+.montage { width: 100%; max-height: 3.4in; object-fit: contain; display:block; margin: 0 auto 1.1em; }
+.dedic { font-style: italic; text-align: center; margin: 0 0 .5em; }
+/* a page set entirely centred (With Thanks) */
+.ctrpg, .ctrpg h1, .ctrpg h2, .ctrpg p, .ctrpg div { text-align: center !important; }
+.ctrpg p.tight { margin-left: 0; }
+.fig { margin: .75em 0 .85em; text-align:center; break-inside: avoid; }
+.fig img { max-width: 100%; max-height: 3.45in; width:auto; height:auto; }
+@page ibc { @bottom-center { content: none; } }
+.insideback{page: ibc;display:flex;align-items:center;justify-content:center;min-height:7.5in;padding:0;}
+.insideback img{max-width:100%;max-height:7.5in;width:auto;height:auto;display:block;margin:0 auto;}
+/* Paul — the author, to the room: the booklet's own prose voice, between rules */
+.paulblk { margin: 1.15em 0 1.25em; padding: .72em 0 .78em;
+           border-top: .5pt solid rgba(123,96,0,.55); border-bottom: .5pt solid rgba(123,96,0,.55);
+           break-inside: avoid-page; }
+.spk.sP { color: #7B6000; margin: 0 0 .3em; }
+p.lP { margin: 0 0 .42em; text-align: left; font-size: 9.1pt; text-indent: 0; }
+p.lP:last-child { margin-bottom: 0; }
+.kP { color:#7B6000; }
+h2.sep2 { margin-top: 1.25em; }
+h2.tbhead { font-size: 10.6pt; letter-spacing: .16em; margin: 0 0 .7em; }
+/* The talkback's spoken frame */
+.tbframe { margin: .2em 0 0; }
+.tbkick { font-size: 7.2pt; letter-spacing: .22em; font-weight: bold; color: #7B6000;
+          margin: 0 0 .75em; }
+.tbintro { margin: 0 0 1.0em; font-size: 9.2pt; font-style: italic; text-indent: 0;
+           text-align: left; }
+.tbh { font-size: 8.69pt; font-weight: bold; letter-spacing: .02em; margin: .95em 0 .25em;
+       text-align: left; break-after: avoid-page; }
+.tbp { margin: 0 0 .5em; font-size: 8.69pt; text-indent: 0; text-align: left; }
+/* full-bleed plate (the one opposite the inside back page) */
+@page plate { margin: 0; @bottom-center { content: none; } }
+.plate { page: plate; padding:0 !important; display:block; height:8.5in; overflow:hidden; position:relative; }
+.plate img { position:absolute; top:-1px; left:-1px; width:calc(100% + 2px); height:calc(100% + 2px); object-fit:cover; display:block; }
+/* the act plate: an image sitting on the page within the margins, forced onto a
+   left-hand page so that it FACES the act title when the booklet is open. */
+@page blank { @bottom-center { content: none; } }
+.blankleaf { page: blank; display:block; min-height:7.3in; }
+section.pg.platefit { break-before: left; display:flex; align-items:center;
+                      justify-content:center; min-height:7.35in; padding-top:0; padding-bottom:0; }
+.platefit img { max-width:100%; max-height:7.35in; width:auto; height:auto; display:block; margin:0 auto; }
+/* back cover: the mark at the head and the QR code */
+.bkimg { display:block; margin:0 auto .5em; max-width:100%; height:auto; }
+h1.sep2 { margin-top: 1.5em; }
+
+/* the aside that follows the house notice may split: border-top closes the first
+   fragment, border-bottom opens the second, which is how a book sets a broken box */
+.paulblk.openbox { break-inside: auto; }
+
+/* a stage direction travels with the line it announces */
+p.lR.cue { break-after: avoid-page; }
+
+.ctrfig{margin:.9em auto 1.1em;text-align:center;}
+.ctrfig img{display:block;margin:0 auto;max-width:100%;}
+
+/* after the script: back matter listed with page numbers */
+.pend { margin-top: 1.9em; border-top: .5pt solid #bbb; padding-top: .55em; }
+.pbm { display: flex; justify-content: space-between; align-items: baseline;
+       font-weight: bold; letter-spacing: .04em; margin: .26em 0; }
+.pbm .pno { font-weight: normal; }
+
+/* items Paul asked to open a page rather than hang at the foot of one */
+.song.brk, .encore.brk { break-before: page; }
+
+/* forces the sub-heading that follows onto a fresh page */
+.pgbrk{break-before:page;page-break-before:always;height:0;margin:0;}
+
+/* the notes page */
+.nt-sub{text-align:center;font-style:italic;font-size:9.5pt;color:#555;margin:0 0 1.6em;}
+.nt-rule{border-bottom:1px solid #d8d2c4;height:1.55em;margin:0;}
+</style></head><body><section class="pg coverimg">
+<img src="img_unpX/colour_image3.jpeg" alt="">
+</section>
+<section class="pg ">
+<div class="fig markfig"><img src="img_unpX/grey_image1.png" style="width:2.62in" alt=""></div>
+<p class="small">An intimate, original musical-theatre work about relief from resentment, identity and the struggle to let go, by learning to live with what cannot be changed.</p>
+<h1 class="ctr sp2">TWO VOICES, ONE PERFORMER</h1>
+<div class="krow"><span class="klab kE">E</span><span class="kdef">The protagonist. Sung, set in upright type. He is the one trying to get somewhere.</span></div>
+<div class="krow"><span class="klab kN">N</span><span class="kdef">The shadow. Spoken with an accent, set indented in italic. The voice that deflects, defends, and will not be held to account — until it is.</span></div>
+<div class="krow"><span class="klab kB">E + N</span><span class="kdef">Merged. Indented italic, in bold. Both at once.</span></div>
+<div class="krow"><span class="klab kR">Narrator</span><span class="kdef">The friend. Spoken, set in grey. Not part of the argument — the one who was there for it, and stayed.</span></div>
+<div class="krow"><span class="klab kP">Paul</span><span class="kdef">The author, speaking to the room. Set full width, between rules.</span></div>
+<p class="small">Follow the type: upright is E, indented italic is N. The hat carries two colors, because one man is playing both sides of himself (listen for the accent).</p>
+<p class="small">You are welcome to read along, and equally welcome to close this and just listen.</p>
+<div class="gap" style="height:0.95em"></div>
+<div class="fig markfig"><img src="img_unpX/grey_image4.png" style="width:1.51in" alt=""></div>
+</section>
+<section class="pg mid">
+<div class="patronwrap">
+<div class="patron">PATRON COPY</div>
+<div class="signfor">Signed for</div>
+<div class="sigline"></div><div class="sigline"></div>
+<div class="signfor">THE MEMO</div>
+<div class="signfor">Entirely optional: come dressed in black and white, any combination.</div>
+<div class="signfor">A testimony against blurring. You are not asked to do anything but listen. You may, however, find yourself deciding.</div>
+</div>
+</section>
+<section class="pg ">
+<h1 class="">ABOUT THE AUTHOR</h1>
+<p class="">Born in Scotland. Son of Avril ז״ל and Mori, both avid opera fans. Formed in piano bars in Europe. Seasoned across a decade of performances for senior communities on the American East Coast. Paul Tosh is a performer whose work refuses an easy distinction between entertainment, art and therapy.</p>
+<div class="quote">
+<p class="">His signature approach — The Song Is The Play — treats every performance as a piece of theater: looping piano, dramatic song, and the kind of presence that makes a familiar melody feel heard for the first time.</p>
+<p class="">“Live performance is exciting; there’s a great feeling between me and the people there. I am always improving one aspect or another. I was born, thank G-d, with determination, and with wanting to do better.</p>
+<p class="">Paper Gun is serious work, and I want it seen — but not just for its own sake. Because it gives something to people, and particularly because it can take someone out of misery, even for an evening. The goal is to bring people into sync — that’s what music does. Here the psychology is hopefully doing it too.</p>
+<p class="">With an audience in the room, the dignity of it shows.”</p>
+</div>
+<div class="gap" style="height:1.90em"></div>
+<div class="sig"><img src="img_unpX/grey_image5.jpeg" style="width:1.90in" alt=""></div>
+<h2>THE MIDNIGHT NOTE</h2>
+<div class="kicker2">14 OCTOBER 2026</div>
+<p class="">So it’s an extremely exciting time. It’s 2:30 in the morning. I finished a farm night shift. I’m looking at the stars. I’m realizing how close I am to something that’s like a dream — to have such a project, such a collection of work, which you have to have tremendous energy to perform. But I know that it touches people deeply. I want to say that, because people are coming for a long concert — which people do when it’s, well, when it’s good enough.</p>
+<p class="">I also realized had I not been put at such a distance, I would never have been able to finish it.</p>
+</section>
+<section class="pg ">
+<h1 class="">WHAT LED UP TO THE MIDNIGHT NOTE</h1>
+<div class="kicker2">MARCH 2026</div>
+<p class="">I had been enjoying the development of my performance work very much, and it was receiving heartfelt feedback. But there is an inescapable reality: however good you are as a performing artist, performing other people’s work — even with your own songs occasionally woven in, but without a larger context — is unlikely to take you where you want to go. I needed an entirely original piece. The idea of putting together a musical, though, was not appealing at all. I had tried something along those lines decades earlier and it had not worked, and I had little appetite for repeating the experience. Then, on Purim in 2026, I looked at the pieces I had been developing live — independently of any ambition — and saw a far stronger thread running through them than I had realized. They were not simply a collection of songs and ideas. There was a story, a theatrical world, and a connection between them I had not seen, and I found myself compelled to discover what was taking shape. Not realizing what the effort was going to be, I set about putting it together — to make it coherent, to pull every aspect of the presentation into one shape, and then to find a way to get it out there and secure the first performances. Still less did I know what it would take out of, and give to, me personally.</p>
+<div class="gap" style="height:0.95em"></div>
+<div class="fig ctrfig"><img src="img_unpX/grey_image6.png" style="width:3.47in" alt=""></div>
+<h2>WHAT HAPPENS ON STAGE</h2>
+<p class="">It isn’t a reading. It’s a fully performed show, in which I play three characters — the narrator, and the two voices of the man — and at times speak as myself. No costume, except for a hat — and sometimes a shirt split black and white. No props, except for a series of poster boards that help to create location. The rest is up to me: to make the characters vivid and real. And it has social content that is pertinent today throughout the world — the whole question of resentment, and the psychology under it.</p>
+</section>
+<section class="pg ">
+<h1 class="">WHY THIS SHOW EXISTS</h1>
+<div class="kicker2">AN ORIGINAL SONG CYCLE / OPERETTA</div>
+<h2>Some things don't let go of you.</h2>
+<p class="note">Paper Gun, about a conflicted opera star, was built in senior communities — years of conversations and collected wisdom. Some of the people I met carry resentment, some carry none. The difference is the point of the show.</p>
+<p class="">A paper theme tied to the shadow, and parallels about sacrifice. One man plays both sides of himself. The voice that seems to come from someone else is the one that turns out to be his.</p>
+<p class="">Few people close this chapter and leave it behind. Unresolved hurt sustains resentment, and resentment goes on shaping decisions long after the events.</p>
+<p class="">This is for people who were told to let it go — and couldn't.</p>
+<p class="note">Paper Gun is both an experience and an introduction to a method — a way of reclaiming a life from resentment. The ambition is simpler than that sounds. A song once said a thing for me that I had never managed to say for myself, and what I thought at the time was: it screams my scream for me. That is what I would want somebody to leave saying.</p>
+<h2>WHAT IT COSTS TO LOOK AWAY</h2>
+<p class="">It may take time to come to terms with something you can’t face.</p>
+<p class="">The cost isn’t only the thing you avoid. Avoiding it changes how you see everything else, until you can’t trust your own picture.</p>
+<p class="note">No single audience member participation is ever required. The audience is never singled out, addressed individually, or asked to disclose anything.</p>
+<p class="note">THE THIRD VOICE</p>
+<p class="note">Two voices do the arguing. A third one does not argue at all.</p>
+<p class="note">The Narrator is E’s friend. He is not inside the fight — no position to defend, nothing to win, no account to settle. He is the one who was there for all of it and did not leave. That is why he can tell the story. A friend is a Narrator: he holds the version of your life you cannot hold yourself, and gives it back to you without flinching and without charge.</p>
+<p class="note">Notice where he stands. He never corrects E and he never answers N. He speaks when the argument has worn itself out, and what he says is always larger than what has just happened. Some will hear a friend. Some will hear something further than a friend — the one who has watched the whole of it and loves the man anyway. The piece does not insist. It leaves the door open.</p>
+<p class="note">And watch what the evening does with gratitude. It opens with a man who cannot say thank you — I’ve never been able to really say how I thank. It closes, at the end of Act Three, with the thanks finally said, out loud, to everybody. That is the journey. Resentment cannot be reasoned away. It can be outlasted, by someone who stays.</p>
+</section>
+<section class="pg ">
+<h1 class="">PROGRAM</h1>
+<div class="prog">
+<div class="pact">ACT ONE — THE TRAP — PAPER GUN</div>
+<div class="pitem">1. Pressures — The nerves pre performance</div>
+<div class="pitem">2. This Is Mine — Generosity from performance not as a complaint</div>
+<div class="pitem">3. Beautiful Sunshine — A little full of himself after the performance</div>
+<div class="pitem">4. You Make Me Rock N Roll — Reasons or excuses</div>
+<div class="pitem">5. The Visitor — The shadow arrives</div>
+<div class="pitem">6. Tavern scene — Where he holds court</div>
+<div class="pitem">6.2 The Work / The  Journey — Moving is the proof</div>
+<div class="pitem">7. You and Your Own — Understanding the pattern</div>
+<div class="pitem">8. From a Watcher's Point of View — N observed</div>
+<div class="pitem">9. Who Knows Just Why — The protagonist questions himself</div>
+<div class="pitem">10. Paper Gun — The weapon named (exhibit A)</div>
+<div class="pitem">11. Don't Say Anything — The silence and isolation</div>
+<div class="pact">ACT TWO — THE STRUGGLE — PAPER CROWN</div>
+<div class="pitem">1. Bully the Bully — Call it self defense</div>
+<div class="pitem">2. Phenomenal Heart — Fighting back</div>
+<div class="pitem">3. The open secret — The impossible ask</div>
+<div class="pitem">4. Lemon Ice-Cream — She refuses the word. He sweetens it.</div>
+<div class="pitem">5. Two Faced — The unsent letter</div>
+<div class="pitem">5.1 "Torna a Surriento"</div>
+<div class="pitem">6. The Space Between — The prayer in the eye of the storm</div>
+<div class="pitem">7. Trauma Response — The most raw and honest piece in the collection</div>
+<div class="pitem">8. It’s the process — The shorter road</div>
+<div class="pitem">9. A Little Amnesty — The plea</div>
+<div class="pitem">10. Broken Man — The raw plea</div>
+<div class="pitem">11. Paper Crown — The turning point: vulnerability as the key</div>
+<div class="pitem">12. The Painting — soliloquy</div>
+<div class="pitem">12.2 The Destination — Arriving is the trap</div>
+<div class="pitem">13. Un Artiste — We sang alone</div>
+<div class="pact">ACT THREE — THE EMERGENCE — PAPER HEART</div>
+<div class="pitem">1. From a Living Grave — The descent and the return</div>
+<div class="pitem">2. Painful Bother — Farewell to the dynamic</div>
+<div class="pitem">3. Faith — The resolution</div>
+<div class="pitem">4. Rock N Roll / Sunshine — The return he rehearses, and never has</div>
+<div class="pitem">5. Just a Moment Away — Let me grieve for what once was</div>
+<div class="pitem">6. A Love Left Bleeding — The ceasefire, both of them sorry</div>
+<div class="pitem">7. Let Me Cry — The release / the prayer</div>
+<div class="pitem">8. An amelioration — When nothing quite rhymes</div>
+<div class="pitem">9. Who is really Boss — Ahead of the turn</div>
+<div class="pitem">10. Your Paper Heart — The only one who stayed</div>
+<div class="pitem">11. This Is Mine — Reclamation / generosity</div>
+<div class="pitem">12. Opera Star — The world is made for giving</div>
+<div class="pitem">13. For the Narrator — his feat</div>
+<div class="pmark">TALKBACK</div>
+<div class="pend">
+<div class="pbm"><span>Grieving the Living</span><span class="pno">55</span></div>
+<div class="pbm"><span>The Talkback</span><span class="pno">60</span></div>
+<div class="pbm"><span>Author’s Notes</span><span class="pno">63</span></div>
+</div>
+</div>
+</section>
+<section class="pg ">
+<h1 class="">BEFORE YOU BEGIN</h1>
+<p class="small">What you will see tonight is one man’s version of the work — lived vicariously, from a seat. If something in it touched a part of your own life, there’s a way to begin that work for yourself.</p>
+<p class="small">At the back of this program you’ll find the protocol the show is built on: a way of turning resentment into grief, so that it stops costing you. It’s best walked with a trained therapist beside you. The first part — getting the whole of it into words — can be done alone, at any hour, with whatever will listen.</p>
+<h1 class="sep2">THE SHAPE OF THE EVENING</h1>
+<div class="wact">ACT ONE</div><p class="wtxt">dressing room · opera encore · on the way to the apartment · at his apartment window · the tavern (where he holds court)</p>
+<p class="small">The charge. The grievance is stated at full height, the weapon is named, and you are invited to agree with it.</p>
+<div class="wact">ACT TWO</div><p class="wtxt">the tavern with her</p>
+<p class="small">The cross-examination. The other side gets its account, in its own voice — and the only one here who can put it is the one you already convicted.</p>
+<div class="wact">ACT THREE</div><p class="wtxt">the tavern alone / in the painting</p>
+<p class="small">The verdict. It is not the one you came in expecting.</p>
+<p class="small">One piano. Three acts. Thirty-five minutes each.</p>
+<p class="small">Approximately two and a half hours — two intervals of ten to fifteen minutes, plus a ten-minute talkback.</p>
+<p class="small">Paper Gun is a full-length work in three acts. Not a set — an evening. Original music throughout. It goes deep. Ten years of playing this material to rooms taught me what it does to people, and that is why it’s built with care.</p>
+</section>
+<section class="pg blankleaf"></section><section class="pg platefit"><img src="img_unpX/grey_image8.jpeg" alt=""></section><section class="pg actdiv"><div><div class="actname">ACT ONE — THE TRAP</div><div class="actpaper">PAPER GUN – EXHIBIT A</div></div></section><section class="pg body">
+<p class="lR cue">HOUSE LIGHTS UP</p>
+<p class="lR">the Narrator</p>
+<p class="lR">And we saw into his eyes and realized that, just at the end of his actions, our dreams could come true. This is the artist! He has been making his case for a long time. Tonight you will hear it all.</p>
+<p class="lR">He would like you to agree with him.</p>
+<div class="paulblk">
+<div class="spk sP">PAUL</div>
+<p class="lP">I've never been really able…</p>
+<p class="lP">I've never known how, to thank.</p>
+<p class="lP">Is there a tear coming down from my eye!?</p>
+<p class="lP">A friend like you, you could never imagine.</p>
+<p class="lP">I must've done something good,</p>
+<p class="lP">I must've done something good,</p>
+<p class="lP">but why?</p>
+</div>
+<p class="lR cue">AN OPERA STAR IS WARMING UP IN THE MIRROR</p>
+<p class="lE">E / N</p>
+<p class="lE">…Musing</p>
+<p class="lE">Moota    Ma quando / Chen Doh / Figaro …</p>
+<p class="lE">When I hear your voice, I change my mind</p>
+<div class="song">1. PRESSURES</div>
+<div class="songsub">[ The nerves pre performance ]</div>
+<div class="spk sE">E</div><p class="lE">Don't let the tensions</p><p class="lE">and the pressures overwhelm you.</p><p class="lE">Your standards are bigger than this —</p><p class="lE">fight for the right to determine the venue,</p><p class="lE">a place where meaning exists.</p><p class="lE">Kicking and screaming is fine if they drag you</p><p class="lE">to a world that is just the abyss.</p><p class="lE">Just remember:</p><p class="lE">value is not defined by vocation,</p><p class="lE">by season…</p><p class="lE">It’s raining outside and it’s the middle of the summer</p><p class="lE">….but sometimes a kiss.</p><p class="lE">Look for no more in yourself or others.</p><p class="lE">No greater complexity chimes.</p><p class="lE">No standard or bearer of words or tunes,</p><p class="lE">however refined are the rhymes.</p><p class="lE">Seek to be seeking — live to live.</p><p class="lE">Reactions and actions combined.</p><p class="lE">Remember: triumph is a game, love is the name.</p><p class="lE">May the best man win</p><div class="spk sN">N</div><p class="lN">or complain.</p><p class="lR ctrline">the Narrator</p><p class="lR ctrline">Talking of complaining…. please turn off your cell phones☎</p><p class="lR ctrline">- including vibrate</p><p class="lR">thank you</p><div class="paulblk">
+<div class="spk sP">PAUL</div>
+<p class="lP">Every difficult relationship has two people in it. Tonight, they're both me. Say something true to someone you love and if the painter steps out of the painting, you are left in something beautiful, but holding both sides of whether you did the right thing… (not wanting to do the wrong thing in the end it’s the same as wanting to do the right thing), …sometimes (you’re left alone in that picture) for a very long time.</p>
+<p class="lP">…Long enough and you’re the visitor, like that dramatic voice in our head we so easily applaud, the Opera Star our brother Jacques</p>
+</div>
+<div class="spk sE">E</div><p class="lE">Mootadachendo</p><p class="lE">Maquando</p><p class="lR cue">THE FINALE OF THE OPERA</p><p class="lE">﻿</p><div class="spk sE">E</div><p class="lE">Now I'm on the stage</p><p class="lE">a Hollywood actor</p><p class="lE">would never do this.</p><p class="lE">…Tell us some more</p><p class="lE">The reason we are here is never a factor.</p><p class="lE">Just moving your lips.</p><p class="lE">You learn the score</p><p class="lE">We all know we all know</p><p class="lE">beluga caviar we all know</p><p class="lE">we all know the truth is never far</p><p class="lE">Officially I'm at the bar.</p><p class="lE">Provisionally with a Cuban cigar</p><p class="lE">I am I am I am predictably an opera star.</p><div class="grp"><div class="spk sN">N</div><p class="lN">We all have a story</p></div><div class="grp"><div class="spk sE">E</div><p class="lR cue">TO THE AUDIENCE JUST BEFORE COMING OFF STAGE FROM THE PERFROMANCE ﻿</p></div><div class="song">2. THIS IS MINE</div>
+<div class="songsub">[ Generosity from performance not as a complaint]</div>
+<div class="spk sE">E</div><p class="lE">This is mine, but you can have it.</p><p class="lE">This is mine, but you can have it.</p><p class="lE">This is mime, but you can have it —</p><p class="lE">'cause it's all I've got to give.</p><p class="lE">“That’s the way it is, that’s the way it is,  you only have in life what you give away”</p><p class="lE">Mr Hay</p><p class="lR cue">ON THE WAY BACK TO HIS APARTMENT ﻿</p><div class="grp"><div class="spk sE">E</div><p class="lE">Thousands of people saw me performing tonight. Not one of them will call.</p></div><div class="spk sN">N</div><p class="lN">You call that lonely? Let me introduce you to a few people.</p><p class="lN">….wake up Brother Jack!</p><p class="lN">—we all get to choose what we regret.</p><p class="lR">Frère Jacques</p><p class="lR">Bing bang bong…..</p><p class="lR cue">THE PHONE RINGS, IT’S HIS EX</p><div class="grp"><div class="spk sE">E</div><p class="lE">Hello</p><p class="lR">repeating what he hears on the phone</p><p class="lE">Great performance tonight – thank you, I’m like a little brother to you now Brother Jacques “Frere Jacqu hu!”, do I regret that we broke up, was my career more important than the marriage”</p></div><div class="song">3. BEAUTIFUL SUNSHINE</div>
+<div class="songsub">[A little full of himself after the  performance ]</div>
+<div class="spk sE">E</div><p class="lE">At the end of the day of marked success</p><p class="lE">I take out my cufflinks as I get undressed</p><p class="lE">I remember you as I climb the stairs</p><p class="lE">Acutely aware I was glad you were there</p><p class="lE">And even though I was asleep and unaware,</p><p class="lE">I was happy to have someone who cares.</p><div class="grp"><div class="spk sN">N</div><p class="lN">But I wake up in the morning, beautiful sunshine,</p><p class="lN">I wake up in the morning all I see is You</p><p class="lN">all I see is You..</p></div><div class="song">4. YOU MAKE ME ROCK N ROLL</div>
+<div class="songsub">[ Reasons or excuses / a phone conversation ]</div>
+<div class="spk sE">E</div><p class="lE">You made me rock n roll,</p><p class="lE">you made me take the can,</p><p class="lE">you made me roll.</p><p class="lE">And I’d wake up in the morning, beautiful sunshine,</p><p class="lE">I wake up in the morning all I see is You</p><p class="lE">I found my way to the edge of what’s real.</p><p class="lE">I can't turn back without grabbing the wheel,</p><p class="lE">but my hands are tied —</p><p class="lE">because I always try to even out the deal.</p><p class="lE">My circumstance is, as you say, it's in the song, the song is the play</p><p class="lE">It’s where I am and where I'm found.</p><p class="lE">To love and believe is in the sound.</p><p class="lE">A combination somewhat rare —</p><p class="lE">You know it's true. You know I care.</p><p class="lE">And all us souls who take the reins,</p><p class="lE">and pursue our goals...</p><p class="lE">It's just the same.</p><p class="lE">So I don't forget —</p><p class="lE">Like you said: We all get to choose that which we regret.</p><p class="lE">But you made me rock n roll,</p><p class="lE">you made me take the can,</p><p class="lE">you made me roll.</p><div class="spk sN">N</div><p class="lN">And if I did complain, if I did abuse,</p><p class="lN">the rights I had, the rights I lose.</p><p class="lN">And you along with them it seems...</p><p class="lN">So I'm stubborn and lucid, and wanton to burn</p><p class="lN">including my wage, your prisoner's page.</p><p class="lN">But I'm sick of this average, I'm tired of what's old.</p><p class="lN">Let me out of this savagery, away from the bold.</p><div class="grp"><div class="spk sE">E</div><p class="lE">And I wake up in the morning, beautiful sunshine,</p><p class="lE">I wake up in the morning all I see is You</p><p class="lE">all I see is You...</p></div><div class="spk sN">N</div><p class="lN">So me truly and simply, and all for the best.</p><p class="lN">my life is amazing — I still have some left.</p><p class="lN">No fear of referral, nor tears of advice.</p><p class="lN">Let go of your senses instead of MY life.</p><div class="spk sE">E</div><p class="lE">You make me rock n roll,</p><p class="lE">you made me take the can,</p><p class="lE">you make me roll.</p><p class="lE">It took a little time to think it over to see it through,</p><p class="lE">I want you know I feel about you the way I do, even though I find it hard to say to you.</p><p class="lE">“hello, hello” (she is gone… hangs up)</p><div class="song">5. THE VISITOR</div>
+<div class="songsub">[ The shadow arrives ]</div>
+<div class="spk sE">E</div><p class="lE">In the summer, my lover comes south to visit —</p><p class="lE">the visitor in the visitors' windows.</p><p class="lE">But her voice has got the color,</p><p class="lE">the sound of "I don't care,"</p><p class="lE">and more like that than "this is fair,"</p><p class="lE">or "what the heck — despair."</p><p class="lE">I mean her pain, though not to belittle,</p><p class="lE">is classic in that she's starting to sound brittle.</p><p class="lE">But it's still on par with all our scars,</p><p class="lE">when we find ourselves in the middle.</p><p class="lR cue">HE SEES HER AT THE WINDOW AND DIALS HER UP ON THE PHONE</p><p class="lE">So lets take a drink. Lets go for a walk and think,</p><p class="lE">and rest your weary brow.</p><p class="lE">I'm guessing here that just one beer</p><p class="lE">might not be quite enough.</p><p class="lE">Come on in through the window – I see you!</p><p class="lE">In the summer, my lover comes south to visit —</p><p class="lE">the visitor in the visitors' windows.</p><p class="lE">So what the heck — I'll get some more on deck,</p><p class="lE">and we'll sing a song of cheer.</p><p class="lE">I'll buy the round, you make the sound,</p><p class="lE">and together we'll shed a tear.</p><p class="lE">I see you</p><p class="lE">Come in but through the window</p><p class="lE">Yes I’ve been invited to this private party – yes</p><p class="lR">THEY GO TO THE TAVERN, shei s watching him holding court and feeling ignored</p><div class="song">6 TAVERN SCENE</div>
+<div class="songsub">[ Where he holds court ]</div>
+<p class="lR">Grand entrance “hi everybody….you were amazing tonight…”</p>
+<div class="spk sE">E</div><p class="lE">What is music but a conversation?</p><p class="lE">What is a conversation but making love?</p><p class="lE">What is love — now, that is the question.</p><p class="lE">But its answer is always to be.</p><div class="grp"><div class="spk sN">N</div><p class="lN">I watched little brother Jack he was complaining at this private party about:</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">“How come this terrible music gets made, .</p><p class="lE">and why is that, and how come it got bought....”</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">I said – it’s because there’s…. two market places out there!?”</p><p class="lN">There’s a market for it because There’s people out there</p><p class="lN">without a heart, and there’s people out there with a heart.</p></div><div class="spk sE">E</div><p class="lE">“that’s not entirely true”, he said</p><p class="lE">“more true is there’s a lot of people</p><p class="lE">who keep their paper heart a secret.</p><p class="lE">And sometimes it becomes</p><p class="lE">......a secret from themselves…</p><p class="lE">…the only way I know how to tell the truth is through the opera and “some” modern art</p><p class="lE">but the new chemistry is marketing</p><p class="lE">- Jacques said, and he didn’t like to be “sold entertainment”</p><p class="lE">“you’d better not drink this or you might get too near a climax of reality” (holding a cigar)</p><div class="grp"><div class="spk sN">N</div><p class="lN">he said in an American accent, to the Israeli entertainer, as he gave her a taste of his shot, just after he compared New York to Israel due to its finger snap style of living</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I’m sorry to say, it’s an age old fight</p><p class="lE">But I don’t take no liberties because of my rights.</p></div><div class="song">6.2 THE WORK</div>
+<div class="songsub">[ They are in agreement – and on a dime fall out when it comes to buying the drinks]</div>
+<div class="spk sE">E</div><p class="lE">Nobody wants to lift a finger</p><p class="lE">nobody wants to do the work</p><p class="lE">everybody wants to point the finger</p><p class="lE">everybody feels better if they call you a jerk</p><div class="spk sN">N</div><p class="lN">And a genius without action</p><p class="lN">is not half of a fraction</p><p class="lN">of a man with a plan</p><p class="lN">who at times suffers (even expensive) distraction</p><div class="grp"><div class="spk sE">E</div><p class="lE">….I’ll get the round</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">Who me?</p></div><div class="spk sE">E</div><p class="lE">Not you!</p><p class="lR">the Narrator</p><p class="lR">I think every person, at one point in their lives, they had this strong feeling —</p><p class="lR">that they have to do something</p><div class="grp"><div class="spk sE">E</div><p class="lE">….about a situation</p></div><div class="song">6.3. THE JOURNEY</div>
+<div class="songsub">[ Moving is the proof ]</div>
+<div class="spk sE">E’s framing</div><p class="lE">I, I’m on a journey,</p><p class="lE">I, I’m on a journey,</p><p class="lE">You, you should have loved me,</p><p class="lE">And know that the truth had arrived</p><p class="lE">And know that you had arrived</p><div class="spk sN">N’s framing</div><p class="lN">When truth, it is argued, silence is safer, safer in all honesty</p><p class="lN">When truth, it is argued, silence is safer, safer in all honesty</p><p class="lN">You, you’re  on a journey,</p><p class="lN">You, you’re  on a journey,</p><p class="lN">Me, I should have known you</p><p class="lN">And know that the truth will arrive</p><p class="lN">And know that the truth will arrive</p><div class="grp"><div class="spk sN">N</div><p class="lN">Do I love you, yes I love you, but if you’re not comfortable enjoy your journey</p></div><div class="song">7. YOU AND YOUR OWN</div>
+<div class="songsub">[ Understanding the pattern ]</div>
+<div class="spk sE">E</div><p class="lE">It's such a shame when we re-frain</p><p class="lE">from our nearest, dearest —</p><p class="lE">about the ones we need the most.</p><p class="lE">Who could have given us all we are.</p><p class="lE">And yes, I know you're not alone,</p><p class="lE">it's not just you — I know it’s everyone.</p><p class="lE">But we pass it off, in saying we always hurt the ones we love.</p><p class="lE">You and your own</p><p class="lE">— it just makes sense in the battle zone,</p><p class="lE">not sitting on the fence.</p><p class="lE">You and your own</p><p class="lE">— it just makes sense in the battle zone,</p><p class="lE">not sitting on the fence.</p><div class="grp"><div class="spk sN">N</div><p class="lN">But if you go, you'll be tested right away.</p><p class="lN">You'll be tested right away if you go.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">You and your own</p><p class="lE">— it just makes sense in the battle zone,</p><p class="lE">not sitting on the fence.</p></div><div class="spk sN">N</div><p class="lN">But if you go, you'll be tested right away.</p><p class="lN">You'll be tested right away if you go.</p><p class="lN">So I stay.</p><p class="lN">Say what you like, do what you do —</p><p class="lN">there’s nowhere else I’d rather be.</p><div class="grp"><div class="spk sE">E</div><p class="lE">I’ve got a good reason for taking the easy way out….. now.</p></div><div class="song">8. FROM A WATCHER'S POINT OF VIEW</div>
+<div class="songsub">[ N observed ]</div>
+<div class="grp"><div class="spk sN">N</div><p class="lN">From me?</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">Not you! I'd agree with everything you do.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">Who me?</p></div><div class="spk sE">E</div><p class="lE">Yes you! But you've got to admire me for being so shrewd.</p><p class="lE">He's got two critics' eyes to tip if I extemporize,</p><p class="lE">coz he's otherwise.</p><p class="lE">He’ll calculate evaluate</p><p class="lE">But the boom bada bing if you know what I mean</p><p class="lE">he’ll just spectate</p><p class="lE">he'll look around to qualify his:</p><p class="lE">graduated, elevated,</p><p class="lE">never made it, compensated,</p><p class="lE">syncopated, un-dilated,</p><p class="lE">stuck on auto-automated answer —</p><p class="lE">Coz he’s watching you</p><p class="lE">From a watchers point of view</p><p class="lE">“Who me?!”</p><div class="grp"><div class="spk sN">N</div><p class="lN">Not you! you'd agree with everything I do.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">Who me?!</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">Yes you! But I've got to admire you for being so shrewd.</p><p class="lN">from a watcher's point of view.</p></div><div class="spk sE">E</div><p class="lE">You’ve got two critics' eyes to tip if I extemporize,</p><p class="lE">coz you’re otherwise.</p><p class="lE">You’ll calculate evaluate</p><p class="lE">But the boom bada bing if you know what I mean</p><p class="lE">You’ll just spectate</p><p class="lE">You’ll look around to qualify your:</p><p class="lE">graduated, elevated,</p><p class="lE">never made it, compensated,</p><p class="lE">syncopated, un-dilated,</p><p class="lE">stuck on auto-automated answer —</p><p class="lE">Coz I’m watching you</p><div class="grp"><div class="spk sN">N</div><p class="lN">from a watcher's point of view!?</p><p class="lN">Tell me what YOU’VE observed about love</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">You would benefit from less mockery.</p><p class="lE">It would get in the way of anyone's admiration.</p></div><div class="song">9. WHO KNOWS JUST WHY</div>
+<div class="songsub">[ The protagonist questions himself ]</div>
+<div class="spk sE">E</div><p class="lE">Who knows just why we turned around and hide</p><p class="lE">when reminded of love —</p><p class="lE">why did I try to pretend it's not there</p><p class="lE">when I recognize real love?</p><p class="lE">Inspiration leads to love.</p><p class="lE">So I wait for you,</p><p class="lE">everything that you do.</p><p class="lE">I can afford to dream.</p><p class="lE">If I know you know what I mean —</p><p class="lE">exaggeration needs to hope.</p><div class="grp"><div class="spk sN">N</div><p class="lN">Against my ever persistent sound of intransigence</p></div><div class="spk sE">E</div><p class="lE">Tell me not brother Jacques</p><p class="lE">Tell me not for whom the bell tolls —</p><p class="lE">Brother Jacques</p><p class="lE">Wake up you could Be somebody!</p><p class="lE">the bell tolls for thee</p><p class="lE">Brother Jacques</p><p class="lE">Brother Jacques</p><p class="lE">are you sleeping,</p><p class="lE">are you sleeping</p><p class="lE">Sonnez les matines</p><p class="lE">Sonnez les matines</p><p class="lE">toll the morning bells</p><p class="lE">toll the morning bells</p><p class="lE">Ding, dang, dong,</p><p class="lE">Ding, dang, dong</p><div class="song">9.2 To be</div>
+<div class="spk sN">N</div><p class="lN">To be, or not to be — really, is that’s a question!?</p><p class="lN">...Sometimes it is more noble</p><p class="lN">to suffer the slings and arrows</p><p class="lN">of outrageous fortune,</p><div class="spk sE">E</div><p class="lE">but at others one should take up arms</p><p class="lE">against a sea of troubles —</p><p class="lE">and by opposing, end them.</p><p class="lE">...To no longer die — to no longer sleep!</p><p class="lE">...And to no longer sleep, is to say: live.</p><p class="lE">… live with the heartache</p><p class="lE">and the thousand natural shocks that flesh is heir to!</p><p class="lE">But I see no consummation devoutly to be wished!</p><p class="lE">...Live! Stay awake Jack</p><p class="lE">There we can dream</p><div class="grp"><div class="spk sN">N</div><p class="lN">Theres the rub in that sleep of death what dreams may come —</p><p class="lN">when we have shuffled off this mortal coil,</p></div><div class="spk sE">E</div><p class="lE">is that what gives you pause...</p><p class="lE">That the dread of something after life,</p><p class="lE">the undiscovered country,</p><p class="lE">from whose bourn no traveler returns,</p><p class="lE">puzzles the will...</p><p class="lE">...should it also make us bear those ills we CAN SEE?</p><p class="lE">Rather than fly to others we know not of?</p><p class="lE">Let not the native hue of resolution</p><p class="lE">be sicklied over with the pale cast of thought.</p><p class="lE">Let not enterprises of great pith and moment</p><p class="lE">their currents turn awry and lose the name of action.</p><div class="spk sN">N</div><p class="lN">If I was asked by G-d, what did you think of your life</p><p class="lN">I’d say in someway I was forced</p><p class="lN">I would have rather stay and been a good wife</p><p class="lN">But things are now just as they are</p><p class="lN">And an adjustment now for the family we lost</p><p class="lN">Could be harder to bear than the cost</p><div class="spk sE">E</div><p class="lE">Self justification comes in many forms</p><p class="lE">You need to culminate phenomenal heart</p><p class="lE">Not to cultivate a nominal heart</p><p class="lE">To culminate: to bring together to the highest degree</p><p class="lE">Phenomenal: phenomenal</p><p class="lE">and a heart like a lion</p><p class="lE">What is music but a conversation?</p><p class="lE">What is a conversation but making love?</p><p class="lE">What is love — now, that is the question.</p><p class="lE">But its answer is always to be.</p><p class="lE">It’s peaceful</p><p class="lE">never hollow</p><p class="lE">never too hard to swallow</p><p class="lE">It’s sacred</p><p class="lE">not profane</p><p class="lE">never seeks to blame</p><p class="lE">It is a gift for every optimist</p><p class="lE">a cure for every pessimist</p><p class="lE">It never depends,</p><p class="lE">except on making amends</p><p class="lE">And if you hadn’t guessed</p><p class="lE">you are twice blessed</p><div class="song">10. PAPER GUN</div>
+<div class="songsub">[ The weapon named – exhibit A]</div>
+<div class="spk sE">E</div><p class="lE">Like a social misfit I play the scene —</p><p class="lE">"there's good and bad in everyone,"</p><p class="lE">So I think I’ll come out clean.</p><p class="lE">Anyway you won't give me the pleasure;</p><p class="lE">you won't give me a rise.</p><p class="lE">So I’m blissfully unaware</p><p class="lE">of why I should be despised.</p><div class="spk sN">N</div><p class="lN">"Never rub another man's rhubarb" it’s always good advice.</p><p class="lN">Like "An eye for an eye, or a tooth for a tooth" — there's a price.</p><p class="lN">But perhaps avert your gaze, and a little less self praise</p><p class="lN">when temptation fires your ego.</p><p class="lN">you'll notice in time you’re not paying the fine —</p><p class="lN">"I'm all right Jacques" doesn’t cover the legal….</p><div class="grp"><div class="spk sE">E</div><p class="lE">what is the definition of illegal….</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">It’s not funny</p></div><div class="spk sE">E</div><p class="lE">But I am your enemy, my friend,</p><p class="lE">and till the bitter end,</p><p class="lE">You’re the reason for my mindful treason.</p><p class="lE">it's broken — so what's to mend?</p><div class="spk sN">N</div><p class="lN">In hot and bloody cool disdain,</p><p class="lN">you've justified most every lie.</p><p class="lN">Morality can feign.</p><p class="lN">The end was over when the war begun.</p><p class="lN">In this battle for identity over a paper gun</p><div class="grp"><div class="spk sE">N</div><p class="lE">Gun paper gun paper gun,</p><p class="lE">gun paper gun paper gun</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">gun paper gun paper gone</p><p class="lN">soon he'll be seeing the light</p><p class="lN">Bang bang bang bang bang</p></div><div class="songsub">[ Spoken ]</div>
+<div class="spk sE">E</div><p class="lE">My sanity did break</p><p class="lE">the denial too great</p><p class="lE">It could never be said</p><p class="lE">But now here it is</p><p class="lE">There was a night I wished you were dead</p><p class="lE">Not so in reality</p><p class="lE">but to me as indeed</p><p class="lE">as the pain you have caused</p><p class="lE">from a narrative un-paused</p><div class="song">11. DON'T SAY ANYTHING</div>
+<div class="songsub">[ The silence and isolation ]</div>
+<div class="grp"><div class="spk sE">E</div><p class="lE">You don't say... anything!</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">You don't need me.</p></div><div class="grp"><div class="spk sB">E</div><p class="lE">At all</p></div><div class="grp"><div class="spk sB">N</div><p class="lE">At all</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">He was so generous on stage,</p><p class="lN">but in private, he couldn’t give anything away</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">And you were so generous at home</p><p class="lE">in public no-one knew I was alone!</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I don't see you anymore.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">Don't say anything —</p><p class="lN">is like it always was before.</p><p class="lN">And I can see you time and time again</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">Like never before I am five minutes you’ll forget me</p><p class="lE">The truth will set me free.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">You were always so cynical with words,</p></div><div class="grp"><div class="spk sN">E</div><p class="lN">Coz in private I couldn’t get a word in overheard</p><p class="lN">We could have been so close</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">…you were verbose</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">You don't say!</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">You don't need.</p></div><div class="grp"><div class="spk sB">E</div><p class="lE">Anything</p></div><div class="spk sB">N</div><p class="lE">Anything</p><p class="lR">the Narrator</p><p class="lR">The prosecution rests.</p><p class="lR">If it were up to me, I would convict.</p><p class="lR">There is another account, though — the only one who can give it is coming up next, the one just convicted.</p></section><section class="pg actdiv"><div><div class="actname">ACT TWO — THE STRUGGLE</div><div class="actpaper">PAPER CROWN</div></div></section><section class="pg body">
+<p class="lE">E ﻿</p>
+<div class="song">1. BULLY THE BULLY</div>
+<div class="songsub">[Call it self defense ]</div>
+<div class="paulblk">
+<div class="spk sP">PAUL</div>
+<p class="lP">Move on to the next subject, of course because the reason</p>
+<p class="lP">You’re trying to figure it all out in the first place</p>
+<p class="lP">is to try and understand a bigger picture</p>
+<p class="lP">which you’ve forgotten because the first act I gave you</p>
+<p class="lP">made sense</p>
+<p class="lP">But only for 5mins</p>
+<p class="lP">And now Im going to give you something else</p>
+<p class="lP">…just call it de-fence</p>
+</div>
+<div class="spk sN">N</div><p class="lN">He does not feel,</p><p class="lN">he does not chase,</p><p class="lN">he does not learn from his own disgrace. x2</p><p class="lN">Bully the bully.</p><p class="lN">The bully knows the things he does.</p><div class="grp"><div class="spk sE">E</div><p class="lE">I don't believe you —</p><p class="lE">you're too cruel for remorse.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">I don't believe you —</p><p class="lN">you're too wild for tears.</p><p class="lN">The bully knows the things he does.</p></div><div class="spk sE">E</div><p class="lE">And when someone calls her out</p><p class="lE">in a way that leaves no doubt —</p><p class="lE">I don't believe you.</p><p class="lE">Your tears are just another way for you to say:</p><p class="lE">(N voice) “Rather than get out of my situation,</p><p class="lN">I'm gonna punish you today."</p><p class="lE">The bully feels no remorse.</p><p class="lE">I know because this time the bully is me,</p><p class="lE">And the bully feeling is free.</p><div class="spk sN">N</div><p class="lN">AND I CALL IT DEFENSE</p><p class="lE">she does not feel,</p><p class="lE">she does not chase,</p><p class="lE">she does not learn from her own disgrace. x2</p><div class="spk sN">N</div><p class="lN">Move on to the next subject, of course because the reason</p><p class="lN">You’re trying to figure it out in the first place</p><p class="lN">is to try and understand a bigger picture</p><p class="lN">which you’ve forgotten because the first thing I gave you</p><p class="lN">made sense</p><p class="lN">But only for 5mins</p><p class="lN">Before I said something else</p><p class="lN">and I call it de-fence</p><p class="lR cue">NOW ON THEIR OWN AT A TABLE IN THE TAVERN</p><div class="grp"><div class="spk sE">E</div><p class="lE">don’t let fear turn into hate</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">I don't believe you —</p><p class="lN">you're too cruel for remorse</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I don't believe you —</p><p class="lE">you're too wild for tears.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">The bully knows the things he does.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">Bla bla bla      bla bla-bla bla-bla     bla bla    bla bla-bla bla-</p><p class="lE">E ﻿</p><p class="lE">it’s do-do-do  dont call it-Dee-fence</p></div><div class="song">2. PHENOMENAL HEART</div>
+<div class="grp"><div class="spk sE">E</div><p class="lE">to culminate phenomenal heart</p></div><div class="spk sN">N</div><p class="lN">You move and struggle you double your trouble</p><p class="lN">I’m bursting your bubble</p><p class="lN">your stuck in a boat</p><p class="lN">or the water your soaked</p><p class="lN">how do we float in our life</p><div class="spk sE">E</div><p class="lE">let it out and bring it to the surface</p><p class="lE">to culminate phenomenal heart x2</p><p class="lE">let it out and bring it to the surface x2</p><p class="lE">to culminate a nominal heart</p><p class="lE">I know it's in there, let it out x2</p><p class="lE">let it out and bring it to the surface</p><p class="lE">there it’s there yeh yeh</p><p class="lE">dadaba b aba ba daa daa daaa (with trumpet)</p><div class="spk sN">N</div><p class="lN">You never knew if I really loved you</p><p class="lN">If I gave you a paper crown,</p><p class="lN">you've been let down</p><p class="lN">I tried to make amends</p><p class="lN">Without defending</p><p class="lN">Perhaps pretending</p><div class="grp"><div class="spk sE">E</div><p class="lE">My story is paper gun</p><p class="lE">some make it when they're young</p><p class="lE">but all you see is glory</p></div><div class="song">3. THE OPEN SECRET</div>
+<div class="songsub">[ The impossible ask - N is introspective for the first time ]</div>
+<div class="spk sN">N</div><p class="lN">When I'm raw from something I saw,</p><p class="lN">when I've lost that feeling,</p><p class="lN">the ability to relate,</p><p class="lN">I'm losing standing...</p><p class="lN">...forgiving.</p><p class="lN">To keep me alive I kill it inside,</p><p class="lN">vainly numbing out any old wishing.</p><div class="grp"><div class="spk sE">E</div><p class="lE">So take the day off — why not!</p><p class="lE">Say you have a cough? Pretend!</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">No no. No more of that —</p><p class="lN">you don't know where it'll end.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">OK, so just be sincere.</p><p class="lE">Say — in your own way —</p><p class="lE">you don't want to be here.</p></div><div class="spk sN">N</div><p class="lN">But here is fine.</p><p class="lN">It's just a matter of time.</p><p class="lR">the Narrator</p><p class="lR">…between you and me: "you know that's a line."</p><div class="spk sE">E</div><p class="lE">A bit faster than mountains,</p><p class="lE">but slower than clouds.</p><p class="lE">Contradiction's the terms —</p><p class="lE">it's all that's allowed.</p><div class="spk sN">N</div><p class="lN">And in that deafening silence,</p><p class="lN">the open secret returns:</p><p class="lN">what's too long…..</p><p class="lN">…will we ever learn?</p><p class="lE">E  (the tip off point)</p><p class="lE">…. it's been a while.</p><p class="lE">I see you've still got your style.</p><p class="lE">All laughs,</p><p class="lE">and in your eyes, no smile...</p><div class="song">4. LEMON ICE-CREAM</div>
+<div class="songsub">[ She refuses the word. He sweetens it.]</div>
+<div class="grp"><div class="spk sN">N</div><p class="lN">"Tart to the taste,</p><p class="lN">in your face!</p><p class="lN">Give me some space."</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">"I'm just trying to retrace."</p></div><div class="spk sN">N</div><p class="lN">"It gets in your eye —</p><p class="lN">you and I,</p><p class="lN">how, when and why</p><p class="lN">it always makes us both cry.</p><p class="lN">And still are few the times,</p><p class="lN">no matter the rhymes,</p><p class="lN">in between the lines</p><div class="spk sE">E</div><p class="lE">You’re ignoring the signs!</p><p class="lE">"Caught up in all of this,</p><p class="lE">I say: without a kiss,</p><p class="lE">a taste of bliss —</p><p class="lE">you're like my little sis?"</p><div class="grp"><div class="spk sN">N</div><p class="lN">I'm not a lemon.</p></div><div class="spk sE">E</div><p class="lE">Lemon Ice-cream tears</p><p class="lE">are bitter yet sweet</p><p class="lE">Your heart may be broken</p><p class="lE">But it's just until next time we meet</p><p class="lE">Your soul may be crushed</p><p class="lE">but it's just until the next rush</p><p class="lE">Your faith may be lost</p><p class="lE">But is it a cost you're prepared to pay!</p><p class="lE">Lemon Ice-cream tears will come down and then</p><p class="lE">just remember they’re sweet</p><p class="lE">and stay on your feet</p><p class="lE">and you’ll never know an ice cream kiss</p><p class="lE">Oh little sis</p><p class="lE">From an ice cream heart,</p><p class="lE">a confusion of the art</p><p class="lE">…from a broken paper heart</p><div class="grp"><div class="spk sN">N</div><p class="lN">I'm not a lemon.</p></div><div class="song">5. TWO FACED</div>
+<div class="spk sE">E</div><p class="lE">Just think of</p><p class="lE">what could be......if</p><p class="lE">you accept what is.......not</p><p class="lE">what someone else said it should be</p><p class="lE">or should taste like</p><p class="lE">or should look like</p><p class="lE">or feel like</p><p class="lE">You’ve got yours</p><div class="grp"><div class="spk sN">N</div><p class="lN">it’s not mine</p><p class="lN">but it doesn’t mean to say that you won’t feel fine</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">doesn’t mean to say that I’m out of my mind</p><p class="lE">1 2 3 and I think it’s gonna be</p><p class="lE">just in case you think I don’t care</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">just in case I think I do</p></div><div class="spk sE">E</div><p class="lE">I’ll try to write it all down</p><p class="lE">put it in a song or a letter</p><p class="lE">﻿but I’m not going to sing it to you</p><p class="lE">to your face to face</p><p class="lE">to face</p><p class="lE">two faced</p><p class="lE">“two faced”</p><div class="spk sN">N</div><p class="lN">don’t call ME “two faced”</p><p class="lN">it seems like only yester-day</p><p class="lN">you were in love</p><p class="lN">how can it be so, what do you need to know to let go</p><div class="grp"><div class="spk sE">E</div><p class="lE">how can it be true, what do you need from me to</p><p class="lE">get to you</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">to get to who?!</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">to get to you.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">get a clue!</p></div><div class="song brk">"TORNA A SURRIENTO" (Come Back to Sorrento)</div>
+<p class="lE">Ernesto &amp; Giambattista De Curtis</p>
+<div class="grp"><div class="spk sE">E</div><p class="lE">What’s it going to take to get you to come back to me</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">Come back</p><p class="lN">Come back</p><p class="lN">Come back to Sorrento!</p></div><div class="spk sE">E</div><p class="lE">FVEE DAY OH MARAY QUANTAY BELLOW</p><p class="lE">SHPEE RA-TANTO ZENTEE BENTAH</p><p class="lE">GA MEH TOO A’ CHEE TEE-ERRYA METHEH</p><p class="lE">GA SHETAH FOF EYE EH SOONAAH</p><p class="lE">A GUARD OH GWA</p><p class="lE">KAY STOOCH A REDEE...OH</p><p class="lE">A’SIENT SIEST EE SHOOR ARANJAY</p><p class="lE">NO PROVOH MARGUSS SEE FEE...NO</p><p class="lE">DEEN TOE KWA REH SHAY RAY RAH</p><p class="lE">WEH TOO DEE SHIOPARA TUAG DEE OH</p><p class="lE">PA LOONG TAH RANASS TOO DAWRAY</p><p class="lE">DASS TA TAA RA DA LAMORAY</p><p class="lE">KEEAY DAYOFAR AY LOO EH TOORENAH</p><p class="lE">MA ROOM MAY LA STAAA</p><p class="lE">DON DORR E’STOTO RED YERRO</p><p class="lE">TOOR NA SOORRYE-EHRETAH</p><p class="lE">TA MAY KAMPAH</p><div class="grp"><div class="spk sN">N</div><p class="lN">And so we sang together we sang together</p><p class="lN">we sang alone</p><p class="lN">I don’t know if that’s going to paper over the gap—</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">You’re always so funny about it. — Try living with it.</p></div><div class="song">6. THE SPACE BETWEEN</div>
+<div class="songsub">[ The prayer in the eye of the storm ]</div>
+<div class="grp"><div class="spk sE">E</div><p class="lE">The space between</p><p class="lE">where we've never been…</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">is what it is</p></div><div class="spk sE">E</div><p class="lE">when it's not,</p><p class="lE">but what it's not is what it always was,</p><p class="lE">what it could be</p><p class="lE">I agree "that’s something else."</p><p class="lE">I’m talking about the space between</p><p class="lE">what things look like</p><p class="lE">and what each of us have seen</p><p class="lE">to the enemy:</p><p class="lE">just leave a little doubt.</p><p class="lE">The space above is filled with love,</p><p class="lE">but the space between</p><p class="lE">is what gets you there.</p><p class="lE">Ah, the space below —</p><p class="lE">too well we know —</p><p class="lE">in the space between</p><p class="lE">is what we won't show.</p><p class="lE">And leave a little doubt</p><div class="spk sN">N</div><p class="lN">Sorry sorry sorry</p><p class="lN">Thank you thank you thank you</p><p class="lN">I agree with you I agree with you I agree with you</p><p class="lN">The all come from the same space</p><p class="lN">That’s the space between</p><p class="lN">The sorry is the deepest one, works on the ability to say sorry,</p><p class="lN">And you are working on the ability to say thank you, or: I agree with you.</p><p class="lN">Saying "I tried, and I failed, so I cheated" —</p><p class="lN">need not be to say you are defeated.</p><p class="lN">It may be the end,</p><p class="lN">but let to each, an amend</p><p class="lN">for that which is now completed.</p><div class="song">7. TRAUMA RESPONSE</div>
+<div class="songsub">[At the most raw and honest]</div>
+<div class="spk sE">E</div><p class="lE">I'm not surprised!</p><p class="lE">Of course I know you're doing your best.</p><p class="lE">Reaching for me — "it's not a test."</p><p class="lE">You want to give some kind of hope, but please — it's a joke.</p><p class="lE">The fact of the matter is:</p><p class="lE">I could always forgive, I just can't forget</p><p class="lE">when the past is in ever present —</p><p class="lE">no chance to choose to regret.</p><p class="lE">You saw everything there was to see about me.</p><div class="spk sN">N</div><p class="lN">And the witnesses is held in contempt.</p><p class="lN">I'd forgive you murder — you'd forgive me nothing.</p><p class="lN">Ever need to"vilify to satisfy."</p><p class="lN">So no belief in nature too.</p><p class="lN">Same for G-d.</p><p class="lN">That's the waste.</p><p class="lN">When we both are gone,</p><p class="lN">please G-d we'll get along.</p><div class="spk sE">E</div><p class="lE">If I could only let it go permanently,</p><p class="lE">but that means to be indeterminately free.</p><p class="lE">so I’m just soothing the pain as best as I can</p><p class="lE">to find a way forward to be the man</p><div class="song">8. IT’S THE PROCESS</div>
+<div class="songsub">[ The shorter road ]</div>
+<div class="spk sE">E</div><p class="lE">How to get to the start</p><p class="lE">How to get to the starting line</p><p class="lE">With all the help in the world</p><p class="lE">further and deeper you fall</p><p class="lE">behind</p><p class="lE">And when it's done</p><p class="lE">if it’s ever won</p><p class="lE">there’s still another</p><p class="lE">reason</p><p class="lE">So take the shorter road</p><p class="lE">for what you need</p><p class="lE">All this work</p><p class="lE">could make you bleed</p><p class="lE">The truth is this</p><p class="lE">it’s just a kiss</p><p class="lE">deliberate beauty</p><p class="lE">is nothing like this</p><p class="lE">It’s a choice for the foolish</p><p class="lE">as it was at the first</p><p class="lE">I’d make it last</p><p class="lE">and I’d let it pass</p><p class="lE">It's the process</p><div class="grp"><div class="spk sN">N</div><p class="lN">Why not try a little amnesty</p></div><div class="song">9. A LITTLE AMNESTY</div>
+<div class="songsub">[ The plea ]</div>
+<div class="spk sN">N</div><p class="lN">Ooo, when it goes wrong,</p><p class="lN">and it seems for so long,</p><p class="lN">you need both parties to be strong,</p><p class="lN">no matter the song.</p><p class="lN">If only one sings along,</p><p class="lN">or bangs on a gong,</p><p class="lN">there's nothing upon which to prolong.</p><p class="lN">And eventually it all stops.</p><p class="lN">Call the cops.</p><p class="lN">Some whistle raindrops,</p><p class="lN">others do the flip flop.</p><p class="lN">But whatever the scheme,</p><p class="lN">in the lines or in between —</p><p class="lN">ain't nobody seen</p><p class="lN">all of the majesty,</p><p class="lN">as much as the calamity.</p><p class="lN">Well, if what you want is some sanity,</p><p class="lN">try to broker a little amnesty.</p><div class="song">10. BROKEN MAN</div>
+<div class="songsub">[ The raw plea ]</div>
+<div class="spk sE">E</div><p class="lE">G-d help a broken man</p><p class="lE">If that is what I am</p><p class="lE">Help me to understand</p><p class="lE">don't give me reprimand</p><p class="lE">don't bet me or vet me</p><p class="lE">but don't forget me, get me</p><p class="lE">don't free me coz u wanna be me</p><p class="lE">but don't deceive me</p><p class="lE">see me</p><p class="lE">don't astound or confound</p><p class="lE">I'm ground to a pound</p><p class="lE">muta d’accento</p><p class="lE">e di pensier</p><div class="spk sN">N</div><p class="lN">When I hear your voice</p><p class="lN">I change my mind</p><p class="lN">G-d help a broken man</p><p class="lN">If that’s what you’re saying I am</p><p class="lN">Help me to understand</p><p class="lN">don't give me reprimand</p><p class="lN">Don't test me or arrest me</p><p class="lN">but don't second guess me</p><p class="lN">bless me</p><p class="lN">don't schmooze me</p><p class="lN">or use me or lose me</p><p class="lN">choose me, excuse me….excuse me!</p><p class="lN">don't tug or shove</p><p class="lN">come with love</p><p class="lE">muta d’accento</p><p class="lE">e di pensier</p><div class="grp"><div class="spk sN">N</div><p class="lN">When I hear your voice</p><p class="lN">I change my mind</p></div><div class="song">TRUTHFUL LOVE</div>
+<div class="grp"><div class="spk sN">N</div><p class="lN">Aren’t you in the mood to sacrifice truth for love?</p><p class="lN">They say the road to truth is through nothing but peace</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">They say the road to peace is through nothing but truth</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">But the road to love</p><p class="lN">That’s knowing which to chose from the above</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">In the summer, my lover comes south</p><p class="lE">to visit the visitor in the visitors windows</p></div><div class="spk sN">N</div><p class="lN">But you can't let me in the front door,</p><p class="lN">Coz you think if you bring it through the front then it can be said,</p><p class="lN">And if it can be said it can be broken.</p><p class="lN">So you can not say to me generously</p><p class="lN">A broken man you will forever be</p><div class="song">11. PAPER CROWN</div>
+<div class="songsub">[ The turning point — vulnerability as the key ]</div>
+<div class="grp"><div class="spk sE">E</div><p class="lE">I once had a girl.</p><p class="lE">She said to me:</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"Your problem is you're not available.</p><p class="lN">The problem is you're not vulnerable,</p><p class="lN">You’ll give anything to the ones who can’t ask you for it.”</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I said: "I can't be vulnerable with everyone."</p><p class="lE">She said:</p></div><div class="spk sN">N</div><p class="lN">"But with me you need to be,</p><p class="lN">so as you can be what I'd like to say is authentic.</p><p class="lN">Because after that,</p><p class="lN">the only way that you can be intimate</p><p class="lN">is if I feel that you were authentic."</p><div class="grp"><div class="spk sE">E</div><p class="lE">I said:</p><p class="lE">"What's that got to do with being vulnerable?"</p><p class="lE">She said:</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">“Well if you can't be vulnerable,</p><p class="lN">how can you be authentic?"</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I said: "What!?"</p><p class="lE">She said:</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">“If you can't be vulnerable”</p><p class="lE">E— selectively —</p></div><div class="spk sN">N</div><p class="lN">“you can't be authentic”</p><p class="lE">E— ostensibly.</p><p class="lE">I said:</p><p class="lE">"But I need to be in control."</p><p class="lE">She said:</p><div class="grp"><div class="spk sN">N</div><p class="lN">"That's your problem.</p><p class="lN">If you have to be in control you can't be accountable,</p><p class="lN">and if you can't be accountable you'll never be vulnerable."</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I said: "What!?"</p><p class="lE">She said:</p></div><div class="spk sN">N</div><p class="lN">"Your problem is you need to be in control,</p><p class="lN">coz if you're not in control</p><p class="lN">you'll have to be accountable,</p><p class="lN">and if you can't be accountable</p><p class="lN">well then you'll refuse to be vulnerable."</p><div class="grp"><div class="spk sE">E</div><p class="lE">"Ahhhh" I said. "You're driving me crazy."</p><p class="lE">She said:</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"That's right."</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">"Well let me tell you something, my dear —</p><p class="lE">there's one reason I can't give up needing to be in control."</p><p class="lE">She said:</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"Oh yeah, what's that?"</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">"I'm insecure because of my that paper crown you gave me"</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"Ah! – it’s my fault"</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">she said.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"Now we're getting somewhere."</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">"Yeah, yeah, yeah — but the deeper reason I'm insecure..."</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"Oh"</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">she said.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"Why's that?"</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">"I never had any faith in the first place"</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"Ah, so"</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">she said.</p></div><div class="spk sN">N</div><p class="lN">"What you're telling me is:</p><p class="lN">if you had faith you would feel secure,</p><p class="lN">you wouldn't need to be in control,</p><p class="lN">then you could be accountable,</p><p class="lN">then you could be vulnerable,</p><p class="lN">then you could be authentic,</p><p class="lN">then we could be intimate."</p><div class="grp"><div class="spk sE">E</div><p class="lE">"That's perfect" I said. "Well done.</p><p class="lE">Couldn't have said it better myself.</p><p class="lE">She says:</p></div><div class="spk sN">N</div><p class="lN">"Oh but the opposite is true — you'd better be careful.</p><p class="lN">I'll explain it to you:</p><p class="lN">If you really have no faith, and you're insecure,</p><p class="lN">and you need to control, and so you can't take accountability,</p><p class="lN">what you'll do is you'll vilify —</p><p class="lN">you'll vilify so that you can't be accountable —</p><p class="lN">you'll vilify, it's not as simple as not being accountable,</p><p class="lN">you'll actually vilify.</p><p class="lN">Bedeviling.</p><p class="lN">And if you bedevil you'll end up duplicitous,</p><p class="lN">and if you're duplicitous no-one will want to be near you,</p><p class="lN">and that will be isolation.</p><p class="lN">So it stands you in good stead</p><p class="lN">to develop a little faith."</p><div class="spk sE">E</div><p class="lE">Vive la difference</p><p class="lE">That’s the difference</p><p class="lE">An apology is not political suicide, if you can accept one yourself</p><p class="lE">…. I don’t need this paper crown</p><p class="lE">Crown paper crown paper crown.....</p><p class="lE">Crown paper crown paper crown.....</p><div class="song">12. THE PAINTING</div>
+<div class="songsub">[ soliloquy ]</div>
+<p class="lR">the Narrator</p>
+<p class="lR">He pointed down the Italian river Street scene, where there's no one else there except for her and this situation. And he said to her with veracity as he pointed down the river Street with a scroll in his hand, he rolled up a piece of paper. he said</p>
+<div class="spk sE">E</div><p class="lE">“Vive la difference, I don’t need the paper crown….That’s the difference”</p><p class="lR">the Narrator</p><p class="lR">-and she was gone.</p><p class="lR">the Narrator</p><p class="lR">And he was alone. He was alone in this beautiful setting, to be alone, to be alone for the rest of time. Initially, it seemed like a most horrible thing, but...!</p><p class="lR">Leading up to that she'd come, visiting, in the visitors windows. This parting scene had started with her there. There was an emotional hug, she said can we take it down a notch? The shadow of someone else could be seen outside... was she going to chat with them to deflect and avoid him as usual. He said</p><div class="spk sE">E</div><p class="lE">“We can close the window, and we’ll chat.”</p><p class="lR">the Narrator</p><p class="lR">They entered some of the usual competitive arenas; where everything's polarity, everything's some criticism of the other in some form, it's unavoidable.</p><p class="lR">It eventually led to her saying</p><div class="grp"><div class="spk sN">N</div><p class="lN">"so you'd rather hurt me"</p><p class="lR">the Narrator</p><p class="lR">he said... he had the presence of mind to be able to say it for the first time</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">"I'm not trying to hurt you, I'm trying to prevent myself from being hurt.... and THAT’S the difference".</p><p class="lR">the Narrator</p><p class="lR">Before that there was some interaction and dialogue - and he was trying to hug her as if to say;</p></div><div class="spk sE">E</div><p class="lE">that's what I have to say,</p><p class="lR">the Narrator</p><p class="lR">but it was also impossible. She was too stiff. It was impossible.</p><p class="lR">Before that he said,</p><div class="grp"><div class="spk sE">E</div><p class="lE">“maybe I can play some piano.</p><p class="lE">I dream this amazing melody</p></div><div class="grp"><div class="spk sE">OR</div><p class="lE">I'm doing some interesting stuff these days.</p><p class="lR">the Narrator</p><p class="lR">He played a little bit….”</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">In the summer, my lover comes south to visit the visitors in the visitors windows</p><p class="lR">the Narrator</p><p class="lR">…but that didn't last. she'd come to visit him, yes, but it was to wonder what was going on, as if to wonder</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"what's wrong",</p><p class="lR">the Narrator</p><p class="lR">of course he would be the one to venture to say</p></div><div class="spk sE">E</div><p class="lE">“OK lets talk!!</p><p class="lR">the Narrator</p><p class="lR">And he managed to prattle on about quite a few things, but it wasn’t landing.</p><p class="lR">Left alone in what looks like this Turner Venetian oil painting - beautiful sunshine -- with beautiful buildings lining into the distance - which are probably not really either but that's what had been painted around him, to then have the painter removed from the painting the second he hit her with that final line,</p><div class="grp"><div class="spk sE">E</div><p class="lE">“that's it, "that's the difference"</p></div><div class="song">12.2 THE DESTINATION</div>
+<div class="songsub">[ Arriving is the trap ]</div>
+<div class="spk sE">E</div><p class="lE">Sometimes the destination is a trap. The journey is where it’s at. I wonder if you can atestify to that.</p><p class="lE">When faster than mountains, but slower than clouds.</p><p class="lE">Contradiction's the terms —it's all that's allowed.</p><p class="lE">And in that deafening silence, the open secret returns:</p><p class="lE">what's too long…..…will we ever learn?</p><div class="song">13. UN ARTISTE</div>
+<div class="songsub">[ we sang alone ]</div>
+<div class="spk sE">E</div><p class="lE">And so we sang together we sang together we sang alone</p><p class="lE">In the middle of the noise on a crowded day,</p><p class="lE">I can hear myself and you know I want to say something</p><p class="lE">An artist has to make some room and everything he seems</p><p class="lE">taking that the higher lines are free</p><p class="lE">mistaking that the higher lines are free</p><p class="lE">And so we sang together we sang together we sang alone.</p><p class="lE">And how it feels to be seen and known</p><p class="lE">for what you have and what you let go, and let show</p><p class="lE">and how it feels to be dreaming, though</p><p class="lE">everything's really quite sad, but I'm glad for what I have</p><p class="lE">If an artist has to make some room and everything he seems,</p><p class="lE">tell me really, are the higher lines ever free</p><p class="lE">and so we sang together we sang together we sang alone</p></section><section class="pg actdiv"><div><div class="actname">ACT THREE — THE EMERGENCE</div><div class="actpaper">PAPER HEART</div></div></section><section class="pg body">
+<p class="lR">PAINTING without shadow figure</p>
+<div class="song">1. FROM A LIVING GRAVE</div>
+<div class="songsub">[ The descent and the return ]</div>
+<div class="spk sE">E</div><p class="lE">The day is over</p><p class="lE">The war is lost</p><p class="lE">There's naught to do</p><p class="lE">But count the cost</p><p class="lE">Far beyond</p><p class="lE">the twist of hope</p><p class="lE">Past the point</p><p class="lE">Of buying a rope</p><p class="lE">Death of faith and spirit too</p><p class="lE">Resignation all to do</p><p class="lE">Lines of poetry, will they save...</p><p class="lE">Except to sleep...from a living grave</p><div class="spk sN">N</div><p class="lN">I realize I could have helped you</p><p class="lN">Even though I could never help myself</p><p class="lN">It doesn't do to tell me now why</p><p class="lN">I’m left on the shelf</p><p class="lN">Left alone in silence</p><p class="lN">Far from any voice</p><p class="lN">Never believing, self-deceiving</p><p class="lN">Still thinking I have a choice</p><p class="lN">Far removed from my truly loved one</p><p class="lN">All in the name of expectation</p><p class="lN">yet caught in the fear of all things near</p><p class="lN">due to past relation</p><p class="lN">But you are imbued with beauty still</p><p class="lN">You leave the others in the dark</p><p class="lN">Cast by your shadow of endless light</p><p class="lN">Eclipsed only by the water mark of this Noah's Ark</p><div class="song">2. PAINFUL BOTHER</div>
+<div class="songsub">[ Farewell to the dynamic ]</div>
+<div class="spk sE">E</div><p class="lE">but when hate consumes you inhale the fumes,</p><p class="lE">and even more so come to anger,</p><p class="lE">love is a reality —</p><p class="lE">but not at the price of all sanity</p><p class="lE">So fare thee well on the rest of your journey</p><p class="lE">Life is short.</p><p class="lE">I’ll see you in hell —</p><p class="lE">just as sorry for what I'm not.</p><p class="lE">Where your charm and humor</p><div class="grp"><div class="spk sN">N</div><p class="lN">unless of course G-d is a rumor</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">and being made of ice</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">just as you are so nice</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">will catch no sympathy</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">"perhaps it’s all serendipity”.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">to save you the heat,</p><p class="lE">perhaps you'll suggest people are just pieces of meat</p></div><div class="grp"><div class="spk sN">N (whisper)</div><p class="lN">… Wake up Jack</p><p class="lR">Frère Jacques</p></div><div class="song">3. FAITH</div>
+<div class="songsub">[ The resolution ]</div>
+<div class="spk sE">E</div><p class="lE">What is now</p><p class="lE">a promised land</p><p class="lE">even Moses didn’t enter</p><p class="lE">at his own hand</p><p class="lE">but he completed his task</p><p class="lE">nothing more you can ask</p><p class="lE">In all this silence who can sleep!?</p><p class="lE">ED IL MIO BACIO SCIOGLIERÀ</p><p class="lE">IL SILENZIO CHE TI FA MIA!</p><p class="lE">MA IL MIO MISTERO È CHIUSO IN ME</p><p class="lE">IL NOME MIO NESSUN SAPRÀ!</p><p class="lE">NO, NO, SULLA TUA BOCCA LO DIRÒ</p><p class="lE">QUANDO LA LUCE</p><p class="lE">TRANSLATION OPTIONAL</p><p class="lE">And my kiss will break the silence, that makes you mine!</p><p class="lE">But my secret is hidden within me</p><p class="lE">My name no one shall know</p><p class="lE">But on your mouth I will tell it</p><p class="lE">When the light shines</p><div class="spk sN">N</div><p class="lN">When things don’t seem black or white, or white or black,</p><p class="lN">it's a time to stop — but not look back.</p><p class="lN">It's time to rest and see what tomorrow will be.</p><p class="lN">If you want, call it a test.</p><p class="lN">But be assured that He knows best.</p><p class="lN">His truth abounds without a sound,</p><p class="lN">even in a mess.</p><p class="lN">If you see the good,</p><p class="lN">you'll see the best</p><p class="lN">You're not naive to trust.</p><p class="lN">In fact, it's the opposite for us —</p><p class="lN">when things seem bad, try faith, a tad.</p><p class="lN">I know, it's easier said than done,</p><p class="lN">be it money, health, or love, or losing someone.</p><p class="lN">His truth abounds without a sound,</p><p class="lN">even in a mess.</p><p class="lN">If you see the good you’ll see….</p><p class="lN">HaKadosh Baruch Hu: “VINCERÒ” “VINCERÒ”…</p><p class="lN">…And I wake up in the morning — beautiful sunshine —</p><p class="lN">I wake up in the morning, all I see is You</p><div class="song">4. ROCK N ROLL / SUNSHINE</div>
+<div class="songsub">[ The fantasy return —rehearsed, and never had]</div>
+<div class="grp"><div class="spk sN">N</div><p class="lN">You make me rock n roll,</p><p class="lN">You make me take the can,</p><p class="lN">You make me roll.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">And I wake up in the morning — beautiful sunshine —</p><p class="lE">I wake up in the morning, all I see is You.</p></div><div class="spk sN">N</div><p class="lN">So what do we do? We stick at it for what we knew.</p><p class="lN">But the situation's always on the brink.</p><p class="lN">How do we mend this painting?</p><p class="lN">I tell you what — this is how I'm starting:</p><p class="lN">telling you now that I'm in for keeps.</p><div class="grp"><div class="spk sE">E</div><p class="lE">What did I do to deserve someone like you?</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">What did I say, you tell me the things I do make you go away?</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I really didn't mean to hurt you that way. Tell me you don't mean all the things you say.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">True  sometimes we say the things we don't want to do.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">You say that we can understand if we land a hand</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">if we stay for the fight if we hang in there tonight</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">You make me rock n roll,</p><p class="lE">You make me take the can,</p><p class="lE">You make me roll.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">And I wake up in the morning — beautiful sunshine —</p><p class="lN">I wake up in the morning, all I see is You.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">Shall I compare thee to a summer's day?</p><p class="lE">For thou art more beautiful than anything Shakespeare could say.</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">Shall I compare thee to a starry starry night?</p><p class="lN">Thou art more dazzling than anything Vincent tried to hold in sight.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">And I wake up in the morning, all I see is you</p><p class="lE">.... Shave and a haircut two bits.</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">None of that was ever said. — I just know it by heart</p><p class="lE">Best not to forget — We all get to choose that which we regret.</p><p class="lR cue">EVERYONE GATHERED AROUND N LAUGHING</p></div><div class="song">5. JUST A MOMENT AWAY</div>
+<p class="lE">[ for what once was ].</p>
+<div class="spk sE">E</div><p class="lE">it always seems</p><p class="lE">like just a moment away</p><p class="lE">I hope you’re ok</p><p class="lE">just a moment away</p><p class="lE">I hope you’re ok</p><p class="lE">that’s what I want to say</p><p class="lE">What has love become</p><p class="lE">﻿if it’s not being willing to die for someone</p><p class="lE">That you want to kill anyway</p><p class="lE">Usually for the things they don’t say.</p><div class="grp"><div class="spk sN">N</div><p class="lN">….you don’t say anything</p></div><div class="spk sE">E</div><p class="lE">With everything so unspoken,</p><p class="lE">It should not be thus.</p><p class="lE">If I could just forgot what it's like to think,</p><p class="lE">to think to think of us as us.</p><p class="lE">Let me grieve</p><p class="lE">what once was —</p><p class="lE">that soothing,</p><p class="lE">makes reminded of.</p><p class="lE">But I miss you so much</p><p class="lE">So much of the time.</p><p class="lE">I know you miss someone.</p><p class="lE">I wish it was mine ﻿</p><p class="lE">When you speak everyone laughs</p><p class="lE">and there are many tall giraffes</p><p class="lE">who are leaning down</p><p class="lE">to listen for that sound</p><p class="lE">It’s just a moment away</p><div class="grp"><div class="spk sN">N</div><p class="lN">they say grief is love that has nowhere to go,</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">tell me something I don't already know.</p><p class="lE">No one escapes it, and it seems to be so —</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">I'm inclined also to "that's how it goes…</p><p class="lN">And brother Jack</p><p class="lN">“….I KNOW YOUR GETTING ANXIOUS TO CLOSE</p></div><div class="spk sE">E</div><p class="lE">“FROM THE CLOSED FILE”</p><p class="lE">Let me grieve</p><p class="lE">what once was if it ever was</p><p class="lE">That crying makes</p><p class="lE">Reminded of</p><p class="lE">… but not resentful of</p><p class="lE">Let me grieve</p><p class="lE">what once was if it ever was</p><p class="lE">… it was</p><p class="lE">But missing what we could have shared</p><p class="lE">Is better than the reminder that it cant be there</p><p class="lE">that contempt</p><p class="lE">that love charging rent</p><div class="song">6. A LOVE LEFT BLEEDING</div>
+<p class="lR">[ the ceasefire, both of them sorry ].</p>
+<div class="spk sE">E</div><p class="lE">Such a lovely day</p><p class="lE">People are so nice</p><p class="lE">And here am I</p><p class="lE">The loser</p><p class="lE">Who just lost a little more than twice</p><p class="lE">The dreamer who kept an open door</p><p class="lE">In the face of endless denial</p><p class="lE">Unfazed by every trial</p><p class="lE">Up until now</p><p class="lE">When actual bliss</p><p class="lE">In a simple kiss</p><p class="lE">Is what’s to be denied</p><p class="lE">For some reason, unspecified,</p><p class="lE">unsupplied, mystified</p><div class="spk sN">N</div><p class="lN">Perhaps detachment</p><p class="lN">on a self-preserving slide</p><p class="lN">Or instilled by such wanting</p><p class="lN">a paradox of pride</p><div class="grp"><div class="spk sE">E</div><p class="lE">Critically framed as needing</p></div><div class="grp"><div class="spk sB">E + N</div><p class="lB">And there you have it</p><p class="lB">Love</p><p class="lB">left bleeding</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I love you</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">So why don’t you call</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">It’s too painful</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">So that’s love!?</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">It’s mixed with fear</p><p class="lE">I just want to hear something true</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">What can I do?</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">Sadly by now it’s all a mess</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">I miss you</p></div><div class="grp"><div class="spk sE">E</div><p class="lE">I think I understand, but I’m not sure you really do</p></div><div class="grp"><div class="spk sN">N</div><p class="lN">I’m sorry</p></div><div class="spk sE">E</div><p class="lE">Me too</p><p class="lE">Best not to forget we all get to choose what we regret</p><p class="lR cue">PAGLIACCI</p><p class="lE">RIDI, PAGLIACCIO,</p><p class="lE">SUL TUO AMORE INFRANTO!</p><p class="lE">RIDI DEL DUOL,</p><p class="lE">CHE T'AVVELENA IL COR!  (treuuahh)</p><div class="grp"><div class="spk sN">N</div><p class="lN">LAUGHING CLOWN, AT YOUR BROKEN LOVE!</p><p class="lN">LAUGH AT THE GRIEF THAT YOU’RE PRISONER OF</p><p class="lN">IT POISONS YOUR HEART</p></div><div class="song">7. LET ME CRY</div>
+<div class="songsub">[ The release / the prayer ]</div>
+<div class="spk sE">E</div><p class="lE">When I think of the pain</p><p class="lE">that we've been through</p><p class="lE">and I think about how it's true</p><p class="lE">That everything</p><p class="lE">that we'd been through</p><p class="lE">should have been another step closer too</p><p class="lE">How could I say</p><p class="lE">What did I know</p><div class="spk sN">N</div><p class="lN">... you know a lot</p><p class="lE">At least to cry is something,</p><p class="lE">that we knew how to do</p><p class="lE">at least to cry is something,</p><p class="lE">and how would I cry with you</p><p class="lE">with our tears we found a way</p><p class="lE">we recognized what we want to say</p><p class="lE">Even though the pain held us inside</p><p class="lE">we knew the tears were not pride</p><p class="lR">the Narrator</p><p class="lR">Let me cry for those who need it most</p><p class="lR">Let me cry for those due to meet the unknown</p><p class="lR">and a heartfelt plea to revive my soul</p><p class="lR">To light a bright torch</p><p class="lR">a lover that really was only a habit</p><p class="lR">a parent that was warm but cruel</p><p class="lR">or the friend who always though of you as a fool</p><p class="lE">And we'd waste away these hours</p><p class="lE">doing one thing right</p><p class="lE">I'm not trying to say</p><p class="lE">"I'm trying to say I know what's right"</p><p class="lE">What I'm trying to say</p><p class="lE">is please let me cry</p><p class="lE">what I'm trying to say</p><p class="lE">is please let me give,</p><p class="lE">with our tears we'd find a way</p><p class="lE">we'd recognize what we want to say</p><p class="lE">What I'm trying to say</p><p class="lE">is please let me cry</p><p class="lE">what I'm trying to say</p><p class="lE">is please...</p><p class="lE">﻿</p><p class="lR">the Narrator</p><p class="lR">"there's something needs to be done. It's like something in you that says I need to do this. And if I don't do anything else, I know that I know that I know that I have to do this.</p><p class="lR">I think every person, at one point in their lives, they had this strong feeling —</p><p class="lR">that they have to do something, about a situation. Maybe they were raised in a way that they shouldn't.... I'm saying something must be done.</p><p class="lR">It's like one of those people who need to climb Mt Everest: it requires years of training, and then facing the unknown up there.</p><p class="lR">So many have tried and they have failed, and some have even lost their lives —</p><p class="lR">lo aleinu. I don't have more words to cont..."</p><p class="lE">﻿Wind sound</p><div class="spk sE">E</div><p class="lE">Saying "I tried, and I failed, so I cheated" —</p><p class="lE">need not be to say I’m defeated.</p><p class="lE">It may be the end,</p><p class="lE">but to each, an amend</p><p class="lE">for that which now is completed.</p><div class="spk sN">N (whisper)</div><p class="lN">“Wake up Brother Jacques!”</p><p class="lN">... Frère Jacques</p><p class="lN">Brother Jack</p><p class="lN">Are you asleep</p><p class="lN">Are you asleep</p><p class="lN">Sonnez les matines</p><div class="song">8. AN AMELIORATION</div>
+<div class="songsub">[ When nothing quite rhymes]</div>
+<div class="spk sE">E</div><p class="lE">When nothing quite rhymes</p><p class="lE">You can only let go when you know</p><p class="lE">the thing you’re letting go of</p><p class="lE">isn’t holding you</p><p class="lE">You can only let go when you know</p><p class="lE">the thing you’re letting go of</p><p class="lE">isn’t holding you</p><div class="spk sN">N</div><p class="lN">Your temperament will find</p><p class="lN">that the opposite is kind</p><p class="lN">As harsh as it seems in this</p><p class="lN">another one surely is</p><p class="lN">In as much as you can perceive</p><p class="lN">an amelioration to be believed</p><p class="lN">soothing the times</p><p class="lN">when nothing quite rhymes</p><div class="spk sE">E</div><p class="lE">When nothing will flow</p><p class="lE">especially not letting go</p><p class="lE">from that which can hold us</p><p class="lE">from which we feel no liberty</p><p class="lE">When no statue will free us</p><p class="lE">or prayer can appease us</p><p class="lE">You can only let go when you see</p><p class="lE">the thing you’re letting go of</p><p class="lE">isn’t holding you</p><div class="spk sN">N</div><p class="lN">I leave you with this</p><p class="lN">you may uncover a kiss</p><p class="lN">If you do, tell me the secret</p><p class="lN">And a poet exists</p><div class="song">9. WHO IS REALLY BOSS</div>
+<div class="songsub">[ Ahead of the turn ]</div>
+<div class="spk sE">E</div><p class="lE">Who is really Boss</p><p class="lE">I did take things too far</p><p class="lE">No doubt the scars</p><p class="lE">they didny heal</p><p class="lE">I thought I was after something real</p><p class="lE">And it cost me the thing</p><p class="lE">That I had in my hand</p><p class="lE">I didn’t realize</p><p class="lE">I didn’t understand</p><p class="lE">In youth we see</p><p class="lE">so much of what could be</p><p class="lE">we turn a blind eye</p><p class="lE">to what is, then we die</p><p class="lE">Tragedies abound</p><p class="lE">profound</p><p class="lE">one stays at home</p><p class="lE">the other must roam</p><p class="lE">Whatever side is yours</p><p class="lE">the other one cures</p><p class="lE">And thus here I am</p><p class="lE">at the three quarter mark</p><p class="lE">ahead of the turn</p><p class="lE">learn and curve back</p><p class="lE">Or its full steam ahead</p><p class="lE">whatever was said</p><p class="lE">for it pales in comparison</p><p class="lE">to pretending instead</p><p class="lE">That the dreams of my youth</p><p class="lE">were not the promise of proof</p><p class="lE">that something that matters</p><p class="lE">should persist even scattered</p><p class="lE">I may have misjudged</p><p class="lE">I may be forsaken</p><p class="lE">but it’s hell for the best</p><p class="lE">I will not be taken</p><p class="lE">I was not mistaken</p><p class="lE">Like you,</p><p class="lE">believing in justice</p><p class="lE">in a cause is the thing</p><p class="lE">and paying a price</p><p class="lE">of this I do sing</p><p class="lE">What you get in return</p><p class="lE">the love you think you lost</p><p class="lE">then only you can discern</p><p class="lE">who was really Boss</p><p class="lE">who was really Boss</p><p class="lE">….Bulletproof</p><div class="song">10. YOUR PAPER HEART</div>
+<div class="songsub">[ The only one who stayed]</div>
+<div class="spk sN">N</div><p class="lN">What else can I do</p><p class="lN">you look so blue</p><p class="lN">a shoulder to cry on</p><p class="lN">or you can rely on</p><p class="lN">but I can’t decide what to tell</p><p class="lN">to those eyes</p><p class="lN">to those eyes</p><p class="lN">what if I wipe those tears</p><p class="lN">even holding back the pain</p><p class="lN">that I know you’ve been hiding</p><p class="lN">you can put it in writing</p><p class="lN">you don’t have to tell me why</p><p class="lN">It’s the hardest thing to try</p><p class="lN">Look at these soaking eyes</p><p class="lN">what need no-one tries</p><p class="lN">There is nowhere else you’d rather be</p><p class="lN">there is no one else you’d rather see.</p><p class="lN">We know there’s no one else as close to me</p><p class="lN">laughing at the sea.</p><p class="lN">I know there’s nowhere else in modern art</p><p class="lN">With a broken paper Heart</p><p class="lB">“that’s the way it is, you only have in life what you give away”</p><p class="lB">Mr Hay</p><p class="lE">﻿</p><div class="song">11. THIS IS MINE</div>
+<div class="songsub">[ Reclamation / generosity ]</div>
+<p class="lN">This is mine, but you can have it.</p>
+<p class="lN">This is mine, but you can have it.</p>
+<p class="lN">This is mime, but you can have it —</p>
+<p class="lN">'cause it's all I've got to give.</p>
+<div class="song">12. OPERA STAR</div>
+<div class="spk sE">E</div><p class="lE">viarno viarnon cop I am ayaa</p><p class="lE">funiculi funicula</p><p class="lE">yam I am ayaa funiculi funicula  viarno</p><p class="lE">I say la ra nee ne may-ess al yet ay</p><p class="lE">tu sah ya doh</p><p class="lE">I lost to corin drat of few dispyet ay</p><p class="lE">fa may no mo</p><p class="lE">A do... no fort o goshe masi koolyay</p><p class="lE">e rasa sta</p><p class="lE">e lo...n ta corpio yes eron tes true-yay</p><p class="lE">su lan baga</p><p class="lE">viarno viarnon cop I am ayaa</p><p class="lE">funiculi funicula</p><p class="lE">yam I am ayaa funiculi funicula</p><p class="lE">Some say, the world is made for joyus giving.</p><p class="lE">Well, so do I</p><p class="lE">You mustn't change.</p><p class="lE">Some say I'm far too busy making a living.</p><p class="lE">So take a break.</p><p class="lE">…They take. Break!!!</p><p class="lE">But me, I'm on the stage</p><p class="lE">a Hollywood actor</p><p class="lE">would never do this.</p><p class="lE">Tell us some more</p><p class="lE">The reason we are here is never a factor.</p><p class="lE">Just moving your lips.</p><p class="lE">You learn the score</p><p class="lE">We all know we all know</p><p class="lE">beluga caviar we all know</p><p class="lE">we all know Mesoud can play guitar</p><p class="lE">Officially I'm at the bar.</p><p class="lE">Provisionally with a Cuban cigar  (holding a cigar)</p><p class="lE">I am I am ayaa provisionally an opera star.</p><div class="paulblk">
+<div class="spk sP">PAUL</div>
+<p class="lP">Move on to the next subject, of course because the reason</p>
+<p class="lP">You’re trying to figure it out in the first place</p>
+<p class="lP">is to try and understand a bigger picture</p>
+<p class="lP">which you’ve forgotten because the first three acts I gave you</p>
+<p class="lP">made sense</p>
+<p class="lP">But only for 5mins before I gave you something else</p>
+<p class="lP">…don’t call it de-fence</p>
+</div>
+<p class="lE">Thank you everybody – drive carefully</p>
+<p class="lE">…in your life</p>
+<div class="song">THE END</div>
+<p class="lE">to each an amen’d</p>
+<div class="song">13. FOR THE NARRATOR</div>
+<div class="songsub">[ his feat]</div>
+<div class="spk sE">E</div><p class="lE">I've never been really able…</p><p class="lE">I've never known how, to thank.</p><p class="lE">There’s a tear coming down from my eye!</p><p class="lE">A friend like you, you could never imagine.</p><p class="lE">I must've done something good,</p><p class="lE">I must've done something good,</p><p class="lE">but why?</p><p class="lE">There are things in my life</p><p class="lE">at this time all alone.</p><p class="lE">There are things that I carry</p><p class="lE">And even more dreadful</p><p class="lE">that I cannot postpone.</p><p class="lE">And there is not one nuance.</p><p class="lE">One character of pain.</p><p class="lE">That my friend doesn't know of</p><p class="lE">And truly loves me the same</p><p class="lE">In this amidst sadness.</p><p class="lE">Is a marvelous joy</p><p class="lE">It's almost worth it to savor,</p><p class="lE">to suffer, my boy</p><p class="lE">Dear Lord, give me wisdom.</p><p class="lE">Dear Lord, give me strength,</p><p class="lE">Dear Lord, no more division</p><p class="lE">You've taken more than a 10th</p><p class="lE">But to him the world</p><p class="lE">Let him breathe in Your light</p><p class="lE">For whatever he lacks</p><p class="lE">On my darkest of nights</p><p class="lE">But to him the world</p><p class="lE">Let him breathe in Your light</p><p class="lE">For whatever he lacks</p><p class="lE">On my darkest of nights</p><p class="lE">Made bearable and sweet</p><p class="lE">no other could I meet</p><p class="lE">in deference complete</p><p class="lE">I bow at his feet</p><p class="lE">…at his feat</p><div class="pagebrk"></div><p class="lR">the Narrator</p><p class="lR">And we saw into his eyes and realized that, just at the end of his actions, our dreams could come true, and when he left we were sad,  but we understood that he did it to allow us, for there to be more space between, for us. This is the artist!</p><p class="lR">You've spent the evening deciding who to blame.</p><p class="lR">I can't give you a name. Neither can the artist, and he’s been at it a good deal longer than you.</p><p class="lR">Only two things were ever established.</p><p class="lR">The weapon was paper. It was never going to fire at anybody but the man holding it.</p><p class="lR">And we know where he is. He's in the house. He has always been in the house.</p><p class="lR">He's in the cupboard — where we keep the things we are not throwing away.</p><p class="lR">If you want, you can all stay for the talk back. You don’t have to. It’s where we kind of get into a little bit, but you heard the songs, you heard the story. If you want to hear it in a more discussion format y’all welcome to hang around.</p></section>
+<section class="pg ">
+<h1 class="">GRIEVING THE LIVING</h1>
+<p class="quote-p">A practitioner’s protocol for mourning a relationship with someone still living.</p>
+<p class="">BY PAUL TOSH  ·  CREATOR OF THE OPERETTA PAPER GUN  ·  TOSH42.COM</p>
+<p class="">This protocol comes from lived practice: to be undertaken with guidance and alongside professional therapy — and from twenty years of performing for audiences carrying losses that have no closure. It is offered to fellow sufferers and to the clinicians who treat them. Nothing here replaces therapy; much here may make it work better.</p>
+<h2>THE PREMISE: RESENTMENT IS GRIEF STILL LITIGATING</h2>
+<p class="">Resentment and grief are the same loss in two states. Resentment keeps the case open — someone did this, someone owes, the account awaits settlement that never comes. Grief is the write-off of a debt accepted as uncollectible: not forgiven — surrendered. Chronic bitterness toward the living is usually mourning that was never permitted to start, because the person is still alive and hope keeps re-filing the claim. The rage does not fade into indifference; properly grieved, it melts into sadness — and sadness, unlike resentment, completes. Progress test: the grieving has succeeded on the day revenge becomes boring. Not resisted — uninteresting.</p>
+<h2>WHY IT IS WORTH THE TROUBLE</h2>
+<p class="">Resentment has two costs, and the second is the one nobody mentions.</p>
+<p class="">The first is the loop: an endless tape recorder in the head, replaying the case, taking the hours that could have gone to anything else. It hurts, it is boring, and it does not stop on request.</p>
+<p class="">The second is social, and it is harder to hear. People do not want to be near it. They can rarely say why — they simply keep a certain distance. They are not being unkind. They are carrying their own, they know the smell of it, and they are quite right not to want more of it in the room. A person can lose years to this without ever once being told it is happening.</p>
+<h2>THE TWO PAINS</h2>
+<p class="">There are two kinds of pain: the pain of living with the truth, and the pain of living a lie. They are not equivalent. The first can be carried. The second — willful denial — disables, and brings more trouble into a life than the thing it was built to avoid. Everything that follows assumes the first has been chosen. The same asymmetry settles the question people actually ask: "You hurt either way — why not stay in contact?" Contact-pain is corrosive: it does not merely hurt you, it replaces you — you see yourself through the other's eyes, and the damage compounds, degrading the very instrument that would recover. Distance-pain is clean: an amputation — love with nowhere to go — and it diminishes, because grief completes. One is a disease, one is a wound. Wounds heal; diseases progress.</p>
+<h2>THE PROTOCOL</h2>
+<p class="">Loss of a living person lacks what mourning requires — an event, a date, a ritual, witnesses. Supply them deliberately: (a) a one-page eulogy for the good that was genuinely real — grief needs an object, and the page holds the quiet material the bitterness would otherwise drown out; read it briefly and regularly, though for those who process through dialogue and performance, conversation and expressive work may carry the active grieving while the page serves as anchor; (b) a sealed file — the complete record of harm, one’s own wrongs included, written once at full voltage, your Paper Gun, then closed: visited only in therapy, never re-litigated at night (it doubles as a target list for trauma-focused work such as EMDR); (c) a bounded window — fixed start and end dates; boundedness is what licenses the psyche to stop; (d) a physical closing act — the page printed and put away, a composition, a stone: the body must register that a burial occurred; (e) one witness — grief unwitnessed barely registers as having happened; (f) clergy sanction where faith is live, converting private improvisation into authorized practice and answering the “reconcile at all costs” chorus; and (g) a means of expression — music, writing, art, prayer, or an AI at an hour when nobody is awake — as the enabling condition: the outlet is where the unsayable first reaches the front; those without one cannot begin, so building one is the first task.</p>
+<div class="pgbrk"></div>
+<h2>THE ONE PERSON YOU ARE QUALIFIED TO SHAME</h2>
+<p class="">You are not in a position to shame another person, and the reason is not that it would be unkind. It is that you do not hold the details. Somewhere in what you do not know about them is the thing that would have made you kind — the fear they were under, the choice they could not see, the part of it that was done to them first. You will never have that material. The verdict is not yours to deliver.</p>
+<p class="">There is exactly one person whose details you do hold.</p>
+<p class="">This is the turn, and it is done alone. Not because you are being left to it, but because you will not tell the truth with someone watching, and the truth is the entire mechanism. A therapist you have known and trusted for years may be an exception. Most people, most of the time, soften the account for an audience of one, and a softened account is worth nothing here. You go looking, honestly, for what you did wrong. Not what was done to you. And the guarantee is this: if you look honestly you will find the thing that allows you to be kind to yourself. Not an excuse — the actual reason. It is there every time, and it is true every time, and you will not find it if you turn a blind eye to the wrong itself. The shaming is not the destination. It is the only road to the kindness, and carried out without the kindness at the end of it, it is simply another way to hurt yourself. So the one condition is that you understand why you are doing it before you begin. Hold on to where it is going, or do not set out.</p>
+<p class="">It runs roughly like this. I did this. This is what brought me to do it. And here is the nuance that decides everything: it is not that someone else caused you to do it. Whatever they did, your reaction to it was still yours. But the account changes — what was culpable becomes excusable, on one condition, that you do not do it again. And you will not do it again only if you understand it. Understanding is the price of the excuse.</p>
+<p class="">Go back as far as you care to go. Eventually you arrive at a place where a choice was made. That is the deeper source of the shame for everything that came after it. And what is usually waiting there is simple: somebody was afraid of the alternative. Had the fear not been there, the wrong thing would not have been done. Sometimes that somebody is them. Often it is you. Either way you now know what the fear was, and you know what not to answer the next time it speaks.</p>
+<p class="">And here is what the exercise buys. The resentment was being fed, in part, by willful blindness — the refusal to look at the situation in this way, because looking costs something. Willful blindness and wishful thinking are one refusal with two faces: the first declines to look at what happened, the second looks instead at what might have. And wishful thinking is already named in these pages as resentment’s twin — one insists it still might, the other insists it should have. Three names, one refusal. All three keep the case open. This is the work that closes the first, and when the looking is done, that part of the resentment softens.</p>
+<div class="pgbrk"></div>
+<h2>THE TWO FILES</h2>
+<p class="">In practice this comes down to two documents on your computer, built up over six months. Keep them somewhere you can reach in a moment. The thoughts arrive when they arrive, and a thought not written down that night is generally lost. A voice note in the car counts, so long as it is transcribed before you sleep.</p>
+<p class="">The first is the closed file. Into it go the grievances, written at full tilt, full voltage, nothing softened and nothing left out — your own wrongs among them. You do not read it. Not for six months. At six months you read it once, and then you put it somewhere you know it is: a drawer, a folder, anywhere you could find it if you had to. None of this burning it nonsense. Destroying it teaches you nothing, and the ceremony of burning is for people who want the feeling of having finished without having done the work.</p>
+<p class="">The second is the hesped — the eulogy. Into this goes everything you are sad to have lost, from the exact same source as the resentment. Only the good. Everything real that is gone. This is the file you do read, and the hope is that you cry over it, because that is what opens the tap.</p>
+<p class="">Grief and resentment come off one root. They are two branches of the same thing, and the way back down is to grieve what could have been — from the very source you resent. There is good there to grieve. There always is.</p>
+<p class="quote-p">If you or someone with you is struggling, in the United States and Canada the 988 Crisis Lifeline can be called or texted at any hour.</p>
+<div class="pgbrk"></div>
+<h2>A WORD ON THE OUTLET, IF THE OUTLET IS AN AI</h2>
+<p class="">It has one virtue nothing else has: you can say the whole ugly thing at three in the morning and watch no face while you say it. Most of what stops a person starting is not the absence of a listener but the presence of one. Use it for that, and use it first.</p>
+<p class="">Say all of it. Do not organise it, do not be fair, do not leave out the part that makes you look bad or the part that makes you look worse. Go on until you are repeating yourself — repeating yourself is the signal that it is out.</p>
+<p class="">Only then ask it to turn around. Ask it to write the other person’s account of the same events, in their voice, as sympathetically as it can make it. Ask it where your version is too tidy. It will do this honestly, but it will almost never do it unless you ask — it is built to be agreeable, and an agreeable listener is no use at all to someone trying not to blame and trying to be believable to himself. That is the one thing you must supply yourself.</p>
+<p class="">It is not the witness. It cannot be hurt by what you tell it, it has nothing at stake, and it will not remember you next year. The witness has to be a person who chose to stay. But it is where the unsayable can first reach the front, and the protocol above makes that the first task.</p>
+<h2>WHY EXPRESSION ALONE WAS NEVER ENOUGH</h2>
+<p class="">But the expression — talk, art, catharsis, even tears — drains the reservoir but does not cap the spring: the relief is real and temporary, and the resentment refills between discharges. Only completed mourning reaches the spring at all. The outcome measure is not the absence of sadness — the ache remains, visitable, for life — but whether the gaps between discharges stop refilling with prosecution. Crying, within the structure, is not breakdown; it is the loop finally running to completion. What is properly wept for charges less rent. The only path is breaking, followed by grieving.</p>
+<p class="">None of this requires the other person to change, participate, or ever know. The love is not discarded — it is kept, resized to reality, and rerouted to where it can be received. Clinicians interested in developing this protocol into a formal case study are invited to write.</p>
+</section>
+<section class="pg body">
+<h2 class="tbhead">THE TALKBACK</h2>
+<div class="tbframe">
+<p class="tbintro">The show takes you from resentment to grief. But what to do next is also important</p>
+<p class="tbp">The talkback covers that too. Ten minutes.</p>
+<p class="tbp">The performance is catharsis. The talkback is where the work starts. The talkback is psychoeducation — facilitated, optional, and not a substitute for therapy.</p>
+<h3 class="tbh">Sadness is a doorway, not an end</h3>
+<p class="tbp">Grief is better than resentment or wishful thinking at not getting in the way, it is a starting point for what a future can hold in many positive ways. The question is what comes after the success of being sad as opposed to angry.</p>
+<h3 class="tbh">Building anything has two precursors</h3>
+<p class="tbp">Be believable — to yourself first, and then you will be believable to others. Not to convince anybody of anything, not to trick yourself, not to make excuses for yourself. And to not blame — not yourself, not others. If you are someone who blames, you cannot build. If you are someone who is not believable to yourself, you cannot build. Any building process requires those two very, very basic things.</p>
+<h3 class="tbh">But neither can be attained without satisfaction first</h3>
+<p class="tbp">All of that is good and well and can be agreed with, and it is entirely useless information without prior satisfaction. The other and compounding reason people blame is that they are filling in for not being satisfied. Satisfaction is the first goal, not the last.</p>
+<h3 class="tbh">And satisfaction comes from learning, for its own sake</h3>
+<p class="tbp">It does not have to be a spiritual subject. It can be any practice, anything you learn — crochet, model-building, anything at all — but it has to be for its own sake, something you actually like, not something you want to capitalise on. Get better at it because you like doing it. That is the cornerstone, and it is a lifelong process.</p>
+<h3 class="tbh">None of which is available while resentment is running the day</h3>
+<p class="tbp">Which is where the show comes back in. The only way through being resentful is to grieve, which is what the whole piece is about. There are phases to that, which is another discussion; I’ve got a printout of all that stuff, how that works, and a person can work with a therapist and go through the steps of how you get past it. And there are timelines, and there’s reasonable achievements, levels of achievement where you can reasonably say you can attack another stage.</p>
+<p class="tbp">And it does not disappear. It softens, and it stops running the day. It will still visit — that is not failure, and it is not a sign the grieving did not work. What changes is that it stops making your decisions for you.</p>
+<h3 class="tbh">BEFORE WE FINISH</h3>
+<p class="tbp">If tonight has opened something that feels like more than you want to carry alone, please speak to someone — your own clinician, your rabbi or minister, or in the US and Canada the 988 line, which can be called or texted. I'm here afterwards too.</p>
+<p class="tbp">Also directly related to paper gun:</p>
+<h3 class="tbh">TO SOFTEN RESENTMENT IS TO GRIEVE</h3>
+<h3 class="tbh">PHASE 1</h3>
+<p class="tbp">If you grieve the loss of something from a source of a resentment.</p>
+<p class="tbp">The resentment loosens its grip.</p>
+<p class="tbp">From the good thing that the source of the resentment has.</p>
+<p class="tbp">Again, if you’re really sad about the loss of the good thing that the source of the resentment also has</p>
+<p class="tbp">The resentment loosens its grip.</p>
+<p class="tbp">To grieve it. To soften resentment is to grieve. That means to cry about it.</p>
+<h3 class="tbh">PHASE 2</h3>
+<p class="tbp">Then grieving can give way to giving, because you resent less, and it’s the resenting is in the way of giving.</p>
+<h3 class="tbh">PHASE 3</h3>
+<p class="tbp">Something is always left. Grieving does not empty the account; it stops the account being worked, and a residue remains — visitable for the rest of your life. That is not failure, it is the correct result, and any protocol promising otherwise is selling something. What remains is usually neither the person nor the relationship, but the life that was not available: the self that would have existed had this been dealt with early, or at all. That is the third thing to grieve, and the hardest, because it has no funeral and nobody else can see it. Test it honestly — suppose you achieved every goal you ever set, and were asked whether you would trade all of it for what could have been. If the answer is yes, and for most people it is, then nothing further you build will settle this, and building more is not the remedy; recognising that it could not have been is the whole of the work. Which names the two refusals: wishful thinking and resentment are the same refusal facing opposite directions — one insists it still might, the other insists it should have. Both keep the case open. Grief is the only posture that closes it without lying.</p>
+<h3 class="tbh">WHAT THIS IS NOT</h3>
+<p class="tbp">None of this puts you in a prison where nothing is allowed to annoy you. Softening resentment does not mean things will stop making you angry, and it is not a vow of equanimity. This is for the serious one or two — the ones that have taken years, that run the day, that you would name if someone asked what has shaped your life. The rest is weather.</p>
+<p class="tbp">© Paul Tosh, August 2026  ·  tosh42.com  ·  to be applied alongside guidance and professional therapy</p>
+</div>
+<p class="lR">﻿Paul</p>
+<div class="song">P  A  P  E  R    G  U  N ﻿</div>
+<p class="lR">tosh42.com  ·</p>
+</section>
+<section class="pg body">
+<h1 class="">NOTES</h1>
+<p class="nt-sub">For the ten minutes after, or the drive home.</p>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+<div class="nt-rule"></div>
+</section>
+<section class="pg ">
+<h1 class="">AUTHOR’S NOTES</h1>
+<div class="kicker2">CONTEXT FOR P A P E R &nbsp; G U N</div>
+<p class="an">Context for P A P E R G U N</p>
+<p class="an">A dramaturgical companion to the song cycle for performance preparation and audience understanding. It is offered here as context, not instruction.</p>
+<p class="an">The arc of all three acts is what’s important to travel.</p>
+<p class="an">tosh42.com</p>
+<p class="an">Paper Gun is built around a single sustained dramatic question: what does it cost a person to stay conscious inside a relationship that is slowly consuming them? The answer unfolds across three acts — The Trap, The Struggle, The Emergence — each named after a paper object. Gun. Crown. Heart. The progression is not accidental. A gun is a threat, an instrument of control disguised as power. A crown is the same thing worn more elegantly. A heart is what remains when both have been set down.</p>
+<p class="an">The vehicle for the journey is a one-man performance: one piano, one performer, two voices. Those two voices are not characters in the conventional theatrical sense. They are two sides of the same person — and the deepest reading of the piece is that they are two forces that live inside every person who has ever been caught in a difficult bond with someone they cannot simply leave.</p>
+<p class="an">The spoken voice and the sung voice are not equal in the way two actors in a play are equal. They are in a power struggle. The spoken voice has been winning for most of the story. By the end, the sung voice has claimed itself back.</p>
+<p class="an">The two voices have been given the designations E and N throughout this working document. These are not names. They are orientations.</p>
+<p class="an">E — The Self-Destructive as the protagonist / The Sung Voice</p>
+<p class="an">E is the voice that feels, reaches, questions, and ultimately does the work of the piece. E is the one capable of vulnerability, of theological wrestling, of grief. E sings because singing is the voice of the interior — it costs something to sustain a note, it requires breath and exposure in a way that speech does not. When E sings, the audience is inside the protagonist’s experience, not observing it from outside.</p>
+<p class="an">E’s great weakness is the self-destructive characteristic flaw: he extends understanding so far that he absorbs the other person’s reality and loses his own. He questions himself when he should not. He forgives prematurely. He reaches for connection even when the hand reaching back is not open. His arc across the piece is from this kind of self-dissolving generosity toward a harder, clearer form of love — one that includes a boundary.</p>
+<p class="an">E is printed throughout this document in deep blue.</p>
+<p class="an">N — The Punitive as the Shadow / The Spoken Voice</p>
+<p class="an">N is the spoken, accented voice. N does not sing because N does not have access to that register of exposure. N performs. N deflects. N observes himself in the third person, describes his own behavior with a kind of self-congratulatory detachment, and when cornered, reaches for wit rather than truth.</p>
+<p class="an">The crucial thing to understand about N is that N is not a villain. N is a wound given a defense mechanism. The piece never invites contempt for N. It invites recognition. The audience who laughs at N’s lines is laughing at something they know. N’s function in the piece is not to be defeated. It is to be understood, and finally, in Act Three, to be released.</p>
+<p class="an">N’s most extraordinary moment comes at the very end of the show — the final passage before curtain. The shadow, who has evaded depth throughout, is given the most spiritually searching words in the piece. This is the inversion that resolves the drama: N, in the act of being let go, speaks truth.</p>
+<p class="an">N is punitive only while the shadow has somewhere to point. Through Acts One and Two, N carries much of the other person's voice — her dialogue in Paper Crown, her account of the tavern, her observation of him holding court. When she leaves at the end of Act Two, N cannot be her anymore, and the voice turns inward. In Act Three the accusing voice becomes the supporting one: when things don’t seem white or black; so what do we do, we stick at it for what we knew; yet you are imbued with beauty still. Nothing about N has changed. Only what N is pointed at.</p>
+<p class="an">The clearest measure of that inversion is musical. You Make Me Rock N Roll belongs to E in Act One, with N interrupting from the edges. In Act Three it is N who sings its refrain. The voice that once broke into the protagonist's song of awakening has, by the end, taken it up on his behalf.</p>
+<p class="an">N is printed throughout this document in deep red.</p>
+<p class="an">E + N — Integration / The Merged Voice</p>
+<p class="an">The moments where both voices are together are the pivots of the piece. They signal that the protagonist is no longer at war with himself. Integration is not the disappearance of the shadow. It is the shadow and the self moving in the same direction. These moments are used sparingly and deliberately: This Is Mine, Faith, Truthful Love. Each one is earned.</p>
+<p class="an">E + N together is printed in deep green.</p>
+<p class="an">The piece establishes a shadow figure — the other person in the dynamic — through the Frère Jacques motif and the phrase “I’m alright, Jack (Jacques).” This figure is deliberately left unnamed and ungendered in the introduction, which invites the audience to project their own shadow onto the frame.</p>
+<p class="an">The shadow is introduced in the Narrator’s opening as your French brother — and the word “brother” is chosen with care. It carries the Frère Jacques resonance (the nursery rhyme about someone who will not wake up), the British idiom “I’m alright, Jack” (meaning: I have mine, and your situation is not my concern), and the fraternal-spiritual meaning of a peer who has become an obstacle. All three readings run simultaneously throughout the piece.</p>
+<p class="an">However, the songs themselves establish a charge that exceeds the fraternal. The Visitor opens with “in the summer, my lover comes south to visit” — and this framing recurs as a structural motif throughout. Lemon makes the stakes explicit: “without a kiss, a taste of bliss — you’re my little sis?” The line only works because the relationship is romantic, or was. Sister collapses the line into absurdity. Lover gives it its sting.</p>
+<p class="an">The shadow is therefore best understood as: the person you chose, before you understood what the choice was costing you. Whether that person is a lover, a parent, a sibling, a mentor, a friend — the audience will know. The piece trusts them to know.</p>
+<p class="an">Paper Gun operates on two registers simultaneously. On the surface it is a piece about a difficult human relationship and the long work of freeing oneself from it. Underneath, it is a piece about the relationship between a person and G-d.</p>
+<p class="an">This layer is never announced. It accretes gradually, through the passages between acts, through the explicit eruptions in Trauma Response (“Same for G-d. That’s the waste.”), Broken Man (the direct address that becomes a prayer), and Paper Crown (the chain of faith → security → accountability → vulnerability → authenticity → intimacy). The audience who does not know this layer is present will experience a human drama. The audience who does will experience something more.</p>
+<p class="an">The parallels of sacrifice and the emotional work of the piece are not ornamental. They are structural. Each passage encodes the emotional problem of its act in legal-philosophical language:</p>
+<p class="an">Act One: humility must precede forgiveness. You cannot receive what you will not ask for.</p>
+<p class="an">Act Two: sorry, thank you, and I agree come from the same internal place. Working on any one of them develops all three.</p>
+<p class="an">Act Three: the fourth stage of sacrifice — cut, receive, and now carry and give — the last two of the four stages of honest transmission. You must be willing to wound to find the truth; to receive it without your ego; to become it, to live it; and finally to give it over not for glory but for itself.</p>
+<p class="an">The piece ends not with resolution in the conventional dramatic sense but with an earned and shared return. Beautiful Sunshine comes back. The protagonist wakes up — but this time the waking is not a dream. Frère Jacques is still sleeping somewhere. The final visual instruction is: stay vigilant.</p>
+<h3 class="term">ACT ONE — The Trap — Paper Gun</h3>
+<p class="an">Act One establishes the dream before it names the weapon. Pressures opens in the dressing room, with the nerves before a performance. This Is Mine follows, the generosity of the performance itself. Beautiful Sunshine is the high afterward, a state of cultivated contentment — the cufflinks, the stairs, the happiness at having had someone who cares. This is the idealized version of the bond, the version the protagonist has been living in or retreating to. The parenthetical stage direction — the tip-off that the whole thing was a dream — is the first crack.</p>
+<p class="an">The Visitor is where the shadow arrives in real time. The lover comes south. The dynamic begins immediately: the accommodation, the getting of drinks, the management of the other person’s fragility. You and Your Own names the pattern: we hurt the ones nearest to us because proximity permits it. We pass it off as love’s unavoidable cost. The piece refuses that excuse without condemning the people who reach for it. E is already working hard to hold things together while N begins to show his shape in the Watcher’s Point of View section — observed in the third person, self-regarding, performing reasonableness while possessing a critical eye.</p>
+<p class="an">Who Knows Just Why, the pivot song of Act One, is E at his most philosophical and therefore most paralyzed — the Hamlet passage is not decorative; it is the sound of someone who can see the problem exactly and still cannot act.</p>
+<p class="an">Paper Gun names the central image: the weapon that looks lethal and isn’t, or is. Don’t Say Anything closes the act and establishes the silence and the double life — generous in public, absent in private; or vice versa.</p>
+<h3 class="term">ACT TWO — The Struggle — Paper Crown</h3>
+<p class="an">Act Two is the emotional center of the piece and its longest sustained stretch of difficulty. E is now fully conscious of the dynamic and fighting it while still inside it. Bully the Bully and Phenomenal Heart establish the fighting-back energy — but the crucial self-awareness of “I know in this song the bully is me” prevents the act from becoming a simple confrontation narrative. E is not exempt.</p>
+<p class="an">Forgiving and Lemon are the impossible heart of Act Two. Forgiving circles the ask that cannot be met — not yet, not by will alone. Lemon is the argument itself, compressed into something between a folk song and a slap. The structural return of Forgiving’s lyric at the end of Lemon — “I’m raw from something I saw” — is the piece folding back on itself, showing the wound that the argument re-opened.</p>
+<p class="an">The Space Between is the prayer of Act Two — E alone with the gap between what is and what could be. Trauma Response is the most naked moment in the piece, the one where the theological and the personal are spoken in the same breath without resolution. Broken Man is the direct address — to N, to G-d, to whoever is listening.</p>
+<p class="an">Paper Crown is the turning point. The vulnerability chain — faith, security, accountability, vulnerability, authenticity, intimacy — is the architecture the whole piece has been building toward. The Paper Crown is the false security N has been wearing. Setting it down is not defeat. It is the condition for everything that follows.</p>
+<p class="an">The Painting and An Artist close Act Two. The Painting is the moment the painter steps out of the picture — and E is left in the beauty of it, alone. An Artist resolves the act: the higher lines, the singing alone together. It is a man explaining that he can’t be anything absolute, because he takes from what’s around him and has to leave room — and then asking whether the room he leaves is ever actually his. This is what the work is for.</p>
+<h3 class="term">ACT THREE — The Emergence — Paper Heart</h3>
+<p class="an">Act Three does not deliver triumph. It delivers something more sustainable: clarity, release, and a realistic warmth.</p>
+<p class="an">From a Living Grave and Painful Bother are the farewell. They are not cold. The parting in Painful Bother — with its interleaved lines, its dark shared joke about people being pieces of meat — is the most theatrically alive moment in Act Three. Two people finishing each other’s sentences as they say goodbye.</p>
+<p class="an">Faith is where the two voices begin to move together. The piece does not pretend this is easy: Faith still carries N's last undercut, and Just a Moment Away holds one more deflection before the turn. But it is in Just a Moment Away that N stands down — granting permission to grieve, in his own words. A Love Left Bleeding is what that permission costs. N offers two explanations and E supplies the harsher one himself; they end on an apology that goes both ways. Nothing is healed. They are simply level, and tired — and that is what makes the next piece possible.</p>
+<p class="an">Let Me Cry is the release. Your Paper Heart — The only one who stayed. This is N’s only song. Everywhere else he interrupts, undercuts, comments, corrects — he is a voice that lives in the gaps. Here he carries the whole thing, and for the first time he has nothing to punish. It arrives directly after Let Me Cry, and the placement is the point. The man finally gives himself permission to grieve, and nobody human comes. The shadow comes. A shoulder, a hand at the tears, you don’t have to tell me why. The kindness is real. But the comfort has a second floor to it. There is no one else as close to me is true, and it is also the entire problem. The brokenness is the condition of the intimacy: if the damage mended, the voice would have no reason to stay. The voice that has tormented him for two acts is the voice that never left. He stayed. Whatever else can be said about him, he stayed — and that is exactly what makes him so hard to put down. The melody that closes the song is the one from An Artist, played without its words — the line that asks whether the higher lines are ever free. What moved into that room is the voice still singing to him. Comfort is not free here. It becomes available the moment the litigation stops. That is the mechanism of the whole third act, folded into a single tag.</p>
+<p class="an">This Is Mine is the return — Beautiful Sunshine's warmth again, but earned and shared. This Is Mine, first heard in Act One as the generosity of performance, comes back as the act of reclamation — not victory, but ownership. Opera Star closes the evening on giving rather than grievance. The shadow image returns for a split second before curtain. Stay vigilant. The work is not finished. It is only begun.</p>
+<h3 class="term">Dramatic / Structural Terms</h3>
+<h3 class="term">Shadow (Jungian)</h3>
+<p class="an">The psychological term for the repressed or unconscious aspects of a personality — the parts of the self that have been denied, projected outward, or embodied in a difficult relationship. In Paper Gun, the shadow is both the internal voice (N) and the external figure (the lover/Jacques) who seems to carry it.</p>
+<h3 class="term">Self-destructive</h3>
+<p class="an">Used here not in a pop-psychology sense but in the precise dramatic sense: the person in a difficult dynamic who has over-developed their capacity for feeling into the other person’s experience, at the cost of their own boundaries. E’s flaw is not weakness but excessive extension.</p>
+<h3 class="term">Punitive</h3>
+<p class="an">Used here dramatically, not diagnostically, and true of Acts One and Two only. There N exhibits the theatrical markers of punitive defense: third-person self-narration, deflection via wit, the inability to apologize first, the use of charm as currency. N is a wound in a suit. In Act Three, with the other person gone and the accent dropped, the same voice speaks without any of them.</p>
+<h3 class="term">Frère Jacques motif</h3>
+<p class="an">The French nursery rhyme ‘Frère Jacques’ (Brother Jack / Are you sleeping) runs as a musical and lyrical thread through the piece. Its meaning: the shadow will not wake up. The bells toll. The sleeper does not stir. By the final act, the motif returns transformed — not as a warning but as a farewell.</p>
+<h3 class="term">Paper objects (Gun / Crown / Heart)</h3>
+<p class="an">The three objects that title the acts encode the dramatic arc: a paper gun is false power, a threat with no real force that nonetheless wounds. A paper crown is false authority, insecurity dressed as sovereignty. A paper heart is the real thing — fragile, actual, offered.</p>
+<h3 class="term">The painting (Turner / Venetian)</h3>
+<p class="an">The image of the Venetian oil painting in Act Two’s soliloquy: when the protagonist speaks his truth, the other person disappears from the scene — the painter steps out of the painting. What remains is beauty, and solitude, and the choice of what to do with both.</p>
+<h3 class="term">Musical / Performance Terms</h3>
+<h3 class="term">Live looping</h3>
+<p class="an">The performance technique at the center of Paper Gun: the performer records layers of piano in real time, building a full musical texture from a single instrument. Dramatically, looping enacts the piece’s central theme — the past playing beneath the present, the same phrase returning in new context.</p>
+<h3 class="term">Song cycle</h3>
+<p class="an">A sequence of songs designed to be experienced as a unified dramatic arc rather than as separate pieces. Paper Gun is in the tradition of the song cycle — the songs are not set-pieces; they are chapters.</p>
+<h3 class="term">Operetta</h3>
+<p class="an">A form of musical theater that sits between opera and musical comedy — typically more intimate than opera, more dramatically serious than a revue. The designation here signals that Paper Gun has the emotional scope of opera with the accessibility of popular song.</p>
+<h3 class="term">E (sung voice)</h3>
+<p class="an">The protagonist’s interior voice — the one that costs something to sustain. Singing requires breath, exposure, resonance. It cannot be faked in the same way speech can.</p>
+<h3 class="term">N (spoken/accented voice)</h3>
+<p class="an">The shadow’s exterior voice — performed, controlled, deflecting. Speech permits more management than song. N speaks because N is always, to some degree, performing.</p>
+<h3 class="term">Relational / Psychological Terms</h3>
+<h3 class="term">Vilify to satisfy</h3>
+<p class="an">A phrase used in Trauma Response and Paper Crown: the punitive defense mechanism of making the other person the villain in order to avoid accountability. If you are bad, I cannot be wrong. If I cannot be wrong, I cannot apologize. If I cannot apologize, I remain in control.</p>
+<h3 class="term">Paper crown</h3>
+<p class="an">The image at the turning point of Act Two: the false security of needing to be in control. The crown is paper because it has no real authority — it is a performance of sovereignty maintained by the refusal to be vulnerable.</p>
+<h3 class="term">The post-performance vulnerability window</h3>
+<p class="an">Not a term used in the piece itself, but a concept relevant to understanding it: the period after performance when emotional defenses are lowered and judgment may be impaired. The piece’s ending — ‘stay vigilant’ — speaks to this – represented by the immediate re-appearance briefly on the screen in the video of the shadow back in the painting.</p>
+<p class="an">tosh42.com ·</p>
+<p class="an">To discuss availability, venue fit, or pricing — Paul responds personally</p>
+</section>
+<section class="pg flow">
+<div class="gap" style="height:1.33em"></div>
+<h1 class="">IT IS WHAT IT IS</h1>
+<p class="lE">Well it is what it is</p>
+<p class="lE">"hmm it is what it is!?, it is what it is, it is what it is</p>
+<div class="gap" style="height:0.47em"></div>
+<p class="lE">but! what it isn't, what it isn't is what it is</p>
+<p class="lE">- coz if you don't know what it is, that's what it isn't</p>
+<p class="lE">-and that is what it is</p>
+<p class="lE">• so what it isn't is what it is.</p>
+<div class="gap" style="height:0.47em"></div>
+<p class="lE">Well what it was is what it was - and what it was</p>
+<p class="lE">is what it is when it was</p>
+<div class="gap" style="height:0.47em"></div>
+<p class="lE">What it's going to be is what it is when you get there, but we're not there so it isn't what it is.</p>
+<div class="gap" style="height:0.47em"></div>
+<p class="lE">What it might be is never what it is</p>
+<p class="lE">And it isn't going to be what it is:</p>
+<p class="lE">"it isn't what itis, it is what it is" you can't say about "might be"</p>
+<p class="lE">- it isn’t? ...</p>
+<div class="gap" style="height:0.47em"></div>
+<p class="lE">and that doesn't qualify as:</p>
+<p class="lE">"it isn't is what it is, when what it is, is what it isnt it doesn't, no!"</p>
+<div class="gap" style="height:0.47em"></div>
+<p class="lE">That’s it!</p>
+</section>
+<section class="pg ">
+<h1 class="">WHAT PEOPLE SAY</h1>
+<div class="tq">“Last night made me feel like the pre-WWII era of the arts in society. Loved it.”</div>
+<div class="tw">LIBBY FOX — CHARLESTON HOME CONCERT</div>
+<div class="tq">“I especially like the substantive intellectual meaning that you weave into your music.”</div>
+<div class="tw">RABBI DANIEL LAPIN</div>
+<div class="tq">“I can’t believe the level of artistry you’re bringing to the people in these residential homes.”</div>
+<div class="tw">JOE TEPPERMAN — AUTHOR &amp; THEATER WRITER</div>
+<div class="tq">“Really good solid organic original material — it has to be experienced live.”</div>
+<div class="tw">MIGUEL CAVAZOS — SESSION DRUMMER, LA</div>
+<div class="tq">“A deeply personal, high value artistic offering. Light, serious, fun.”</div>
+<div class="tw">MESOUD BENASULY — SESSION BASS PLAYER, NEW YORK</div>
+<div class="tq">“My office was right near Carnegie Hall — and you’re more fantastic than Carnegie Hall.”</div>
+<div class="tw">AUDIENCE MEMBER, Linda, Brightview Virginia</div>
+<div class="tq">“I think I’ve listened to that song a hundred times — but that might be the first time I’ve actually heard it.”</div>
+<div class="tw">AUDIENCE MEMBER</div>
+<h2 class="sep">BRING PAPER GUN TO YOUR ROOM</h2>
+<p class="">If you know a room — a theater, a community center, a senior residence, a church, a hall, a living room with a piano in it — please pass this along.</p>
+<p class="">Paul travels in a self-contained performance camper, which makes him available across the United States and Canada: no hotel riders, no staging requirements, no hidden costs. Just a safe place to park.</p>
+<p class="">Now booking presenters.</p>
+<p class="foot">tosh42.com  ·  bookings@tosh42.com</p>
+</section>
+<section class="pg ctrpg">
+<h1 class="">WITH THANKS</h1>
+<p class="dedic">G-d, my parents, Libby &amp; Laivy Nussen, Malka and Dave Weintroub,</p>
+<p class="dedic">The Tendlers and Pride of the Farm / Star K.</p>
+<p class="dedic">Special thanks to Mesoud Benasuly, Eli Gestetner and Yisroel Ament.</p>
+<h2>MESOUD BENASULY</h2>
+<p class="">For writing and performing all narrative parts.</p>
+<h2>ELI GESTETNER</h2>
+<p class="">For invaluable counsel and funding.</p>
+<h2>YISROEL AMENT</h2>
+<p class="">For track production; mixing, the most amazing guitar work, and orchestral arrangements used in the live looping in: The Visitors, Bully the Bully, and Phenomenal heart.</p>
+<h2>LIVE IF WE’RE LUCKY</h2>
+<p class="tight"><b>Mesoud Benasuly</b> — narration &amp; guitar</p>
+<p class="foot">Video of this work is at tosh42.com/thanks.html</p>
+</section>
+<section class="pg ">
+<h1 class="ctr">ALSO BY THE AUTHOR</h1>
+<div class="fig "><img src="img_unpX/grey_image20.jpeg" style="width:2.40in" alt=""></div>
+<div class="bkname ctr">Life is Grand, Baby!</div>
+<div class="bksub ctr">Notes on Performing — The Entertainer’s Rules</div>
+<p class="">Twenty years of what I learned in front of audiences: the instrument, the voice, the songwriting, and the part nobody teaches — how to pay attention to a room. Mémoirs and insights on the intimate performance of song, from a real-life piano man.</p>
+<p class="foot">Written long before Paper Gun existed, and in a sense the reason it could.</p>
+<div class="bksub ctr">Available on Amazon — search “Life is Grand Baby Tosh”</div>
+</section>
+<section class="pg ">
+<h1 class="ctr">MESOUD BENASULY</h1>
+<div class="bksub ctr">Bravura*, bassist and biker</div>
+<p class="">Hand-drawn art for children's rooms — names, animals, characters and portraits. (italic)</p>
+<div class="msrow">
+<img src="img_unpX/grey_image22.jpeg" style="max-width:1.70in" alt="">
+<img src="img_unpX/grey_image23.jpeg" style="max-width:1.25in" alt="">
+</div>
+<p class="">Mesoud Benasuly, from the south of Spain and now living in Brooklyn, New York, discovered quite late in life that he could draw. It came as a total surprise to him, and to me, his longtime friend and musical partner.</p>
+<p class="">A good few years on now, people are commissioning his work. If you’d like to order a piece, please get in touch with him directly: mesoudmusic613@gmail.com</p>
+<p class="mssig">Paul Tosh</p>
+<p class="foot">*Bravura – displaying exceptional artistic skill</p>
+<div class="bkname ctr">mesoudkids.com</div>
+</section>
+<section class="pg plate">
+<img src="img_unpX/grey_image24.jpeg" alt="">
+</section>
+<section class="pg mid">
+<div class="shadowq">
+<img class="montage" src="img_unpX/grey_image21.jpeg" style="width:4.20in" alt="">
+<p>We all carry shadows.</p>
+<p>The question is — what do we do with them?</p>
+</div>
+</section>
+<section class="pg back">
+<div class="bkwrap">
+<img class="bkimg" src="img_unpX/grey_image25.png" style="width:1.79in" alt="">
+<div class="bku">Jacques E/N: Paul Tosh</div>
+<div class="bku">the Narrator / Soloist: Mesoud Benasuly</div>
+<div class="bkc">Executive Producer: Eli Gestetner</div>
+<div class="bkft sp3">FOLLOW</div>
+<div class="bku">Instagram @toshfortwo</div>
+<div class="bku">TikTok @toshfortwo</div>
+<div class="bku">YouTube @ToshForTwo</div>
+<div class="bku">Facebook facebook.com/toshfortwo</div>
+<div class="bku">X @paultoshner</div>
+<div class="bku">LinkedIn linkedin.com/in/paultoshner</div>
+<div class="gap" style="height:1.90em"></div>
+<img class="bkimg" src="img_unpX/grey_image26.jpeg" style="width:1.71in" alt="">
+<div class="bku">tosh42.com</div>
+<div class="bku">bookings@tosh42.com</div>
+</div>
+</section></body></html>
