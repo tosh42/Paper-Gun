@@ -159,6 +159,18 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 .gal img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;}
 .gal figcaption{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);opacity:.9;line-height:1.7;margin-top:.55rem;text-align:center;}
 @media(max-width:480px){.gal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;}}
+
+/* Four tours in a block, two across — as on the main site */
+.vgrid-wrap{max-width:1000px;margin:0 auto;padding:1.6rem 2rem .6rem;}
+.homage-grid{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;width:100%;}
+.homage-grid .hg{flex:1 1 400px;max-width:455px;min-width:0;}
+.homage-grid .vid-title{text-align:left;margin-bottom:.55rem;}
+.homage-grid .chapters{max-height:none;margin-top:.7rem;overflow:hidden;}
+.homage-grid .chapters ol{max-height:196px;overflow-y:auto;}
+.homage-grid .chapters button{font-size:.95rem;padding:.4rem .9rem;}
+.homage-grid .ch-t{font-size:.64rem;min-width:3em;}
+.homage-grid .ch-head{padding:.55rem .9rem;}
+@media(max-width:680px){.vgrid-wrap{padding:1.2rem 1.2rem .4rem;}.homage-grid{gap:2.4rem;}.homage-grid .hg{flex:1 1 100%;max-width:100%;}}
 </style>
 </head>
 <body>
@@ -248,101 +260,85 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   <p class="kicker">On the Road</p>
   <h1><em>An Homage in Motion</em></h1>
   <p class="sub"><strong style="color:var(--gold-l);font-style:normal;">This is not AI. This really is my truck and camper.</strong><br/>Every quote you see on it is a line from the songs I have been singing for so long — the lines that have always struck me as the most meaningful. The truck carries the show; the words on it carry the reason.</p>
-  <div class="wrap-soon">
-    <p class="ws-k">Coming soon</p>
-    <p class="ws-t">A new wrap design for the preview tour &mdash; the whole truck and camper,
-    rebuilt around the show and its sponsor.</p>
-    <div class="ws-grid">
-      <a href="Wrap1.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap1.png" alt="Wrap concept &mdash; one"/></a>
-      <a href="Wrap2.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap2.png" alt="Wrap concept &mdash; two"/></a>
-      <a href="Wrap3.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap3.png" alt="Wrap concept &mdash; three"/></a>
-      <a href="Wrap4.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap4.png" alt="Wrap concept &mdash; four"/></a>
-    </div>
-    <p class="ws-cav">Concepts only &mdash; AI generated in preparation.
-    Every photograph further down this page is the truck as it is.</p>
-  </div>
 </div>
 
-<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
-  <p class="vid-title">Outside 1 &mdash; Lyric Homage artwork</p>
-  <div class="clips">
-    <div class="video-wrap"><iframe class="ytf" data-vid="WMZzyOen_sk" src="https://www.youtube.com/embed/WMZzyOen_sk?rel=0" title="Outside 1 - Lyric Homage artwork &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-    <nav class="chapters" aria-label="Chapters in this video">
-      <p class="ch-head">In this video</p>
-      <ol>
-        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
-        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>&ldquo;This is mine&rdquo; from Paper Gun</button></li>
-        <li><button type="button" data-t="37"><span class="ch-t">0:37</span>The Beatles</button></li>
-        <li><button type="button" data-t="47"><span class="ch-t">0:47</span>Deacon Blue</button></li>
-        <li><button type="button" data-t="66"><span class="ch-t">1:06</span>Neil Diamond</button></li>
-        <li><button type="button" data-t="89"><span class="ch-t">1:29</span>Billy Joel</button></li>
-        <li><button type="button" data-t="121"><span class="ch-t">2:01</span>Bob Dylan</button></li>
-        <li><button type="button" data-t="131"><span class="ch-t">2:11</span>Frank Sinatra</button></li>
-      </ol>
-    </nav>
-  </div>
-</section>
-<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
-  <p class="vid-title">Outside 2 &mdash; General tour</p>
-  <div class="clips">
-    <div class="video-wrap"><iframe class="ytf" data-vid="Y0TjRuOrPFM" src="https://www.youtube.com/embed/Y0TjRuOrPFM?rel=0" title="Outside 2 - General tour &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-    <nav class="chapters" aria-label="Chapters in this video">
-      <p class="ch-head">In this video</p>
-      <ol>
-        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
-        <li><button type="button" data-t="8"><span class="ch-t">0:08</span>Roof flaps</button></li>
-        <li><button type="button" data-t="31"><span class="ch-t">0:31</span>Flick the switch</button></li>
-        <li><button type="button" data-t="46"><span class="ch-t">0:46</span>The fridge / freezer</button></li>
-        <li><button type="button" data-t="76"><span class="ch-t">1:16</span>Puddle lights</button></li>
-        <li><button type="button" data-t="86"><span class="ch-t">1:26</span>Tesla camera on camper</button></li>
-        <li><button type="button" data-t="130"><span class="ch-t">2:10</span>Table for driver&rsquo;s seat</button></li>
-      </ol>
-    </nav>
-  </div>
-</section>
-<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
-  <p class="vid-title">Inside 1 &mdash; the HVAC conversion</p>
-  <div class="clips">
-    <div class="video-wrap"><iframe class="ytf" data-vid="HACfaYdSwGg" src="https://www.youtube.com/embed/HACfaYdSwGg?rel=0" title="Inside 1 - the HVAC conversion &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-    <nav class="chapters" aria-label="Chapters in this video">
-      <p class="ch-head">In this video</p>
-      <ol>
-        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
-        <li><button type="button" data-t="10"><span class="ch-t">0:10</span>Night time heating</button></li>
-        <li><button type="button" data-t="26"><span class="ch-t">0:26</span>HVAC through into truck-bed</button></li>
-        <li><button type="button" data-t="38"><span class="ch-t">0:38</span>Tent mode</button></li>
-        <li><button type="button" data-t="65"><span class="ch-t">1:05</span>Block air flow</button></li>
-        <li><button type="button" data-t="158"><span class="ch-t">2:38</span>HVAC inside the camper</button></li>
-        <li><button type="button" data-t="187"><span class="ch-t">3:07</span>To bring roof down partly</button></li>
-        <li><button type="button" data-t="246"><span class="ch-t">4:06</span>Tube from truck cabin</button></li>
-        <li><button type="button" data-t="287"><span class="ch-t">4:47</span>Camper mode off</button></li>
-      </ol>
-    </nav>
-  </div>
-</section>
-<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
-  <p class="vid-title">Inside 2 &mdash; General tour</p>
-  <div class="clips">
-    <div class="video-wrap"><iframe class="ytf" data-vid="J6xAhjArMr8" src="https://www.youtube.com/embed/J6xAhjArMr8?rel=0" title="Inside 2 - General tour &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-    <nav class="chapters" aria-label="Chapters in this video">
-      <p class="ch-head">In this video</p>
-      <ol>
-        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
-        <li><button type="button" data-t="9"><span class="ch-t">0:09</span>Water system</button></li>
-        <li><button type="button" data-t="13"><span class="ch-t">0:13</span>Propane daytime heating</button></li>
-        <li><button type="button" data-t="40"><span class="ch-t">0:40</span>Trash, Battery, Hanger</button></li>
-        <li><button type="button" data-t="58"><span class="ch-t">0:58</span>Water heater / pump, Microwave</button></li>
-        <li><button type="button" data-t="64"><span class="ch-t">1:04</span>Laundry, AC</button></li>
-        <li><button type="button" data-t="75"><span class="ch-t">1:15</span>Fridge / freezer 12V power</button></li>
-        <li><button type="button" data-t="105"><span class="ch-t">1:45</span>Torklift and ratchets</button></li>
-        <li><button type="button" data-t="146"><span class="ch-t">2:26</span>Stealth camping mode</button></li>
-        <li><button type="button" data-t="183"><span class="ch-t">3:03</span>Sink, Storage</button></li>
-        <li><button type="button" data-t="203"><span class="ch-t">3:23</span>Shower</button></li>
-        <li><button type="button" data-t="229"><span class="ch-t">3:49</span>Light flaps</button></li>
-      </ol>
-    </nav>
-  </div>
-</section>
+<div class="vgrid-wrap">
+    <div class="homage-grid">
+      <div class="hg">
+        <p class="vid-title">Outside 1 &mdash; Lyric Homage artwork</p>
+        <div class="video-wrap"><iframe class="ytf" data-vid="WMZzyOen_sk" src="https://www.youtube.com/embed/WMZzyOen_sk?rel=0" title="Outside 1 - Lyric Homage artwork &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <nav class="chapters" aria-label="Chapters in this video">
+          <p class="ch-head">In this video</p>
+          <ol>
+            <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+            <li><button type="button" data-t="0"><span class="ch-t">0:00</span>&ldquo;This is mine&rdquo; from Paper Gun</button></li>
+            <li><button type="button" data-t="37"><span class="ch-t">0:37</span>The Beatles</button></li>
+            <li><button type="button" data-t="47"><span class="ch-t">0:47</span>Deacon Blue</button></li>
+            <li><button type="button" data-t="66"><span class="ch-t">1:06</span>Neil Diamond</button></li>
+            <li><button type="button" data-t="89"><span class="ch-t">1:29</span>Billy Joel</button></li>
+            <li><button type="button" data-t="121"><span class="ch-t">2:01</span>Bob Dylan</button></li>
+            <li><button type="button" data-t="131"><span class="ch-t">2:11</span>Frank Sinatra</button></li>
+          </ol>
+        </nav>
+      </div>
+      <div class="hg">
+        <p class="vid-title">Outside 2 &mdash; General tour</p>
+        <div class="video-wrap"><iframe class="ytf" data-vid="Y0TjRuOrPFM" src="https://www.youtube.com/embed/Y0TjRuOrPFM?rel=0" title="Outside 2 - General tour &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <nav class="chapters" aria-label="Chapters in this video">
+          <p class="ch-head">In this video</p>
+          <ol>
+            <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+            <li><button type="button" data-t="8"><span class="ch-t">0:08</span>Roof flaps</button></li>
+            <li><button type="button" data-t="31"><span class="ch-t">0:31</span>Flick the switch</button></li>
+            <li><button type="button" data-t="46"><span class="ch-t">0:46</span>The fridge / freezer</button></li>
+            <li><button type="button" data-t="76"><span class="ch-t">1:16</span>Puddle lights</button></li>
+            <li><button type="button" data-t="86"><span class="ch-t">1:26</span>Tesla camera on camper</button></li>
+            <li><button type="button" data-t="130"><span class="ch-t">2:10</span>Table for driver&rsquo;s seat</button></li>
+          </ol>
+        </nav>
+      </div>
+      <div class="hg">
+        <p class="vid-title">Inside 1 &mdash; the HVAC conversion</p>
+        <div class="video-wrap"><iframe class="ytf" data-vid="HACfaYdSwGg" src="https://www.youtube.com/embed/HACfaYdSwGg?rel=0" title="Inside 1 - the HVAC conversion &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <nav class="chapters" aria-label="Chapters in this video">
+          <p class="ch-head">In this video</p>
+          <ol>
+            <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+            <li><button type="button" data-t="10"><span class="ch-t">0:10</span>Night time heating</button></li>
+            <li><button type="button" data-t="26"><span class="ch-t">0:26</span>HVAC through into truck-bed</button></li>
+            <li><button type="button" data-t="38"><span class="ch-t">0:38</span>Tent mode</button></li>
+            <li><button type="button" data-t="65"><span class="ch-t">1:05</span>Block air flow</button></li>
+            <li><button type="button" data-t="158"><span class="ch-t">2:38</span>HVAC inside the camper</button></li>
+            <li><button type="button" data-t="187"><span class="ch-t">3:07</span>To bring roof down partly</button></li>
+            <li><button type="button" data-t="246"><span class="ch-t">4:06</span>Tube from truck cabin</button></li>
+            <li><button type="button" data-t="287"><span class="ch-t">4:47</span>Camper mode off</button></li>
+          </ol>
+        </nav>
+      </div>
+      <div class="hg">
+        <p class="vid-title">Inside 2 &mdash; General tour</p>
+        <div class="video-wrap"><iframe class="ytf" data-vid="J6xAhjArMr8" src="https://www.youtube.com/embed/J6xAhjArMr8?rel=0" title="Inside 2 - General tour &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <nav class="chapters" aria-label="Chapters in this video">
+          <p class="ch-head">In this video</p>
+          <ol>
+            <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+            <li><button type="button" data-t="9"><span class="ch-t">0:09</span>Water system</button></li>
+            <li><button type="button" data-t="13"><span class="ch-t">0:13</span>Propane daytime heating</button></li>
+            <li><button type="button" data-t="40"><span class="ch-t">0:40</span>Trash, Battery, Hanger</button></li>
+            <li><button type="button" data-t="58"><span class="ch-t">0:58</span>Water heater / pump, Microwave</button></li>
+            <li><button type="button" data-t="64"><span class="ch-t">1:04</span>Laundry, AC</button></li>
+            <li><button type="button" data-t="75"><span class="ch-t">1:15</span>Fridge / freezer 12V power</button></li>
+            <li><button type="button" data-t="105"><span class="ch-t">1:45</span>Torklift and ratchets</button></li>
+            <li><button type="button" data-t="146"><span class="ch-t">2:26</span>Stealth camping mode</button></li>
+            <li><button type="button" data-t="183"><span class="ch-t">3:03</span>Sink, Storage</button></li>
+            <li><button type="button" data-t="203"><span class="ch-t">3:23</span>Shower</button></li>
+            <li><button type="button" data-t="229"><span class="ch-t">3:49</span>Light flaps</button></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+</div>
+
 
 
 <div class="rule"></div>
@@ -445,6 +441,24 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
   <p class="sec-label">Arriving Prepared</p>
   <p class="body" style="font-style:italic;">"I arrive super prepared — an hour and a half before any performance."</p>
   
+</div>
+
+<div class="rule"></div>
+
+<div class="wrap" style="padding-top:2.6rem;">
+  <div class="wrap-soon">
+    <p class="ws-k">Coming soon</p>
+    <p class="ws-t">A new wrap design for the preview tour &mdash; the whole truck and camper,
+    rebuilt around the show and its sponsor.</p>
+    <div class="ws-grid">
+      <a href="Wrap1.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap1.png" alt="Wrap concept &mdash; one"/></a>
+      <a href="Wrap2.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap2.png" alt="Wrap concept &mdash; two"/></a>
+      <a href="Wrap3.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap3.png" alt="Wrap concept &mdash; three"/></a>
+      <a href="Wrap4.png" data-lightbox target="_blank" rel="noopener"><img src="Wrap4.png" alt="Wrap concept &mdash; four"/></a>
+    </div>
+    <p class="ws-cav">Concepts only &mdash; AI generated in preparation.
+    Every photograph further down this page is the truck as it is.</p>
+  </div>
 </div>
 
 <div class="rule"></div>
@@ -589,7 +603,7 @@ h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dd,dt,
 <p class="provenance" style="font-family:'DM Mono',ui-monospace,monospace;font-size:.57rem;letter-spacing:.26em;text-transform:uppercase;text-align:center;color:#9c8a6a;opacity:.6;line-height:2;margin:0;padding:.2rem 1.2rem 2rem;">Words &amp; music by Paul Tosh &middot; Written at a piano &middot; Not AI-generated</p>
 <script>
 (function(){
-  document.querySelectorAll('.clips').forEach(function(block){
+  document.querySelectorAll('.homage-grid .hg').forEach(function(block){
     var f=block.querySelector('iframe.ytf'); if(!f) return;
     var id=f.getAttribute('data-vid');
     block.querySelectorAll('.chapters button').forEach(function(b){
