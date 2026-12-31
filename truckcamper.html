@@ -12,6 +12,33 @@
 .wrap{max-width:900px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* Video chapter index — same behaviour as the main site, in this page's palette */
+.vid-title{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600;margin:0 0 10px}
+.clips{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.clips{grid-template-columns:1fr}}
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;border:1px solid var(--line);border-radius:12px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.chapters{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ch-head{letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--mute);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);margin:0}
+.chapters ol{list-style:none;margin:0;padding:4px 0;max-height:clamp(200px,25vw,340px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.chapters button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:7px 14px;font:15px/1.35 inherit;color:var(--ink);transition:background .15s}
+.chapters button:hover,.chapters button.on{background:var(--goldsoft)}
+.ch-t{font-size:12px;color:var(--gold);min-width:3.2em;flex-shrink:0;font-variant-numeric:tabular-nums}
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;margin-top:18px}
+.gal figure{margin:0;min-width:0}
+.gal a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px;transition:transform .15s,border-color .2s}
+.gal a:hover{transform:translateY(-3px);border-color:var(--gold)}
+.gal img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.gal figcaption{letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--mute);margin-top:8px;text-align:center;line-height:1.6}
+@media(max-width:480px){.gal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
+/* Lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(10,9,8,.96);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:94vw;max-height:92vh;width:auto;height:auto;border-radius:8px;box-shadow:0 30px 120px rgba(0,0,0,.9)}
+#lightbox .lb-close{position:fixed;top:12px;right:18px;font-size:30px;color:#f1eee6;opacity:.8;cursor:pointer;background:none;border:none;line-height:1}
+</style>
 </head>
 <body>
 
@@ -29,7 +56,7 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:10px 0 14px;font-weight
   <div class="eyebrow">For sale · truck and camper together</div>
   <h1>Cybertruck Foundation Series + CyberPhoenix camper</h1>
   <p class="lede">A turn-key touring rig: the truck, a Phoenix pop-up slide-in camper built for it, and professional custom work throughout. Paid off, title in hand.</p>
-  <div class="price"><span class="ph">$ price</span></div>
+  <div class="price">$613,000</div>
   <div class="chips"><span class="chip">Foundation Series</span><span class="chip">Paid off</span><span class="chip">Branded title, disclosed below</span><span class="chip">Near Manheim, PA</span></div>
 </div></header>
 
@@ -49,17 +76,110 @@ h2{font-size:24px;margin:0 0 6px}
 .slot.video{grid-column:1/-1;aspect-ratio:16/9}
 </style>
 <section><div class="wrap">
-  <h2>Photos and video</h2>
-  <p class="sub"><span class="ph">Replace each box with your own photos and video. Real photos only, no renderings.</span></p>
-  <div class="slots">
-    <div class="slot video">Walk-around video</div>
-    <div class="slot">Truck, front three-quarter</div>
-    <div class="slot">Camper raised</div>
-    <div class="slot">Camper lowered</div>
-    <div class="slot">Interior, daylight</div>
-    <div class="slot">Rear camera and door</div>
-    <div class="slot">Shelf system and front table</div>
+  <h2>Walk-around videos</h2>
+  <p class="sub">Four tours &mdash; outside, and inside. Use the index beside each one to jump.</p>
+</div></section>
+
+<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
+  <p class="vid-title">Outside 1 &mdash; Lyric Homage artwork</p>
+  <div class="clips">
+    <div class="video-wrap"><iframe class="ytf" data-vid="WMZzyOen_sk" src="https://www.youtube.com/embed/WMZzyOen_sk?rel=0" title="Outside 1 - Lyric Homage artwork &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <nav class="chapters" aria-label="Chapters in this video">
+      <p class="ch-head">In this video</p>
+      <ol>
+        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>&ldquo;This is mine&rdquo; from Paper Gun</button></li>
+        <li><button type="button" data-t="37"><span class="ch-t">0:37</span>The Beatles</button></li>
+        <li><button type="button" data-t="47"><span class="ch-t">0:47</span>Deacon Blue</button></li>
+        <li><button type="button" data-t="66"><span class="ch-t">1:06</span>Neil Diamond</button></li>
+        <li><button type="button" data-t="89"><span class="ch-t">1:29</span>Billy Joel</button></li>
+        <li><button type="button" data-t="121"><span class="ch-t">2:01</span>Bob Dylan</button></li>
+        <li><button type="button" data-t="131"><span class="ch-t">2:11</span>Frank Sinatra</button></li>
+      </ol>
+    </nav>
   </div>
+</section>
+<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
+  <p class="vid-title">Outside 2 &mdash; General tour</p>
+  <div class="clips">
+    <div class="video-wrap"><iframe class="ytf" data-vid="Y0TjRuOrPFM" src="https://www.youtube.com/embed/Y0TjRuOrPFM?rel=0" title="Outside 2 - General tour &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <nav class="chapters" aria-label="Chapters in this video">
+      <p class="ch-head">In this video</p>
+      <ol>
+        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+        <li><button type="button" data-t="8"><span class="ch-t">0:08</span>Roof flaps</button></li>
+        <li><button type="button" data-t="31"><span class="ch-t">0:31</span>Flick the switch</button></li>
+        <li><button type="button" data-t="46"><span class="ch-t">0:46</span>The fridge / freezer</button></li>
+        <li><button type="button" data-t="76"><span class="ch-t">1:16</span>Puddle lights</button></li>
+        <li><button type="button" data-t="86"><span class="ch-t">1:26</span>Tesla camera on camper</button></li>
+        <li><button type="button" data-t="130"><span class="ch-t">2:10</span>Table for driver&rsquo;s seat</button></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
+  <p class="vid-title">Inside 1 &mdash; the HVAC conversion</p>
+  <div class="clips">
+    <div class="video-wrap"><iframe class="ytf" data-vid="HACfaYdSwGg" src="https://www.youtube.com/embed/HACfaYdSwGg?rel=0" title="Inside 1 - the HVAC conversion &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <nav class="chapters" aria-label="Chapters in this video">
+      <p class="ch-head">In this video</p>
+      <ol>
+        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+        <li><button type="button" data-t="10"><span class="ch-t">0:10</span>Night time heating</button></li>
+        <li><button type="button" data-t="26"><span class="ch-t">0:26</span>HVAC through into truck-bed</button></li>
+        <li><button type="button" data-t="38"><span class="ch-t">0:38</span>Tent mode</button></li>
+        <li><button type="button" data-t="65"><span class="ch-t">1:05</span>Block air flow</button></li>
+        <li><button type="button" data-t="158"><span class="ch-t">2:38</span>HVAC inside the camper</button></li>
+        <li><button type="button" data-t="187"><span class="ch-t">3:07</span>To bring roof down partly</button></li>
+        <li><button type="button" data-t="246"><span class="ch-t">4:06</span>Tube from truck cabin</button></li>
+        <li><button type="button" data-t="287"><span class="ch-t">4:47</span>Camper mode off</button></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+<section class="wrap" style="padding-top:1.2rem;padding-bottom:1.2rem;">
+  <p class="vid-title">Inside 2 &mdash; General tour</p>
+  <div class="clips">
+    <div class="video-wrap"><iframe class="ytf" data-vid="J6xAhjArMr8" src="https://www.youtube.com/embed/J6xAhjArMr8?rel=0" title="Inside 2 - General tour &mdash; Paul Tosh" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <nav class="chapters" aria-label="Chapters in this video">
+      <p class="ch-head">In this video</p>
+      <ol>
+        <li><button type="button" data-t="0"><span class="ch-t">0:00</span>INDEX</button></li>
+        <li><button type="button" data-t="9"><span class="ch-t">0:09</span>Water system</button></li>
+        <li><button type="button" data-t="13"><span class="ch-t">0:13</span>Propane daytime heating</button></li>
+        <li><button type="button" data-t="40"><span class="ch-t">0:40</span>Trash, Battery, Hanger</button></li>
+        <li><button type="button" data-t="58"><span class="ch-t">0:58</span>Water heater / pump, Microwave</button></li>
+        <li><button type="button" data-t="64"><span class="ch-t">1:04</span>Laundry, AC</button></li>
+        <li><button type="button" data-t="75"><span class="ch-t">1:15</span>Fridge / freezer 12V power</button></li>
+        <li><button type="button" data-t="105"><span class="ch-t">1:45</span>Torklift and ratchets</button></li>
+        <li><button type="button" data-t="146"><span class="ch-t">2:26</span>Stealth camping mode</button></li>
+        <li><button type="button" data-t="183"><span class="ch-t">3:03</span>Sink, Storage</button></li>
+        <li><button type="button" data-t="203"><span class="ch-t">3:23</span>Shower</button></li>
+        <li><button type="button" data-t="229"><span class="ch-t">3:49</span>Light flaps</button></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <h2>Photos</h2>
+  <p class="sub">Real photographs, no renderings. Tap any photo for full size.</p>
+<div class="gal">
+  <figure><a href="roofup.PNG" data-lightbox><img src="roofup.PNG" alt="Roof up" loading="lazy"/></a><figcaption>Roof up</figcaption></figure>
+  <figure><a href="roofgoingup.PNG" data-lightbox><img src="roofgoingup.PNG" alt="Roof going up" loading="lazy"/></a><figcaption>Roof going up</figcaption></figure>
+  <figure><a href="trukcut3.png?v=2" data-lightbox><img src="trukcut3.png?v=2" alt="Truck and camper, wrapped" loading="lazy"/></a><figcaption>Truck and camper, wrapped</figcaption></figure>
+  <figure><a href="carup.jpg?v=2" data-lightbox><img src="carup.jpg?v=2" alt="The camper, raised" loading="lazy"/></a><figcaption>The camper, raised</figcaption></figure>
+  <figure><a href="uperinteriorup.jpg" data-lightbox><img src="uperinteriorup.jpg" alt="Upper interior, up" loading="lazy"/></a><figcaption>Upper interior, up</figcaption></figure>
+  <figure><a href="upperinteriordown.jpg" data-lightbox><img src="upperinteriordown.jpg" alt="Upper interior, down" loading="lazy"/></a><figcaption>Upper interior, down</figcaption></figure>
+  <figure><a href="lowerinterior.jpg" data-lightbox><img src="lowerinterior.jpg" alt="Lower interior" loading="lazy"/></a><figcaption>Lower interior</figcaption></figure>
+  <figure><a href="laptoptable.jpg" data-lightbox><img src="laptoptable.jpg" alt="Laptop table" loading="lazy"/></a><figcaption>Laptop table</figcaption></figure>
+  <figure><a href="teslacamerainstall.jpg" data-lightbox><img src="teslacamerainstall.jpg" alt="Tesla camera install" loading="lazy"/></a><figcaption>Tesla camera install</figcaption></figure>
+  <figure><a href="torkandratchet.jpg" data-lightbox><img src="torkandratchet.jpg" alt="Tork and ratchet" loading="lazy"/></a><figcaption>Tork and ratchet</figcaption></figure>
+  <figure><a href="Tside1.jpg?v=2" data-lightbox><img src="Tside1.jpg?v=2" alt="Driver side" loading="lazy"/></a><figcaption>Driver side</figcaption></figure>
+  <figure><a href="Tside2.jpg?v=2" data-lightbox><img src="Tside2.jpg?v=2" alt="Passenger side" loading="lazy"/></a><figcaption>Passenger side</figcaption></figure>
+  <figure><a href="Tfront.jpg?v=2" data-lightbox><img src="Tfront.jpg?v=2" alt="Front" loading="lazy"/></a><figcaption>Front</figcaption></figure>
+  <figure><a href="Tback.jpg?v=2" data-lightbox><img src="Tback.jpg?v=2" alt="Back" loading="lazy"/></a><figcaption>Back</figcaption></figure>
+</div>
 </div></section>
 
 <style>
@@ -152,5 +272,36 @@ th{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-tr
   <p>Email: <span class="ph">your email address</span></p>
 </div></section>
 
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <img src="" alt="Photo enlarged"/>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'), im=lb.querySelector('img');
+  document.querySelectorAll('a[data-lightbox]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();im.src=a.getAttribute('href');lb.classList.add('open');});
+  });
+  function close(){lb.classList.remove('open');im.src='';}
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.clips').forEach(function(block){
+    var f=block.querySelector('iframe.ytf'); if(!f) return;
+    var id=f.getAttribute('data-vid');
+    block.querySelectorAll('.chapters button').forEach(function(b){
+      b.addEventListener('click',function(){
+        f.src='https://www.youtube.com/embed/'+id+'?rel=0&autoplay=1&start='+b.getAttribute('data-t');
+        block.querySelectorAll('.chapters button.on').forEach(function(o){o.classList.remove('on');});
+        b.classList.add('on');
+        if(window.innerWidth<=820){f.scrollIntoView({behavior:'smooth',block:'center'});}
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
