@@ -67,7 +67,8 @@ footer p{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.26em;t
 .print-btn{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold-l);font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;padding:.8em 1.9em;cursor:pointer;transition:background .2s;}
 .print-btn:hover{background:rgba(156,138,106,.12);}
 @media print{
-  #site-nav,#bottom-cta,footer,.print-row,a[title="Current show — tosh42.com"]{display:none!important;}
+  #site-nav,#bottom-cta,footer,.print-row,a[title="Current show — tosh42.com"],a[title="Home — tosh42.com"]{display:none!important;}
+  .page-hero{display:none!important;}
   body{background:#fff;color:#111;}
   .agree-doc{border:none;background:#fff;color:#111;}
   .agree-doc h2,.agree-sec p,.agree-sec li,.showpick span{color:#111;opacity:1;}
